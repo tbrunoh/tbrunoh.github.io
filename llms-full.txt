@@ -1,6 +1,6 @@
 # Tom Bruno: full text
 
-> The full text of tbrunoh.github.io for AI agents and readers who prefer plain text: the home page, the ACE project page and both essays, with every source link. A shorter summary is at https://tbrunoh.github.io/llms.txt. Updated 26 November 2026.
+> The full text of tbrunoh.github.io for AI agents and readers who prefer plain text: the home page, the ACE project page, The Reading Bill and both essays, with every source link. A shorter summary is at https://tbrunoh.github.io/llms.txt. Updated 28 November 2026.
 
 ---
 
@@ -395,6 +395,98 @@ No. ACE shares published guidance and tells people when and where to get human h
 ### Who created ACE?
 
 ACE was created by [Tom Bruno](https://tbrunoh.github.io/), a Product and Ecosystem Leader in AI Ecosystems at Google, as a personal project, and is maintained with the ACE contributors.
+
+---
+
+Source page: https://tbrunoh.github.io/reading-bill/
+
+Research
+
+# The Reading Bill
+
+What it costs an AI agent to read the African web, and who shapes the price. On the median page, 98% of the tokens in the served HTML an agent pays for are markup.
+
+By [Tom Bruno](https://tbrunoh.github.io/) · 28 November 2026 · Original research
+
+AI agents now browse, compare and act for people, and every page they open is paid for in tokens. This study asks what an agent actually pays for when it reads the websites people in Africa use. It measured 100,351 pages on 48,735 local websites in 18 African countries from the HTTP Archive, opened 4,431 pages in a real browser from Johannesburg, built the same page four ways in WordPress, and collected 11,143 answers from five AI models to 735 questions about real pages.
+
+[Read the full report (PDF, 13 pages)](https://tbrunoh.github.io/reading-bill/The-Reading-Bill.pdf) [Data and code on GitHub](https://github.com/tbrunoh/reading-bill)
+
+- 2.2%: On the median page, visible text is 2.2% of the served HTML an agent reads; the rest is markup.
+- 40% → 2%: Language adds 40% to the visible text but 17% to the agent's bill on the accessibility tree and 2% on raw HTML.
+
+- 6x: Platform explains about 6 times as much markup variation as country. The median Wix page is 351,807 tokens.
+- 15x: Raw HTML takes about 15 times the tokens per correct answer of the accessibility tree, with no gain in accuracy.
+
+- 21%: Cloudflare's token rule, characters divided by four, applied to African text undercounts by 21%; on English it overcounts by 18%.
+- 16.3%: One African page in six returned nothing usable to the crawler; markdown on request is almost absent everywhere (1.9%).
+
+## On every country's median page, visible text is a small part of the bill
+
+The median served page runs from 8,894 tokens in Nigeria to 34,828 in Morocco. On the median page, visible text is under 3% of the total in every country, and comparator sites in India, Brazil and the United States look similar (1.8%).
+
+[Figure: Median served HTML per page, tokens; gold is median visible text, brackets the median share. HTTP Archive mobile crawl of 1 November 2026, 100,351 pages, o200k_base tokenizer. In 11.7% of pages the served HTML carries no visible text; leaving them out, the median share is 2.6%.]
+
+## How an agent reads a page changes the bill eighteenfold
+
+On 2,472 randomly drawn African pages read from Johannesburg, the median page is 24,529 tokens as served HTML and 38,275 once scripts run. The browser's accessibility tree carries the visible text and its structure in 2,130 tokens. Location barely matters: 96.7% of pages rechecked from the United States returned the same outcome.
+
+[Figure: Median tokens per page by format, 2,472 readable pages. Playwright Chromium from Google Cloud africa-south1, 29 November 2026 (UTC).]
+
+## Language raises the agent's bill far less than it raises the words
+
+On 80 verified bilingual pairs from the same websites, the local language page needs 1.40 times the visible text tokens of its English twin, yet the agent's bill rises only 1.17 times on the accessibility tree and 1.02 times on raw HTML. The two versions share most of their markup, and markup is most of the page. The result holds without the 16 pairs identified by domain name as adult, gambling or piracy sites (1.16).
+
+[Figure: Local language page relative to its English twin, median with 95% interval. Bootstrap intervals over pairs. The registered hypothesis, at least 1.25 times, is rejected on the primary format.]
+
+## Platform explains more of the markup than country, and one theme change halved a page
+
+Platform explains 8.3% of the variance in accessibility tree markup and country 1.4%; most variation is page to page. The median Wix page is 351,807 tokens, and 92% of Wix pages exceed 200,000. In a controlled test, moving one Elementor page from WordPress's default theme to the Hello Elementor theme cut it from 23,113 to 11,242 tokens, while on the block editor build, switching from English to Swahili added four tokens of markup.
+
+[Figure: Median served HTML per page by platform, 18 countries. HTTP Archive technology detection. A page can run more than one technology.]
+
+[Figure: One page, four builds: served HTML tokens. WordPress Playground: WordPress 7.1.5, Twenty Twenty-Five, Elementor 4.4.2 with Hello Elementor 3.5.2, WooCommerce 11.3.1. *The WooCommerce build is a single product page with different content.]
+
+## The accessibility tree answers as well as raw HTML with about a fifteenth of the tokens
+
+All five models answered the same 149 questions, a price, a business phone number or an article date, with answer keys taken from each page's own markup. The accessibility tree answered 83.8% correctly and MarkItDown 84.4%. Within the same model, raw HTML was no more accurate and took 15 to 20 times the tokens per correct answer. Trafilatura, which keeps only the main article, answered 20.5%.
+
+[Figure: Same questions, six ways of reading the page. Lean formats: five models pooled. Raw HTML: DeepSeek V4.1 Flash and Claude Fable 5.2. 95% Wilson intervals.]
+
+## Cloudflare's token estimate overcounts English and undercounts African languages
+
+Cloudflare's Markdown for Agents returns an x-markdown-tokens header. On 62 of 62 English cloudflare.com pages that returned markdown, it equals the number of characters divided by four, rounded up. Applied to page text, that rule overcounts English by 18% and undercounts African languages by 21%; for Amharic the real count is 5.8 times the estimate. The header was observed on English pages only, so these figures apply the rule to African text.
+
+[Figure: Characters divided by four against real o200k_base tokens, median error on page text. HTTP Archive visible text by GlotLID language. Bytes divided by four gives the same 39 point gap.]
+
+## The scorecard
+
+Four of the six registered hypotheses hold: markup outweighs language (H1), platform outweighs country (H3), the cheapest format is not the most accurate (H4), and the estimate undercounts African languages far more than English (H5). Two were rejected: language does not add 1.25 times to the bill (H2), and Africa does not lag on agent-ready serving, because almost no site offers it (H6). The registration was filed after the analyses, and the report lists every change from the original plan.
+
+## About this study
+
+This is personal research by Tom Bruno using public data and public models only, with no Google internal data. Gemini was treated on the same terms as Claude Fable 5.2, GPT-6.2 Astra, Grok 4.7 and DeepSeek V4.1 Flash. The study measures pages, not tokenizer design.
+
+The crawler. If your logs show a mobile Chrome user agent ending in ReadingBillResearch/1.0 (+https://tbrunoh.github.io/reading-bill/), it came from this study. It opened each sampled page from Google Cloud in Johannesburg, and 522 of them again from the United States, on 29 November 2026 (UTC). It obeyed robots.txt rules for its own name and for all crawlers, and it is not running now. Questions: [tom@tbrunoh.net](mailto:tom@tbrunoh.net).
+
+Cite as: Tom Bruno (2026). The Reading Bill: What It Costs an AI Agent to Read the African Web. https://tbrunoh.github.io/reading-bill/
+
+## Sources
+
+- [HTTP Archive, mobile crawl of 1 November 2026](https://httparchive.org/)
+- [Chrome UX Report, country tables, October 2026](https://developer.chrome.com/docs/crux)
+
+- [Cloudflare, Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/)
+- [GlotLID language identification](https://arxiv.org/abs/2310.16248)
+
+- [Ahia and colleagues, Do All Languages Cost the Same?](https://arxiv.org/abs/2305.13707)
+- [Camara, Inherited Weights: the tokenization premium for the Global South](https://arxiv.org/abs/2611.13441)
+
+- [Somide, The African Language Tax](https://arxiv.org/abs/2606.24460)
+- [Stagehand, HTML, markdown and the accessibility tree](https://www.stagehand.dev/blog/html-vs-markdown-vs-accessibility-tree-llm)
+
+- [From User Interface to Agent Interface](https://arxiv.org/abs/2512.13438)
+- [MCP, RAG, NLWeb and HTML for agents](https://arxiv.org/abs/2511.23281)
 
 ---
 
