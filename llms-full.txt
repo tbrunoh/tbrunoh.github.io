@@ -469,7 +469,7 @@ This is personal research by Tom Bruno using public data and public models only,
 
 The crawler. If your logs show a mobile Chrome user agent ending in ReadingBillResearch/1.0 (+https://tbrunoh.github.io/reading-bill/), it came from this study. It opened each sampled page from Google Cloud in Johannesburg, and 522 of them again from the United States, on 29 November 2026 (UTC). It obeyed robots.txt rules for its own name and for all crawlers, and it is not running now. Questions: [tom@tbrunoh.net](mailto:tom@tbrunoh.net).
 
-Cite as: Tom Bruno (2026). The Reading Bill: What It Costs an AI Agent to Read the African Web. https://tbrunoh.github.io/reading-bill/
+Cite as: Tom Bruno (2026). The Reading Bill: What It Costs an AI Agent to Read the African Web. https://tbrunoh.github.io/reading-bill/. Data and code: [doi:10.5281/zenodo.24643514](https://doi.org/10.5281/zenodo.24643514)
 
 ## Sources
 
