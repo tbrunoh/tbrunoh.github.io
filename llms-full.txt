@@ -1,6 +1,6 @@
 # Tom Bruno: full text
 
-> The full text of tbrunoh.github.io for AI agents and readers who prefer plain text: the home page, the ACE project page, The Reading Bill and both essays, with every source link. A shorter summary is at https://tbrunoh.github.io/llms.txt. Updated 28 November 2026.
+> The full text of tbrunoh.github.io for AI agents and readers who prefer plain text: the home page, the ACE project page, The Reading Bill, the ACE tokenizer audit and both essays, with every source link. A shorter summary is at https://tbrunoh.github.io/llms.txt. Updated 28 November 2026.
 
 ---
 
@@ -321,6 +321,8 @@ ACE runs its language guess, safety rail and service router on 12,333 sentences 
 
 Optional Google Cloud providers hear spoken questions in 23 languages, speak replies and give fluent reviewers a back translation of every string. Machine translation never answers a person. The gaps are named: Lusoga, Sidama and Wolaytta have no open text to profile, so ACE still answers them mostly in Luganda or Afaan Oromo, and 13 languages, Afaan Oromo among them, have no voice yet, so their callers get the full reply on SMS and USSD in their own language. Read the [speech and translation guide](https://github.com/tbrunoh/african-context-engine/blob/main/docs/speech.md) and the [WAXAL results](https://github.com/tbrunoh/african-context-engine/blob/main/benchmark/results/waxal.md).
 
+ACE also publishes a tokenizer audit: what 59 African language varieties cost against English on nine released tokenizers, with a check a lab can run offline before it releases a new tokenizer. [Read the tokenizer audit](https://tbrunoh.github.io/tokenizer-audit/).
+
 Contribute
 
 ## People who know a place matter as much as people who write code
@@ -487,6 +489,86 @@ Cite as: Tom Bruno (2026). The Reading Bill: What It Costs an AI Agent to Read t
 
 - [From User Interface to Agent Interface](https://arxiv.org/abs/2512.13438)
 - [MCP, RAG, NLWeb and HTML for agents](https://arxiv.org/abs/2511.23281)
+
+---
+
+Source page: https://tbrunoh.github.io/tokenizer-audit/
+
+Research
+
+# The ACE tokenizer audit
+
+What 59 African language varieties cost against English on nine released tokenizers, and which tokenizer serves each language best.
+
+By [Tom Bruno](https://tbrunoh.github.io/) · 26 November 2026 · Original research
+
+A tokenizer decides how much every word costs a model to read and write. This audit measures what 59 African language varieties cost against English on nine released tokenizers, using FLORES-200 and the health, farming and service text that ACE sends to people on basic phones. Every token ratio is a same text ratio with a 95% interval, and one script reproduces every figure and scores an unreleased tokenizer offline.
+
+[Read the full audit (PDF, 12 pages)](https://tbrunoh.github.io/tokenizer-audit/ACE-tokenizer-audit.pdf) [Code and results on GitHub](https://github.com/tbrunoh/african-context-engine/tree/v2.2.0b3/benchmark/tokenizer-audit)
+
+- 8 of 59: African language varieties cost at most 1.5 times English on a released tokenizer today.
+- A third: Gemma 4's tokenizer needs a third of o200k's tokens for the same Amharic sentences (1.97 against 5.88 times English).
+- 1.98x: Qwen3.5's ratio for Tamazight in Tifinagh against Qwen3's (9.88 against 5.00): a newer tokenizer is not always a fairer one.
+
+## Eight African varieties meet 1.5 today, and Swahili sits on the line
+
+Portuguese, four Arabic varieties, French, Afrikaans and Swahili cost at most 1.5 times English on their best released tokenizer. Of the 53 varieties other than French, Portuguese and the four Arabic varieties, only Afrikaans and Swahili meet it, and on devtest Swahili's interval reaches 1.5005. Another 36 varieties sit between 1.5 and 2.0, and Tamasheq in Tifinagh costs 5.18 times English.
+
+| Variety | Best tokenizer | Times English |
+|---|---|---|
+| Swahili | o200k | 1.48 |
+| Afrikaans | o200k | 1.43 |
+| Moroccan Arabic | Mistral Tekken | 1.37 |
+| Tunisian Arabic | Mistral Tekken | 1.31 |
+| French | Mistral Tekken | 1.30 |
+| Egyptian Arabic | Mistral Tekken | 1.29 |
+| Standard Arabic | Mistral Tekken | 1.25 |
+| Portuguese | Llama 4, level with o200k | 1.23 |
+
+FLORES-200 dev, 997 sentences. Ratios are each tokenizer's tokens for a variety divided by its own tokens for the same English sentences.
+
+## The script a language is written in predicts which tokenizer wins
+
+For all 34 varieties written almost entirely in basic Latin letters, o200k uses the fewest tokens. Of the 20 other varieties outside Arabic script, Gemma 4's tokenizer gives the lowest ratio for 13, including all four written in Ge'ez and Tifinagh: Amharic costs 1.97 times English on Gemma 4 against 5.88 on o200k, and Tigrinya 2.47 against 5.97. What a vocabulary covers is associated with the result more than its size: Qwen3, with 151,669 entries, needs 5.00 times English for Tamazight in Tifinagh, while o200k, with 200,019, needs 10.10.
+
+## A newer tokenizer is not always a fairer one
+
+Llama 4 needs fewer tokens than Llama 3 for every variety, a median 8.9% fewer and 68.6% fewer for Amharic. Qwen3.5 needs a median 4.4% fewer than Qwen3 but costs more for 17 varieties, and nearly doubles the cost of both varieties written in Tifinagh. DeepSeek-V4 produces the same token ids as DeepSeek-V3 for all 120,540 sentences measured.
+
+## Somali and Oromo miss 1.5 on every tokenizer measured
+
+Their best figures are 1.70 and 1.88, both on o200k, with Gemma 4 second at 1.89 and 2.13.
+
+## Spelling Hausa correctly costs more
+
+Native speaker corrections double the hooked letters in the Hausa dev sentences, and every tokenizer then needs 2.1% to 4.4% more tokens.
+
+## On SMS, the alphabet can cost more than the tokenizer
+
+One letter outside the GSM alphabet sends a whole message as UCS-2, so ACE's Arabic, French and Portuguese facts take 1.80, 2.24 and 2.22 times the SMS segments of English, more than their o200k token ratios. Folding accents lowers the cost but changes meaning: in ACE's French farming facts, maïs (maize) becomes mais (but).
+
+## A lab can score its next tokenizer before release, offline
+
+The audit's check command scores an unreleased tokenizer on the same sentences without anything leaving the machine. A variety passes only when its whole interval sits below the ceiling, and a tokenizer passes only when its English budget holds and every variety passes, so the check can gate a build. It reads devtest by default, so a tokenizer tuned on the dev sentences is scored on other sentences.
+
+## Read with care
+
+Every figure counts tokens; none measures answer quality. FLORES-200 covers one register of text, and both of its splits have been public since 2022. ACE's translations await review by fluent speakers, so they serve as a cost benchmark rather than reference translations.
+
+## About this audit
+
+This is personal research by Tom Bruno, part of [ACE, the African Context Engine](https://tbrunoh.github.io/ace/), using public data and released tokenizers only. It was released on 26 November 2026 in ACE version 2.2.0b3. Thanks to Dr. Shikoh Gitau and the Ndimi team at Qhala for the discussions that prompted this work.
+
+Cite as: Bruno, T. (2026). ACE, the African Context Engine (version 2.2.0b3) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.24565738](https://doi.org/10.5281/zenodo.24565738). Tokenizer audit in benchmark/tokenizer-audit. The PDF here is the revision of 26 November with neutral wording; its figures are the same as in version 2.2.0b3, and it is archived in every ACE release from 2.3.0b1 ([doi:10.5281/zenodo.24579654](https://doi.org/10.5281/zenodo.24579654)).
+
+## Sources
+
+- [ACE version 2.2.0b3 on Zenodo, with the tokenizer audit](https://doi.org/10.5281/zenodo.24565738)
+- [The audit's code, data and results on GitHub](https://github.com/tbrunoh/african-context-engine/tree/v2.2.0b3/benchmark/tokenizer-audit)
+- [Petrov and colleagues, Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/abs/2305.15425)
+- [Ahia and colleagues, Do All Languages Cost the Same?](https://arxiv.org/abs/2305.13707)
+- [Somide, The African Language Tax](https://arxiv.org/abs/2606.24460)
+- [FLORES-200](https://github.com/facebookresearch/flores/tree/main/flores200)
 
 ---
 
