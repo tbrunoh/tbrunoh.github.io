@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ACE tokenizer audit | Tom Bruno</title>
+<meta name="description" content="Eight of 59 African language varieties cost at most 1.5 times English on a released tokenizer today. Original research on nine tokenizers, FLORES-200 and the text ACE sends to basic phones.">
+<meta name="author" content="Tom Bruno">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tbrunoh.github.io/tokenizer-audit/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI agents">
+<link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full text for AI agents">
+<link rel="alternate" type="application/pdf" href="/tokenizer-audit/ACE-tokenizer-audit.pdf" title="The ACE tokenizer audit (PDF)">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="citation_title" content="The ACE tokenizer audit: what 59 African language varieties cost on nine tokenizers">
+<meta name="citation_author" content="Bruno, Tom">
+<meta name="citation_publication_date" content="2026/11/26">
+<meta name="citation_pdf_url" content="https://tbrunoh.github.io/tokenizer-audit/ACE-tokenizer-audit.pdf">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tom Bruno">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The ACE tokenizer audit: what 59 African language varieties cost on nine tokenizers">
+<meta property="og:description" content="Eight of 59 African language varieties cost at most 1.5 times English on a released tokenizer today. Original research on nine tokenizers, FLORES-200 and the text ACE sends to basic phones.">
+<meta property="og:url" content="https://tbrunoh.github.io/tokenizer-audit/">
+<meta property="og:image" content="https://tbrunoh.github.io/tokenizer-audit/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-26T10:00:00-08:00">
+<meta property="article:modified_time" content="2026-11-28T22:20:00-08:00">
+<meta property="article:author" content="https://tbrunoh.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The ACE tokenizer audit: what 59 African language varieties cost on nine tokenizers">
+<meta name="twitter:description" content="Eight of 59 African language varieties cost at most 1.5 times English on a released tokenizer today. Original research on nine tokenizers, FLORES-200 and the text ACE sends to basic phones.">
+<meta name="twitter:image" content="https://tbrunoh.github.io/tokenizer-audit/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://tbrunoh.github.io/tokenizer-audit/#article",
+      "headline": "The ACE tokenizer audit: what 59 African language varieties cost on nine tokenizers",
+      "description": "Eight of 59 African language varieties cost at most 1.5 times English on a released tokenizer today. Original research on nine tokenizers, FLORES-200 and the text ACE sends to basic phones.",
+      "url": "https://tbrunoh.github.io/tokenizer-audit/",
+      "mainEntityOfPage": "https://tbrunoh.github.io/tokenizer-audit/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://tbrunoh.github.io/tokenizer-audit/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-11-26T10:00:00-08:00",
+      "dateModified": "2026-11-28T22:20:00-08:00",
+      "inLanguage": "en-US",
+      "wordCount": 795,
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "keywords": "tokenizers, African languages, tokenization premium, FLORES-200, o200k, Gemma 4, Llama 4, Qwen3.5, SMS, ACE",
+      "author": {
+        "@id": "https://tbrunoh.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://tbrunoh.github.io/#person"
+      },
+      "isPartOf": {
+        "@id": "https://tbrunoh.github.io/writing/#blog"
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://tbrunoh.github.io/tokenizer-audit/ACE-tokenizer-audit.pdf",
+        "encodingFormat": "application/pdf"
+      },
+      "isBasedOn": [
+        "https://github.com/tbrunoh/african-context-engine",
+        "https://doi.org/10.5281/zenodo.24565738"
+      ],
+      "citation": [
+        "https://arxiv.org/abs/2305.15425",
+        "https://arxiv.org/abs/2305.13707",
+        "https://arxiv.org/abs/2606.24460"
+      ],
+      "breadcrumb": {
+        "@id": "https://tbrunoh.github.io/tokenizer-audit/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://tbrunoh.github.io/tokenizer-audit/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tom Bruno",
+          "item": "https://tbrunoh.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://tbrunoh.github.io/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ACE tokenizer audit",
+          "item": "https://tbrunoh.github.io/tokenizer-audit/"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tbrunoh.github.io/#person",
+      "name": "Tom Bruno",
+      "url": "https://tbrunoh.github.io/"
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/coast.css?v=20261125d">
+<style>
+.rb-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:28px}
+.rb-card{border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;background:#fff}
+.rb-card b{display:block;font-family:var(--serif);font-weight:500;font-size:34px;line-height:1;color:var(--tide)}
+.rb-card.gold b{color:var(--gold-ink)}
+.rb-card span{display:block;margin-top:10px;font-size:15px;line-height:1.5;color:var(--basalt)}
+.rb-fig{margin-top:28px;border:1px solid var(--line);border-radius:16px;padding:18px 18px 10px;overflow-x:auto}
+.rb-ft{font-size:15px;font-weight:600;color:var(--basalt);margin-bottom:8px}
+.rb-fs{font-size:13px!important;color:var(--stone)!important;line-height:1.5!important;margin-top:6px!important}
+.rb-fig svg{width:100%;max-width:100%;height:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:4px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:10px;height:10px}
+.rb-btn{display:inline-block;margin:6px 8px 0 0;padding:10px 18px;border-radius:999px;background:var(--tide);color:#fff!important;text-decoration:none!important;font-size:15px;font-weight:600}
+.rb-btn.ghost{background:#fff;color:var(--tide)!important;border:1px solid var(--tide)}
+#crawler code{overflow-wrap:anywhere;word-break:break-all}
+.rb-cite{font-size:14px!important;color:var(--stone)!important;border-left:3px solid var(--sand);padding-left:12px}
+.rb-tbl{margin-top:20px;overflow-x:auto}.rb-tbl table{width:100%;border-collapse:collapse;font-size:15px}.rb-tbl th{text-align:left;font-weight:600;color:var(--basalt);border-bottom:2px solid var(--line);padding:8px 10px}.rb-tbl td{border-bottom:1px solid var(--line);padding:8px 10px;color:var(--basalt)}.rb-tbl td:last-child,.rb-tbl th:last-child{text-align:right}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <nav aria-label="Primary">
+    <a class="mark" href="/"><img src="/favicon.svg" alt="" width="34" height="34"><span>Tom Bruno<small>Product and Ecosystem Leader in AI Ecosystems at Google</small></span></a>
+    <div class="links"><a href="/">Home</a><a href="/ace/">ACE</a><a href="/writing/" aria-current="page">Writing</a><a href="https://www.linkedin.com/in/tbrunoh">LinkedIn</a></div>
+  </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Tom Bruno</a> / <a href="/writing/">Writing</a></p>
+  <article>
+    <header>
+      <div class="eyebrow">Research</div>
+      <h1>The ACE tokenizer audit</h1>
+      <p class="dek">What 59 African language varieties cost against English on nine released tokenizers, and which tokenizer serves each language best.</p>
+      <p class="meta">By <a href="/">Tom Bruno</a> · <time datetime="2026-11-26">26 November 2026</time> · Original research</p>
+    </header>
+    <div class="body">
+
+<p>A tokenizer decides how much every word costs a model to read and write. This audit measures what 59 African language varieties cost against English on nine released tokenizers, using FLORES-200 and the health, farming and service text that ACE sends to people on basic phones. Every token ratio is a same text ratio with a 95% interval, and one script reproduces every figure and scores an unreleased tokenizer offline.</p>
+<p><a class="rb-btn" href="/tokenizer-audit/ACE-tokenizer-audit.pdf">Read the full audit (PDF, 12 pages)</a> <a class="rb-btn ghost" href="https://github.com/tbrunoh/african-context-engine/tree/v2.2.0b3/benchmark/tokenizer-audit">Code and results on GitHub</a></p>
+
+<div class="rb-cards">
+ <div class="rb-card"><b>8 of 59</b><span>African language varieties cost at most 1.5 times English on a released tokenizer today.</span></div>
+ <div class="rb-card"><b>A third</b><span>Gemma 4's tokenizer needs a third of o200k's tokens for the same Amharic sentences (1.97 against 5.88 times English).</span></div>
+ <div class="rb-card gold"><b>1.98x</b><span>Qwen3.5's ratio for Tamazight in Tifinagh against Qwen3's (9.88 against 5.00): a newer tokenizer is not always a fairer one.</span></div>
+</div>
+<h2>Eight African varieties meet 1.5 today, and Swahili sits on the line</h2>
+<p>Portuguese, four Arabic varieties, French, Afrikaans and Swahili cost at most 1.5 times English on their best released tokenizer. Of the 53 varieties other than French, Portuguese and the four Arabic varieties, only Afrikaans and Swahili meet it, and on devtest Swahili's interval reaches 1.5005. Another 36 varieties sit between 1.5 and 2.0, and Tamasheq in Tifinagh costs 5.18 times English.</p>
+<div class="rb-tbl"><table>
+<thead><tr><th>Variety</th><th>Best tokenizer</th><th>Times English</th></tr></thead>
+<tbody>
+<tr><td>Swahili</td><td>o200k</td><td>1.48</td></tr>
+<tr><td>Afrikaans</td><td>o200k</td><td>1.43</td></tr>
+<tr><td>Moroccan Arabic</td><td>Mistral Tekken</td><td>1.37</td></tr>
+<tr><td>Tunisian Arabic</td><td>Mistral Tekken</td><td>1.31</td></tr>
+<tr><td>French</td><td>Mistral Tekken</td><td>1.30</td></tr>
+<tr><td>Egyptian Arabic</td><td>Mistral Tekken</td><td>1.29</td></tr>
+<tr><td>Standard Arabic</td><td>Mistral Tekken</td><td>1.25</td></tr>
+<tr><td>Portuguese</td><td>Llama 4, level with o200k</td><td>1.23</td></tr>
+</tbody></table></div>
+<p class="rb-fs">FLORES-200 dev, 997 sentences. Ratios are each tokenizer's tokens for a variety divided by its own tokens for the same English sentences.</p>
+<h2>The script a language is written in predicts which tokenizer wins</h2>
+<p>For all 34 varieties written almost entirely in basic Latin letters, o200k uses the fewest tokens. Of the 20 other varieties outside Arabic script, Gemma 4's tokenizer gives the lowest ratio for 13, including all four written in Ge'ez and Tifinagh: Amharic costs 1.97 times English on Gemma 4 against 5.88 on o200k, and Tigrinya 2.47 against 5.97. What a vocabulary covers is associated with the result more than its size: Qwen3, with 151,669 entries, needs 5.00 times English for Tamazight in Tifinagh, while o200k, with 200,019, needs 10.10.</p>
+<h2>A newer tokenizer is not always a fairer one</h2>
+<p>Llama 4 needs fewer tokens than Llama 3 for every variety, a median 8.9% fewer and 68.6% fewer for Amharic. Qwen3.5 needs a median 4.4% fewer than Qwen3 but costs more for 17 varieties, and nearly doubles the cost of both varieties written in Tifinagh. DeepSeek-V4 produces the same token ids as DeepSeek-V3 for all 120,540 sentences measured.</p>
+<h2>Somali and Oromo miss 1.5 on every tokenizer measured</h2>
+<p>Their best figures are 1.70 and 1.88, both on o200k, with Gemma 4 second at 1.89 and 2.13.</p>
+<h2>Spelling Hausa correctly costs more</h2>
+<p>Native speaker corrections double the hooked letters in the Hausa dev sentences, and every tokenizer then needs 2.1% to 4.4% more tokens.</p>
+<h2>On SMS, the alphabet can cost more than the tokenizer</h2>
+<p>One letter outside the GSM alphabet sends a whole message as UCS-2, so ACE's Arabic, French and Portuguese facts take 1.80, 2.24 and 2.22 times the SMS segments of English, more than their o200k token ratios. Folding accents lowers the cost but changes meaning: in ACE's French farming facts, maïs (maize) becomes mais (but).</p>
+<h2>A lab can score its next tokenizer before release, offline</h2>
+<p>The audit's check command scores an unreleased tokenizer on the same sentences without anything leaving the machine. A variety passes only when its whole interval sits below the ceiling, and a tokenizer passes only when its English budget holds and every variety passes, so the check can gate a build. It reads devtest by default, so a tokenizer tuned on the dev sentences is scored on other sentences.</p>
+<h2>Read with care</h2>
+<p>Every figure counts tokens; none measures answer quality. FLORES-200 covers one register of text, and both of its splits have been public since 2022. ACE's translations await review by fluent speakers, so they serve as a cost benchmark rather than reference translations.</p>
+<h2>About this audit</h2>
+<p>This is personal research by Tom Bruno, part of <a href="/ace/">ACE, the African Context Engine</a>, using public data and released tokenizers only. It was released on 26 November 2026 in ACE version 2.2.0b3. Thanks to Dr. Shikoh Gitau and the Ndimi team at Qhala for the discussions that prompted this work.</p>
+<p class="rb-cite">Cite as: Bruno, T. (2026). ACE, the African Context Engine (version 2.2.0b3) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24565738">https://doi.org/10.5281/zenodo.24565738</a>. Tokenizer audit in benchmark/tokenizer-audit. The PDF here is the revision of 26 November with neutral wording; its figures are the same as in version 2.2.0b3, and it is archived in every ACE release from 2.3.0b1 (<a href="https://doi.org/10.5281/zenodo.24579654">doi:10.5281/zenodo.24579654</a>).</p>
+
+    </div>
+    <aside class="author">
+      <img src="/assets/tom-bruno-128.jpg" alt="Portrait of Tom Bruno" width="64" height="64" loading="lazy">
+      <p><b>Tom Bruno</b> is a Product and Ecosystem Leader in AI Ecosystems at Google, founder of Korext and creator of <a href="/ace/">ACE, the African Context Engine</a>. Born and raised in Kenya, he is based in the San Francisco Bay Area.</p>
+    </aside>
+    <section class="sources" aria-labelledby="src-h">
+      <h2 id="src-h">Sources</h2>
+      <ol>
+<li><a href="https://doi.org/10.5281/zenodo.24565738">ACE version 2.2.0b3 on Zenodo, with the tokenizer audit</a></li>
+<li><a href="https://github.com/tbrunoh/african-context-engine/tree/v2.2.0b3/benchmark/tokenizer-audit">The audit's code, data and results on GitHub</a></li>
+<li><a href="https://arxiv.org/abs/2305.15425">Petrov and colleagues, Language Model Tokenizers Introduce Unfairness Between Languages</a></li>
+<li><a href="https://arxiv.org/abs/2305.13707">Ahia and colleagues, Do All Languages Cost the Same?</a></li>
+<li><a href="https://arxiv.org/abs/2606.24460">Somide, The African Language Tax</a></li>
+<li><a href="https://github.com/facebookresearch/flores/tree/main/flores200">FLORES-200</a></li>
+      </ol>
+    </section>
+    <p class="next">Read next: <a href="/reading-bill/">The Reading Bill: what it costs an AI agent to read the African web</a></p>
+  </article>
+</main>
+<footer id="connect" class="wrap">
+  <img class="contours" src="/assets/contours.svg" alt="" width="1200" height="72" loading="lazy">
+  <div class="row">
+    <div class="who">
+      <span>© 2026 Tom Bruno · Product and Ecosystem Leader in AI Ecosystems at Google</span>
+      <span class="aka">Full name: Tom Bruno Makhanu</span>
+    </div>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/ace/">ACE</a>
+      <a href="/writing/">Writing</a>
+      <a href="https://github.com/tbrunoh">GitHub</a>
+      <a href="https://www.linkedin.com/in/tbrunoh">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+<script>
+  (function () {
+    var bar = document.querySelector('.topbar');
+    if (!bar) return;
+    var on = function () { bar.classList.toggle('scrolled', window.scrollY > 8); };
+    on(); window.addEventListener('scroll', on, { passive: true });
+  })();
+</script>
+</body>
+</html>
