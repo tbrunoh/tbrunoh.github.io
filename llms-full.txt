@@ -257,7 +257,7 @@ Coverage
 
 ## 34 countries, one engine, and every caller gets their own country's emergency guidance
 
-The caller's dialling code picks the country, so the emergency numbers, topics and default language always fit that person. Release 2.5.0b1 holds 98 facts across 41 packs, each checked against a published public source in November 2026, plus dated snapshots of public data for every country.
+The caller's dialling code picks the country, so the emergency numbers, topics and default language always fit that person. Release 2.5.0b2 holds 98 facts across 41 packs, each checked against a published public source in November 2026, plus dated snapshots of public data for every country.
 
 - Kenya +254
 - Tanzania +255
@@ -296,7 +296,7 @@ The caller's dialling code picks the country, so the emergency numbers, topics a
 
 Every emergency number expires after a year, and a number watcher rechecks each one against its source every week. Guinea and South Sudan have no national emergency number, so ACE says so and sends people to the nearest health facility. Every rendering in a language other than English awaits review by fluent speakers, and the 24 languages added in release 2.3 are drafts. The full table of numbers and sources is in the [README](https://github.com/tbrunoh/african-context-engine#coverage-34-countries).
 
-V2 · Release 2.5.0b1, 29 November 2026
+V2 · Release 2.5.0b2, 29 November 2026
 
 ## Six decision services now answer from public data across 34 countries, and name the gap where data is missing
 
