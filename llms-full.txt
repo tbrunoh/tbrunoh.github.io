@@ -461,7 +461,7 @@ Cloudflare's Markdown for Agents returns an x-markdown-tokens header. On 62 of 6
 
 ## The scorecard
 
-Four of the six registered hypotheses hold: markup outweighs language (H1), platform outweighs country (H3), the cheapest format is not the most accurate (H4), and the estimate undercounts African languages far more than English (H5). Two were rejected: language does not add 1.25 times to the bill (H2), and Africa does not lag on agent-ready serving, because almost no site offers it (H6). The registration was filed after the analyses, and the report lists every change from the original plan.
+Four of the six registered hypotheses hold: markup outweighs language (H1), platform outweighs country (H3), the cheapest format is not the most accurate (H4), and the estimate undercounts African languages far more than English (H5). Two were rejected: language does not add 1.25 times to the bill (H2), and Africa does not lag on agent-ready serving, because almost no site offers it (H6). The registration was filed after the analyses, [on the Open Science Framework](https://osf.io/rw76s), and the report lists every change from the original plan.
 
 ## About this study
 
