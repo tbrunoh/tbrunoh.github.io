@@ -10,7 +10,7 @@ San Francisco Bay Area
 
 # Tom Bruno
 
-Product and Ecosystem Leader in AI Ecosystems at Google
+Product and Ecosystem Leader, AI Ecosystems at Google
 
 I shape strategy for how AI agents reach the web: what they can access, how they identify themselves, and what publishers and creators get in return. Outside the day job, I founded Korext and created ACE, open source AI for any phone in Africa.
 
@@ -32,7 +32,7 @@ Each role sat where Google meets the businesses that build on it: advertisers, p
 
 Now
 
-### Product and Ecosystem Leader in AI Ecosystems
+### Product and Ecosystem Leader, AI Ecosystems
 
 Shaping strategy for how AI agents, platforms and publishers connect: access, identity, incentives and the protocols and standards that hold them together.
 
@@ -144,7 +144,7 @@ D.Eng, Artificial Intelligence and Machine Learning
 
 IN PROGRESS
 
-Born and raised in Kenya. By day I am a Product and Ecosystem Leader in AI Ecosystems at Google, where I have spent more than a decade, including five years shaping product and platform strategy for Chrome, used by billions of people. I invest in technology led founders in frontier markets with Black Angel Group and advise Silicon Xchange, which connects Silicon Valley and Africa.
+Born and raised in Kenya. By day I am a Product and Ecosystem Leader, AI Ecosystems at Google, where I have spent more than a decade, including five years shaping product and platform strategy for Chrome, used by billions of people. I invest in technology led founders in frontier markets with Black Angel Group and advise Silicon Xchange, which connects Silicon Valley and Africa.
 
 ---
 
@@ -396,7 +396,7 @@ No. ACE shares published guidance and tells people when and where to get human h
 
 ### Who created ACE?
 
-ACE was created by [Tom Bruno](https://tbrunoh.github.io/), a Product and Ecosystem Leader in AI Ecosystems at Google, as a personal project, and is maintained with the ACE contributors.
+ACE was created by [Tom Bruno](https://tbrunoh.github.io/), a Product and Ecosystem Leader, AI Ecosystems at Google, as a personal project, and is maintained with the ACE contributors.
 
 ---
 
@@ -712,7 +712,7 @@ If you know a place, a language or a channel, [ACE is open for contributors](htt
 
 [Image: Portrait of Tom Bruno]
 
-**Tom Bruno** is a Product and Ecosystem Leader in AI Ecosystems at Google, founder of Korext and creator of [ACE, the African Context Engine](https://tbrunoh.github.io/ace/). Born and raised in Kenya, he is based in the San Francisco Bay Area.
+**Tom Bruno** is a Product and Ecosystem Leader, AI Ecosystems at Google, founder of Korext and creator of [ACE, the African Context Engine](https://tbrunoh.github.io/ace/). Born and raised in Kenya, he is based in the San Francisco Bay Area.
 
 ## Sources
 
@@ -783,7 +783,7 @@ If you run a met service, an extension programme, a telecom or an advisory servi
 
 [Image: Portrait of Tom Bruno]
 
-**Tom Bruno** is a Product and Ecosystem Leader in AI Ecosystems at Google, founder of Korext and creator of [ACE, the African Context Engine](https://tbrunoh.github.io/ace/). Born and raised in Kenya, he is based in the San Francisco Bay Area.
+**Tom Bruno** is a Product and Ecosystem Leader, AI Ecosystems at Google, founder of Korext and creator of [ACE, the African Context Engine](https://tbrunoh.github.io/ace/). Born and raised in Kenya, he is based in the San Francisco Bay Area.
 
 ## Sources
 

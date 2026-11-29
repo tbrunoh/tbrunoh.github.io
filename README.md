@@ -1,6 +1,6 @@
 # tbrunoh.github.io
 
-The personal site of **Tom Bruno**, Product and Ecosystem Leader in AI Ecosystems at Google, founder of [Korext](https://korext.com) and creator of [ACE, the African Context Engine](https://tbrunoh.github.io/ace/).
+The personal site of **Tom Bruno**, Product and Ecosystem Leader, AI Ecosystems at Google, founder of [Korext](https://korext.com) and creator of [ACE, the African Context Engine](https://tbrunoh.github.io/ace/).
 
 Live at **[tbrunoh.github.io](https://tbrunoh.github.io)**. Static pages with no build step, served by GitHub Pages:
 
