@@ -410,14 +410,29 @@ Research
 
 By [Tom Bruno](https://tbrunoh.github.io/) · 29 November 2026 · Original research
 
-AI agents that work around the clock now book, buy and pay for people. They act on web pages: they read structured data, follow a checkout and pay with a card token. Much of African commerce works differently. A shop shows its goods on a page, then asks the buyer to continue on WhatsApp, and payment often runs on mobile money. This study measured where five African markets stand at that fork, against India, Brazil and the United States, on 75,532 home pages in 21 countries, with hypotheses registered before the data were read.
+AI agents that work around the clock now book, buy and pay for people: Google's Tasks in Gemini, Meta's Muse, OpenAI's dots, Anthropic's Claude Duet and SpaceXSI's Grok Bot all launched in 2026. They act on web pages: they read structured data, follow a checkout and pay with a card token. Much of African commerce works differently. A shop shows its goods on a page, then asks the buyer to continue on WhatsApp, and payment often runs on mobile money. This study measured where five African markets stand at that fork, against India, Brazil and the United States, on 75,532 home pages in 21 countries, with hypotheses registered before the data were read.
 
-[Read the full report (PDF, 18 pages)](https://tbrunoh.github.io/agentic-fork/24-7-Agents-African-Web.pdf) [Data and code on GitHub](https://github.com/tbrunoh/agentic-fork) [Preregistration](https://osf.io/p6xet)
+[Read the full report (PDF, 19 pages)](https://tbrunoh.github.io/agentic-fork/24-7-Agents-African-Web.pdf) [Data and code on GitHub](https://github.com/tbrunoh/agentic-fork) [Preregistration](https://osf.io/p6xet)
 
 - 1 in 14: commercial sites in the five African markets send buyers to WhatsApp or Telegram with no web checkout. In the United States: 2 of 1,885.
 - 3 times: as many US sites are walled to AI agents, by robots.txt rules or enterprise bot defences: 22.3%, against 6.2% to 8.6% in the five markets.
 - Half: of the AI training walls in Nigeria and Kenya sit inside Cloudflare's managed block. In the United States: 13%.
 - 77%: of sites with a payment rail other than chat in Kenya accept cards, the only method documented by the agent wallets in this study; 75% in Ghana, 100% in the United States.
+
+## No 24/7 agent for shoppers names an African launch market. In Nairobi, the merchant's agent is free to start; the shopper's is paid or out of reach.
+
+This study is about the AI agents that keep working when their owner is away: they place calls, book, buy and pay on a person's behalf. Five launched for people in 2026, and none names an African country as a launch market. Tasks in Gemini is free in six countries; in Kenya it needs a Google AI Pro or Ultra plan, it is not offered in Nigeria, and its calls and payments work only in the United States. Muse is live in seven countries and the Claude Duet preview in five, none of them in Africa. OpenAI's dots and SpaceXSI's Grok Bot come with paid plans. Meanwhile Meta offers its Business Agent, free to start, to businesses worldwide on WhatsApp.
+
+| Agent and maker | Launched | What it does | Where people can use it |
+|---|---|---|---|
+| Tasks in Gemini, Google | Testers, May 2026; free, 17 November | Calls businesses, books appointments and completes purchases with Google Pay | Free in the US, Canada, Japan, South Korea, Australia and India; with a Google AI Pro or Ultra plan in most other countries, including Kenya, but not Nigeria, the EEA, Switzerland or the UK; calls and payments in the US only |
+| Grok Bot, SpaceXSI, formerly xAI | Beta, 11 August 2026; 1.0, 11 November | A team of always-on Bots that share a cloud computer of their own, sign in to apps and run work | Paid Premium, Super and Ultra plans, and plans for teams |
+| Muse, Meta | 8 September 2026 | Errands, shopping, bookings and email, in its own app or in WhatsApp | US, Canada, Japan, Singapore, Mexico, Australia and the UK |
+| dots, OpenAI | 29 September 2026 | Agents with their own cloud computer and browser, working across more than 4,000 apps | ChatGPT Pro, Business and Enterprise plans, with a limited test on Plus; Pro not offered in the EEA, Switzerland or the UK |
+| Claude Duet, Anthropic | Research preview, 21 October 2026 | Watches connected apps and works in the background; asks before it sends, spends, signs or deletes | Waitlist for Pro, Max and Ultra subscribers in the US, Brazil, India, Indonesia and Japan |
+| Meta Business Agent, Meta, for businesses | Worldwide, 3 June 2026 | Answers customers, recommends products and closes sales for the business inside WhatsApp, Messenger and Instagram | Businesses worldwide, free to start; billed per token on the WhatsApp Business Platform from 1 August |
+
+Sources, checked 29 November 2026: Google's Tasks in Gemini post (17 November 2026) and Gemini Help; Meta's Muse announcements for the US, Canada, Japan, Singapore, Mexico, Australia and the UK; SpaceXSI's Grok Bot posts (11 August and 11 November 2026) and The X Subscription announcement (12 October 2026); OpenAI's dots launch (29 September 2026) and Help Center; Anthropic's Claude Duet preview (21 October 2026) and its 25 November expansion; Meta's Business Agent announcement (3 June 2026) and WhatsApp Business Platform pricing. This study runs none of these agents; it measures what they would meet on the web.
 
 ## Most of the web, everywhere, is a brochure an agent can read but not use
 
