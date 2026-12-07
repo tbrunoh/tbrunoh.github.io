@@ -442,7 +442,7 @@ Send returns questions and two-variant price checks to the merchant protocol; ke
 
 By [Tom Bruno](https://tbrunoh.github.io/) · 6 December 2026 · Original research
 
-[Read the report (PDF, 15 pages)](https://tbrunoh.github.io/browse-or-protocol/Shopping-Agent-Browse-or-Protocol.pdf) [Data and code on GitHub](https://github.com/tbrunoh/browse-or-protocol) [Preregistration](https://osf.io/3hnbe)
+[Read the report (PDF, 16 pages)](https://tbrunoh.github.io/browse-or-protocol/Shopping-Agent-Browse-or-Protocol.pdf) [Data and code on GitHub](https://github.com/tbrunoh/browse-or-protocol) [Preregistration](https://osf.io/3hnbe)
 
 - 8 to 10 s: for the median protocol run, against 66 to 68 seconds for browsing the accessibility tree.
 - 10 to 11: more answers right in every 100 through the protocol, on 751 gradable first-run tasks per model.
@@ -456,9 +456,9 @@ If I were building a shopping agent, I would start by sending returns questions 
 
 The protocol's clearest advantage was speed. Median protocol runs took 8 to 10 seconds, against 66 to 68 seconds for browsing the accessibility tree, and on 751 gradable first-run tasks per model the protocol got 10 to 11 more answers right in every 100. It did not cut the bill. Neither Claude Haiku 5.5 nor GPT-6 Luna met the registered target of halving tokens per correct answer: pooled over the stores where both routes answered at least one task correctly (233 and 251), the protocol used 1.16 and 1.14 times the tokens of browsing, with 95% intervals from just under 1 to about 1.4. On Claude Haiku 5.5 it cost about 3.2 cents per correct answer at list prices, against 0.8 cents for browsing.
 
-The typical protocol run used fewer tokens, a median of 27,230 against 39,867 on Claude Haiku 5.5, but a small share of expensive runs erased that saving in the pooled result: the top 5% of protocol runs held 35% of its tokens. Claude Haiku 5.5 charges five times more for prompts over 100,000 tokens, which widened the gap in dollars. Two conditions could reverse the decision. One is the task: the protocol cut tokens by two thirds or more on returns questions and roughly doubled or tripled them on cheapest-item searches. The other is the price list: GPT-6 Luna, whose higher band starts at 272,000 tokens, showed no clear gap in dollars. For a production agent, measure cost per correct answer for each task and watch the expensive runs, not only the median. In the registered title, pays back means savings on the agent's side, the tokens, dollars and seconds an agent spends per correct answer; it does not measure what a merchant earns from adopting a protocol.
+The typical protocol run used fewer tokens, a median of 27,241 against 39,867 on Claude Haiku 5.5, but a small share of expensive runs erased that saving in the pooled result: the top 5% of protocol runs held 35% of its tokens. Claude Haiku 5.5 charges five times more for prompts over 100,000 tokens, which widened the gap in dollars. Two conditions could reverse the decision. One is the task: the protocol cut tokens by about two thirds or more on returns questions and roughly doubled or tripled them on cheapest-item searches. The other is the price list: GPT-6 Luna, whose higher band starts at 272,000 tokens, showed no clear gap in dollars. For a production agent, measure cost per correct answer for each task and watch the expensive runs, not only the median. In the registered title, pays back means savings on the agent's side, the tokens, dollars and seconds an agent spends per correct answer; it does not measure what a merchant earns from adopting a protocol.
 
-The next question is whether an agent can know how heavy a page is before it opens it. The estimator study in the same registration at [osf.io/3hnbe](https://osf.io/3hnbe), on the Open Science Framework (OSF), builds on [The Reading Bill](https://tbrunoh.github.io/reading-bill/). From public crawl fields alone it predicts served HTML within a median 6%, and the accessibility tree within 22% without a browser. Its registered test against characters divided by four (H1) fails, because that rule reads each format's own text and does better once the text is in hand. Projected through the store study's price fit onto sampled shop home pages, a protocol would halve an agent's tokens on a price lookup for 7.8% of African pages and 5.9% of others. That is a projection, not observed savings, and the 1.9-point gap falls far short of the registered 10, so it gives no reason for a different routing policy in Africa.
+The next question is whether an agent can know how heavy a page is before it opens it. The estimator study in the same registration at [osf.io/3hnbe](https://osf.io/3hnbe), on the Open Science Framework (OSF), builds on [The Reading Bill](https://tbrunoh.github.io/reading-bill/). From public crawl fields alone it predicts served HTML within a median 6%, and the accessibility tree within 22% without a browser. Its registered test against characters divided by four (H1) fails, because that rule reads each format's own text and does better once the text is in hand. Projected through the store study's price fit onto shop home pages in the crawl, a protocol would halve an agent's tokens on a price lookup for 7.8% of African pages and 5.9% of others. That is a projection, not observed savings, and the 1.9-point gap falls far short of the registered 10, so it gives no reason for a different routing policy in Africa.
 
 ## Findings
 
@@ -471,9 +471,9 @@ The registered test (H5) needed the protocol to use at most half the tokens of b
 | Variant | Claude Haiku 5.5 | GPT-6 Luna |
 |---|---|---|
 | Main result: stricter grader, all tasks, stores where both routes answered correctly | 1.16 (0.98 to 1.38), 233 stores | 1.14 (0.95 to 1.35), 251 stores |
-| Pilot: 21 stores, price tasks, filed grader | 1.63 (1.06 to 2.64) | Not reported |
-| Price tasks only, filed grader | 1.63 (1.34 to 1.99), 168 stores | 1.57 (1.29 to 1.92) |
-| Price tasks only, stricter grader | 1.28 (1.03 to 1.57), 184 stores | Not reported |
+| Pilot: 30 stores run, 21 pooled, price tasks, filed grader | 1.63 (1.06 to 2.64) | Not reported |
+| Price tasks only, filed grader | 1.65 (1.36 to 2.00), 168 stores | 1.57 (1.29 to 1.92), 190 stores |
+| Price tasks only, stricter grader | 1.28 (1.03 to 1.57), 184 stores | 1.59 (1.28 to 1.95), 201 stores |
 | First runs only | 1.25 (1.06 to 1.47) | No repeated runs |
 | Runs that met a blocked step excluded | 1.18 (0.99 to 1.39) | 1.20 (0.99 to 1.44) |
 | Returns answer correct when either grader says so | 1.18 (1.00 to 1.39) | 1.13 (0.95 to 1.36) |
@@ -481,7 +481,7 @@ The registered test (H5) needed the protocol to use at most half the tokens of b
 
 ### Most protocol runs were cheaper; a long tail of expensive runs erased the saving
 
-The median protocol run was cheaper than the median browsing run: 27,230 tokens against 39,867 on Claude Haiku 5.5, and 15,245 against 23,718 on GPT-6 Luna. The top 5% of protocol runs held 35% of protocol tokens on Claude Haiku 5.5 and 42% on GPT-6 Luna, and the top 1% passed one million tokens on Claude Haiku 5.5. Runs stopped by the token limit held 28% of protocol tokens on Claude Haiku 5.5 (17% on GPT-6 Luna), from 43 capped runs against 3 for browsing.
+The median protocol run was cheaper than the median browsing run: 27,241 tokens against 39,867 on Claude Haiku 5.5, and 15,245 against 23,718 on GPT-6 Luna. The top 5% of protocol runs held 35% of protocol tokens on Claude Haiku 5.5 and 42% on GPT-6 Luna, and the top 1% passed one million tokens on Claude Haiku 5.5. Runs stopped by the token limit held 29% of protocol tokens on Claude Haiku 5.5 (17% on GPT-6 Luna), from 44 capped runs against 3 for browsing.
 
 ### The task decides whether the protocol saves
 
@@ -491,7 +491,7 @@ The protocol cut tokens by about two thirds to nearly three quarters on the retu
 
 ### On Claude Haiku 5.5 the protocol cost nearly four times as much per correct answer
 
-Claude Haiku 5.5 charges five times more for any request whose prompt passes 100,000 tokens. Of 897 first protocol runs, 182 sent at least one request over that line as tool results and history built up; the protocol's tool definitions, 13,277 characters against 727 for browsing, travel with every request, though the study did not separate how much of the gap came from them rather than from tool results and history. Per correct answer, the protocol cost $0.032 against $0.008 for browsing, 3.88 times as much (2.64 to 5.71). GPT-6 Luna, whose higher band starts at 272,000 tokens, showed no clear gap in dollars: 1.11 (0.84 to 1.45).
+Claude Haiku 5.5 charges five times more for any request whose prompt passes 100,000 tokens. Of 898 first protocol runs, 183 sent at least one request over that line as tool results and history built up; the protocol's tool definitions, 13,277 characters against 727 for browsing, travel with every request, though the study did not separate how much of the gap came from them rather than from tool results and history. Per correct answer, the protocol cost $0.032 against $0.008 for browsing, 3.88 times as much (2.64 to 5.71). GPT-6 Luna, whose higher band starts at 272,000 tokens, showed no clear gap in dollars: 1.11 (0.84 to 1.45).
 
 ### The protocol answers faster and more often right
 
@@ -532,7 +532,7 @@ For served HTML, the page a fetch tool pastes into a model, the estimator's medi
 
 ### The accessibility tree can be predicted without a browser
 
-The accessibility tree, the cheapest format that kept accuracy in The Reading Bill, normally needs a browser render. From crawl fields alone the estimator predicted it within a median 21.5% (95% interval 21.1% to 21.9%), inside the registered 25% line, so H2 holds. The error was the same on African pages (21.4%) as on others (21.5%).
+The accessibility tree, the cheapest format that kept accuracy in The Reading Bill, normally needs a browser render. From crawl fields alone the estimator predicted it within a median 21.5% (95% interval 21.1% to 21.9%), inside the registered 25% line, so H2 holds. The error was nearly the same on African pages (21.4%) as on others (21.5%).
 
 ### A model trained without African pages works nearly as well on them
 
@@ -566,12 +566,12 @@ Three of the seven registered hypotheses pass, all from the estimator study: H2,
 | Status | What it covers |
 |---|---|
 | Run as registered | H1 to H7 and the frontier check, on the registered measures, with the GPT-6 Luna replication |
-| Changed after filing | Stricter price grader made primary during the main run, after counts for the first seven stores and 12 Claude Fable 5.2 runs had been seen; returns answers correct only when both graders agree, a rule fixed in code but not filed; the returns part of H6 computed after the analysis code was written; H7 limited to shop home pages and the price lookup threshold; pages with no declared language grouped together; Set B stratified by region and page type only; the title script used in place of declared language as a feature; byte caps in place of BigQuery dry runs |
+| Changed after filing | Stricter price grader made primary during the main run, after counts for the first seven stores and 12 Claude Fable 5.2 runs had been seen; returns answers correct only when both graders agree, a rule fixed in code but not filed; the returns part of H6 computed after the analysis code was written; H7 limited to shop home pages and the price lookup threshold, and scored on all shop software rather than first on Shopify pages as the dated update said; pages with no declared language grouped together; Set B stratified by region and page type only; the title script used in place of declared language as a feature; byte caps in place of BigQuery dry runs |
 | Not run | WebMCP and the add-to-cart test; the served HTML replay model; validation on the 1 December 2026 crawl; scoring the full crawl and ranking page components; 1,334 of the 2,000 tokenizer calibration pages |
 
 ## Africa and the rest of the web
 
-On tokens, African stores look like the rest: the protocol ratio overlaps across regions for both models. The one visible difference is accuracy on Claude Haiku 5.5, where the protocol's edge seen elsewhere did not appear on African stores. With 58 to 63 African stores per model, these store comparisons are descriptive, not tests.
+On tokens, African stores look like the rest: the protocol ratio overlaps across regions for both models. The one visible difference is accuracy on Claude Haiku 5.5, where the protocol's edge seen elsewhere did not appear on African stores. With 58 to 63 African stores per model, these store comparisons are descriptive, not tests. Correct shares are on the stores where both routes answered at least one task correctly.
 
 | Region and model | Stores | Protocol tokens per correct answer, relative to browsing | Correct, protocol | Correct, browsing |
 |---|---|---|---|---|
@@ -580,7 +580,7 @@ On tokens, African stores look like the rest: the protocol ratio overlaps across
 | Africa, GPT-6 Luna | 63 | 1.27 (0.89 to 1.80) | 84.5% | 78.5% |
 | Rest of the web, GPT-6 Luna | 188 | 1.09 (0.88 to 1.35) | 84.8% | 73.8% |
 
-In the 300-store sample, African store home pages were lighter: a median of 3,796 tokens of accessibility tree against 4,342 elsewhere. Among the 648 stores measured before sampling, 63% of 167 African stores and 60% of 481 others sat below the 5,146-token price crossover. Across the crawl the gap is small, and at the heavy end it runs the other way. Of 99,896 African shop home pages, the estimator projects that 7.8% are heavy enough for the protocol to halve an agent's tokens on a price lookup, against 5.9% of other shop home pages, a gap of 1.9 points (95% interval 1.3 to 2.5). The registered regional map (H7) needed at least 10 points, so it fails. Asia and South America sit above Africa, and North America, where shop home pages are lightest, is lowest. This is a projection for a price lookup on sampled shop home pages, not observed savings, and it gives no reason for a different routing policy for African stores.
+In the 300-store sample, African store home pages were lighter: a median of 3,796 tokens of accessibility tree against 4,342 elsewhere. Among the 648 stores measured before sampling, 63% of 167 African stores and 60% of 481 others sat below the 5,146-token price crossover. Across the crawl the gap is small, and at the heavy end it runs the other way. Of 99,896 African shop home pages, the estimator projects that 7.8% are heavy enough for the protocol to halve an agent's tokens on a price lookup, against 5.9% of other shop home pages, a gap of 1.9 points (95% interval 1.3 to 2.5). The registered regional map (H7) needed at least 10 points, so it fails. Asia and South America sit above Africa, and North America, where shop home pages are lightest, is lowest. This is a projection for a price lookup on shop home pages in the crawl, not observed savings, and it gives no reason for a different routing policy for African stores.
 
 | Region | Shop home pages scored | Median projected accessibility tree tokens | Share where a protocol would halve tokens |
 |---|---|---|---|
@@ -599,7 +599,7 @@ The protocol is worth using for speed, accuracy and some tasks, not as a general
 
 - Agent builders: route by task. Start by sending returns questions and two-variant price checks to the Shopify protocol tools tested here, where they used about a quarter to a half of the tokens. Browse for a single price on a light page and for cheapest-item searches, where the protocol used two to three times the tokens. The study tested read-only answers, not purchases or other protocol implementations.
 
-- Agent builders: bound the tail and watch the price list. Cap run length and the size of tool results, since runs stopped by the token limit held 28% of protocol tokens on Claude Haiku 5.5. On models that charge more for long prompts, a token tie can become a fourfold dollar gap.
+- Agent builders: bound the tail and watch the price list. Cap run length and the size of tool results, since runs stopped by the token limit held 29% of protocol tokens on Claude Haiku 5.5. On models that charge more for long prompts, a token ratio near 1 can become a fourfold dollar gap.
 
 - Agent builders: read the accessibility tree, not the HTML, when cost matters. Served HTML took 7 to 13 times the tokens per correct answer, though it was 10 to 11 points more accurate.
 
@@ -611,7 +611,7 @@ The protocol is worth using for speed, accuracy and some tasks, not as a general
 
 ## How the study ran
 
-The store study ran 4,455 agent runs on 300 live Shopify stores on 6 and 7 December 2026 (Coordinated Universal Time, UTC), for $157.77 at list prices, under an automatic stop at $205. Shopify's bots team was told about the study on 6 December, before the main run.
+The store study ran 4,456 agent runs on 300 live Shopify stores on 6 and 7 December 2026 (Coordinated Universal Time, UTC), for $157.77 at list prices, under an automatic stop at $205. Shopify's bots team was told about the study on 6 December, before the main run.
 
 - Stores. 800 candidates from Shopify origins in the HTTP Archive: 200 African stores, placed by the Chrome UX Report country, and 600 others drawn evenly across popularity ranks. 648 passed a prescreen (robots.txt, a product feed with at least three products, theme and home page weight). The 300 drawn, 75 of them African, are stratified by region, page weight, catalogue size and theme; 274 yielded at least one task. Pilot stores are excluded.
 
@@ -641,7 +641,7 @@ The estimator study ran on 7 December 2026 (UTC), for $2.78 in model calls and a
 
 - Mixed model. Log markup tokens (served HTML minus visible text) with crossed random effects for platform and country, and declared language as a fixed effect; levels with fewer than 30 pages are pooled. The interval comes from a parametric bootstrap of 200 refits.
 
-- Regional map. The estimator scored every shop home page that the Chrome UX Report places in an African country, and a tenth of the rest chosen by a fixed hash of the page address. The threshold comes from the H6 price fit, solved for the page weight at which browsing costs twice the protocol: 13,745 tokens (95% interval 10,333 to 18,623) in the agent's browser. On the store study's 292 home pages that browser weighed pages 1.10 times the estimator's own render, which puts the threshold at 12,497 in the estimator's units. That threshold sits at the top of the store sample's page weights, so the map stretches the straight-line fit to the edge of its data, and the fit comes from Shopify stores but is applied to all shop software.
+- Regional map. The estimator scored every shop home page that the Chrome UX Report places in an African country, and a tenth of the rest chosen by a fixed hash of the page address. The threshold comes from the H6 price fit, solved for the page weight at which browsing costs twice the protocol: 13,745 tokens (95% interval 10,333 to 18,623) in the agent's browser. On the store study's 292 home pages that browser weighed pages 1.10 times the estimator's own render, which puts the threshold at 12,497 in the estimator's units. That threshold sits at the top of the store sample's page weights, so the map stretches the straight-line fit to the edge of its data, and the fit comes from Shopify stores but is applied to all shop software. Each page's chance of passing the threshold is taken from the estimator's held-out errors for its set, and the shares are averages of those chances.
 
 - Page questions. Each question comes from structured data, or for phone numbers a telephone link, whose value also appears in the page's visible text, one question per page, on pages where every format held at most 60,000 tokens, asked with The Reading Bill's prompt.
 
@@ -649,7 +649,7 @@ The estimator study ran on 7 December 2026 (UTC), for $2.78 in model calls and a
 
 Item 2 changes one verdict: run as coded, H6 would have passed on the price lookup alone, and it fails once the returns question is included as registered. No other item changes a verdict.
 
-- Stricter price grader. A dated update on 6 December, filed during the main run with about half of the 300 stores run and before any main result was computed, made the stricter grader primary. While monitoring the run, the author had seen counts of right and wrong answers per route for the first seven stores and the correctness of the first 12 Claude Fable 5.2 runs. Under the filed grader, price tasks give 1.63 on Claude Haiku 5.5 (1.34 to 1.99) and 1.57 on GPT-6 Luna (1.29 to 1.92).
+- Stricter price grader. A dated update on 6 December, filed during the main run with about half of the 300 stores run and before any main result was computed, made the stricter grader primary. While monitoring the run, the author had seen counts of right and wrong answers per route for the first seven stores and the correctness of the first 12 Claude Fable 5.2 runs. Under the filed grader, price tasks give 1.65 on Claude Haiku 5.5 (1.36 to 2.00) and 1.57 on GPT-6 Luna (1.29 to 1.92).
 
 - H6 scope. The analysis code, written before any main result was computed, tested the price lookup only. The returns part of H6 was computed afterwards with the same method and is reported above.
 
@@ -657,7 +657,9 @@ Item 2 changes one verdict: run as coded, H6 would have passed on the price look
 
 - Policy pages read a day late. Refund policies were read on 7 December, after the runs; a store that changed its policy in between could be misgraded.
 
-- Machine restart. The cloud machine restarted at about 19:49 UTC on 6 December. The run resumed from saved progress, and about six stores in flight had their tasks rebuilt; the rebuilt tasks were not compared with the originals.
+- Machine restart. The cloud machine restarted at about 19:49 UTC on 6 December. The run resumed from saved progress, and about six stores in flight had their tasks rebuilt; the rebuilt tasks were not compared with the originals. The restart left null bytes in front of one complete run record, which is read after they are stripped.
+
+- Regional map scope. The dated update said H7 would first be applied to comparable Shopify home pages, within the observed page weight range, and would report the share of African pages inside that range. The map instead scores all shop home pages, and a Shopify-only map was not computed. Inside the 5th to 95th percentile of the store sample's page weights (956 to 13,756 tokens), where the price crossover was tested, sit 86.5% of African and 88.5% of other shop home pages.
 
 - Repeated cells. The analysis code pools repeated runs with first runs. First runs alone give 1.25 (1.06 to 1.47) on Claude Haiku 5.5; GPT-6 Luna had no repeats.
 
@@ -703,7 +705,13 @@ Item 2 changes one verdict: run as coded, H6 would have passed on the price look
 
 Disclosure. This is personal work, not tied to Google. The author is Product and Ecosystem Leader, AI Ecosystems at Google, and Google makes products the study measures or compares: Gemini models, Chrome, and the Universal Commerce Protocol, which Google developed with Shopify. The study uses no internal or confidential Google data and no Google funding. Model and cloud costs are paid by the author's company, Korext, and every vendor and route is treated the same way.
 
-Data. Token counts, page and store URLs, agent answers, task definitions, grades, the estimator with its estimates for the scored shop home pages, and code are released with the published report, not page text, which belongs to the sites and stores, and no personal data. They are at [github.com/tbrunoh/browse-or-protocol](https://github.com/tbrunoh/browse-or-protocol), archived on Zenodo at [doi.org/10.5281/zenodo.24917821](https://doi.org/10.5281/zenodo.24917821), beside the registration and its dated update at [osf.io/3hnbe](https://osf.io/3hnbe).
+Data. Token counts, page and store URLs, agent answers, task definitions, grades, the estimator's estimates for the scored shop home pages, and code are released with the published report, not page text, which belongs to the sites and stores, and no personal data: email addresses in agent answers and grader notes are replaced with [email]. They are at [github.com/tbrunoh/browse-or-protocol](https://github.com/tbrunoh/browse-or-protocol), archived on Zenodo at [doi.org/10.5281/zenodo.24917821](https://doi.org/10.5281/zenodo.24917821), beside the registration and its dated update at [osf.io/3hnbe](https://osf.io/3hnbe).
+
+Dates. Times in this report are UTC; it was published on the evening of 6 December 2026, Pacific time.
+
+Next. On a site with no protocol, should an agent read the accessibility tree or look at a screenshot? Study 4, [When Should an Agent Look? Perception Routing for the Web Without APIs](https://osf.io/wfqte), is registered on the Open Science Framework.
+
+Cite as. Tom Bruno (2026). When Should a Shopping Agent Browse, and When Should It Use a Protocol? Zenodo. [doi.org/10.5281/zenodo.24917821](https://doi.org/10.5281/zenodo.24917821)
 
 Sources
 
@@ -718,10 +726,6 @@ Sources
 - [HTTP Archive](https://httparchive.org/), crawl of 1 November 2026, queried in BigQuery
 
 - [Chrome UX Report](https://developer.chrome.com/docs/crux), country popularity ranks for October 2026
-
-The next question. On a site with no protocol, should an agent read the accessibility tree or look at a screenshot? Study 4, [When Should an Agent Look? Perception Routing for the Web Without APIs](https://osf.io/wfqte), is registered and has not yet run.
-
-Cite as: Tom Bruno (2026). When Should a Shopping Agent Browse, and When Should It Use a Protocol? https://tbrunoh.github.io/browse-or-protocol/. Data and code: [doi:10.5281/zenodo.24917821](https://doi.org/10.5281/zenodo.24917821). Preregistration: [osf.io/3hnbe](https://osf.io/3hnbe).
 
 ---
 
