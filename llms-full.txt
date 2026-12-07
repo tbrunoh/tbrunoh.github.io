@@ -1,6 +1,6 @@
 # Tom Bruno: full text
 
-> The full text of tbrunoh.github.io for AI agents and readers who prefer plain text: the home page, the ACE project page, When Should a Shopping Agent Browse, 24/7 Agents and the African Web, The Reading Bill, the ACE tokenizer audit and both essays, with every source link. A shorter summary is at https://tbrunoh.github.io/llms.txt. Updated 6 December 2026.
+> The full text of tbrunoh.github.io for AI agents and readers who prefer plain text: the home page, the ACE project page, When Should a Shopping Agent Browse, 24/7 Agents and the African Web, The Reading Bill, the ACE tokenizer audit and both essays, with every source link. A shorter summary is at https://tbrunoh.github.io/llms.txt. Updated 7 December 2026.
 
 ---
 
@@ -452,9 +452,9 @@ Registered on the Open Science Framework as What a Web Page Costs an AI Agent to
 
 ## The decision
 
-If I were building a shopping agent, I would start by sending returns questions and two-variant price checks to the merchant protocol, and keep browsing for a single price on a light page and for cheapest-item searches. That is where the results point on the 300 live Shopify stores tested, through the Universal Commerce Protocol tools those stores expose, on read-only questions.
+If I were building a shopping agent, I would start by sending returns questions and two-variant price checks to the merchant protocol, and keep browsing for a single price on a light page and for cheapest-item searches. That is where the results point on the 300 live Shopify stores tested, through the Universal Commerce Protocol tools those stores expose, on read-only questions. A light page here is a store home page whose accessibility tree holds fewer than about 5,100 tokens. Below that weight, browsing used fewer tokens than the protocol for a single named price on Claude Haiku 5.5; the crossover was measured for that task and model only, not as a universal cutoff. The returns saving rests on a policies tool Shopify maintains only until 15 January 2027, and its replacement was not tested.
 
-The protocol's clearest advantage was speed. Median protocol runs took 8 to 10 seconds, against 66 to 68 seconds for browsing the accessibility tree, and on 751 gradable first-run tasks per model the protocol got 10 to 11 more answers right in every 100. It did not cut the bill. Neither Claude Haiku 5.5 nor GPT-6 Luna met the registered target of halving tokens per correct answer: pooled over the stores where both routes answered at least one task correctly (233 and 251), the protocol used 1.16 and 1.14 times the tokens of browsing, with 95% intervals from just under 1 to about 1.4. On Claude Haiku 5.5 it cost about 3.2 cents per correct answer at list prices, against 0.8 cents for browsing.
+The protocol's clearest advantage was speed. Median protocol runs took 8 to 10 seconds, against 66 to 68 seconds for browsing the accessibility tree, and on 751 gradable first-run tasks per model the protocol got 10 to 11 more answers right in every 100. Neither Claude Haiku 5.5 nor GPT-6 Luna met the registered target of halving tokens per correct answer: pooled over the stores where both routes answered at least one task correctly (233 and 251), the protocol used 1.16 and 1.14 times the tokens of browsing, with 95% intervals from just under 1 to about 1.4. At list prices, the protocol cost nearly four times as much per correct answer on Claude Haiku 5.5, about 3.2 cents against 0.8 cents for browsing; on GPT-6 Luna neither route was clearly cheaper in dollars.
 
 The typical protocol run used fewer tokens, a median of 27,241 against 39,867 on Claude Haiku 5.5, but a small share of expensive runs erased that saving in the pooled result: the top 5% of protocol runs held 35% of its tokens. Claude Haiku 5.5 charges five times more for prompts over 100,000 tokens, which widened the gap in dollars. Two conditions could reverse the decision. One is the task: the protocol cut tokens by about two thirds or more on returns questions and roughly doubled or tripled them on cheapest-item searches. The other is the price list: GPT-6 Luna, whose higher band starts at 272,000 tokens, showed no clear gap in dollars. For a production agent, measure cost per correct answer for each task and watch the expensive runs, not only the median. In the registered title, pays back means savings on the agent's side, the tokens, dollars and seconds an agent spends per correct answer; it does not measure what a merchant earns from adopting a protocol.
 
@@ -479,13 +479,15 @@ The registered test (H5) needed the protocol to use at most half the tokens of b
 | Returns answer correct when either grader says so | 1.18 (1.00 to 1.39) | 1.13 (0.95 to 1.36) |
 | All stores, including those where only one route answered correctly | 1.15 | 1.11 |
 
+The stricter price grader in the main result was made primary by a dated update filed during the main run, after some grades had been seen. Rows labelled filed grader use the grader as registered; Deviations and limitations gives the detail.
+
 ### Most protocol runs were cheaper; a long tail of expensive runs erased the saving
 
 The median protocol run was cheaper than the median browsing run: 27,241 tokens against 39,867 on Claude Haiku 5.5, and 15,245 against 23,718 on GPT-6 Luna. The top 5% of protocol runs held 35% of protocol tokens on Claude Haiku 5.5 and 42% on GPT-6 Luna, and the top 1% passed one million tokens on Claude Haiku 5.5. Runs stopped by the token limit held 29% of protocol tokens on Claude Haiku 5.5 (17% on GPT-6 Luna), from 44 capped runs against 3 for browsing.
 
 ### The task decides whether the protocol saves
 
-The protocol cut tokens by about two thirds to nearly three quarters on the returns policy question, where it has a dedicated policies tool. It cut them by 47% to 62% on the two-variant price sum, where one product lookup can return both prices. On a single named price neither route was clearly cheaper (1.06 and 0.98). On the cheapest-item search, the protocol used 1.9 to 2.8 times the tokens.
+The protocol cut tokens by about two thirds to nearly three quarters on the returns policy question, where the older search_shop_policies_and_faqs tool can answer it in one call. Shopify maintains that tool only until 15 January 2027, and its replacement, ask_business, could not be used with the study's agent profile, so the saving has not been tested on the replacement. It cut them by 47% to 62% on the two-variant price sum, where one product lookup can return both prices. On a single named price neither route was clearly cheaper (1.06 and 0.98). On the cheapest-item search, the protocol used 1.9 to 2.8 times the tokens.
 
 [Figure: The protocol saves on some tasks and costs more on others. Protocol tokens per correct answer over browsing, by task, with 95% intervals; the shaded band is the registered target. Store study, 6 and 7 December 2026 · stricter grader · pooled over stores where both routes answered correctly at least once]
 
@@ -556,7 +558,7 @@ Three of the seven registered hypotheses pass, all from the estimator study: H2,
 | H2, no browser needed | Accessibility tree tokens predicted from crawl fields with a median error of 25% or less | 21.5% (21.1% to 21.9%) on 11,564 pages | Holds |
 | H3, it travels | Served HTML error on the other set no more than 10 points above held-out error at home, in both directions | 1.4 points from other regions to Africa; 0.3 points from Africa to other regions | Holds |
 | H4, software over language | Platform variance at least twice that of country and language combined, lower 95% bound of the ratio above 1 | 6.6 (4.8 to 9.2): platform 30.3%, country 1.5%, language 3.1% | Holds |
-| H5, Claude Haiku 5.5 | Protocol tokens per correct answer at most half of browsing (upper 95% bound at most 0.5), with completion no more than 5 points lower | 1.16 (0.98 to 1.38) on 233 stores; 79% correct against 72% | Fails |
+| H5, Claude Haiku 5.5 | Protocol tokens per correct answer at most half of browsing (upper 95% bound at most 0.5), with completion no more than 5 points lower; the registration counts a task as completed when its answer matches ground truth | 1.16 (0.98 to 1.38) on 233 stores; 79% correct against 72% | Fails |
 | H5 replication, GPT-6 Luna | Same rule | 1.14 (0.95 to 1.35) on 251 stores; 85% correct against 75% | Fails |
 | H6, price lookup | Browsing cheaper at the 5th percentile of page weight, with the crossover and its interval inside the 5th to 95th percentile | At a 956-token page, fitted browsing cost 18,404 tokens against 35,897 for the protocol; crossover 5,146 (3,986 to 6,585) inside 956 to 13,756 | Holds |
 | H6, returns question | Same rule | At a 956-token page, fitted browsing cost 19,678 tokens against 15,206 for the protocol; the protocol is cheaper at every observed page weight | Fails |
@@ -565,8 +567,8 @@ Three of the seven registered hypotheses pass, all from the estimator study: H2,
 
 | Status | What it covers |
 |---|---|
-| Run as registered | H1 to H7 and the frontier check, on the registered measures, with the GPT-6 Luna replication |
-| Changed after filing | Stricter price grader made primary during the main run, after counts for the first seven stores and 12 Claude Fable 5.2 runs had been seen; returns answers correct only when both graders agree, a rule fixed in code but not filed; the returns part of H6 computed after the analysis code was written; H7 limited to shop home pages and the price lookup threshold, and scored on all shop software rather than first on Shopify pages as the dated update said; pages with no declared language grouped together; Set B stratified by region and page type only; the title script used in place of declared language as a feature; byte caps in place of BigQuery dry runs |
+| Registered hypotheses evaluated | H1 to H7 and the frontier check, on the registered measures, with the GPT-6 Luna replication |
+| Changed after filing | Stricter price grader made primary during the main run, after counts for the first seven stores and 12 Claude Fable 5.2 runs had been seen; returns answers correct only when both graders agree, a rule fixed in code but not filed; the returns part of H6 computed after the analysis code was written; H7 limited to shop home pages and the price lookup threshold, and scored on all shop software rather than first on Shopify pages as the dated update said; pages with no declared language grouped together; Set B stratified by region and page type only; the title script used in place of declared language as a feature; byte caps in place of BigQuery dry runs; tool definitions read live from each store rather than pinned and published; tool calls not logged |
 | Not run | WebMCP and the add-to-cart test; the served HTML replay model; validation on the 1 December 2026 crawl; scoring the full crawl and ranking page components; 1,334 of the 2,000 tokenizer calibration pages |
 
 ## Africa and the rest of the web
@@ -597,7 +599,7 @@ The map is a projection through the estimator, not a measurement. Outside Africa
 
 The protocol is worth using for speed, accuracy and some tasks, not as a general way to cut an agent's token bill.
 
-- Agent builders: route by task. Start by sending returns questions and two-variant price checks to the Shopify protocol tools tested here, where they used about a quarter to a half of the tokens. Browse for a single price on a light page and for cheapest-item searches, where the protocol used two to three times the tokens. The study tested read-only answers, not purchases or other protocol implementations.
+- Agent builders: route by task. Start by sending returns questions and two-variant price checks to the Shopify protocol tools tested here, where they used about a quarter to a half of the tokens. The returns saving came from a tool Shopify maintains until 15 January 2027; its replacement was not tested. Browse for a single price on a light page and for cheapest-item searches, where the protocol used two to three times the tokens. The study tested read-only answers, not purchases or other protocol implementations.
 
 - Agent builders: bound the tail and watch the price list. Cap run length and the size of tool results, since runs stopped by the token limit held 29% of protocol tokens on Claude Haiku 5.5. On models that charge more for long prompts, a token ratio near 1 can become a fourfold dollar gap.
 
@@ -617,7 +619,7 @@ The store study ran 4,456 agent runs on 300 live Shopify stores on 6 and 7 Decem
 
 - Tasks. Four read-only tasks, built for each store and fixed before its runs: the price of a named product (267 stores), the store's returns window in days (274), the cheapest in-stock product of a stated type (244), and the sum of two named variant prices (113). Price tasks were built only where the product page showed the feed's price.
 
-- Routes. Accessibility tree browsing in headless Chromium, with requests signed by Web Bot Auth and robots.txt followed; the protocol's catalogue, product and policies tools; and served HTML on 50 planned stores. WebMCP (tools a page exposes to a browser agent, under a Chrome origin trial) and the add-to-cart test, both exploratory in the registration, were not run.
+- Routes. Accessibility tree browsing in headless Chromium, with requests signed by Web Bot Auth and robots.txt followed; the protocol's read-only tools, read live from each store at the start of every run; and served HTML on 50 planned stores. Every store in the runs offered the same five protocol tools: search_catalog, lookup_catalog, get_product and ask_business from the Universal Commerce Protocol endpoint at /api/ucp/mcp, and search_shop_policies_and_faqs from the older Storefront endpoint at /api/mcp. On 11 November 2026 Shopify announced that ask_business replaces search_shop_policies_and_faqs, which it will maintain until 15 January 2027. Every protocol call carried the study's agent profile, which declared protocol version 2026-04-08. WebMCP (tools a page exposes to a browser agent, under a Chrome origin trial) and the add-to-cart test, both exploratory in the registration, were not run.
 
 - Models. Claude Haiku 5.5 ran every store and task on both routes, with 10% of cells repeated; GPT-6 Luna on the Flex tier ran the same cells. DeepSeek V4.1 Flash ran on 44 of 50 planned stores, Claude Fable 5.2 on 20 store and task pairs and Gemini 4 Neon on 16 of its 20. Each run stopped at 12 model requests, at 600 seconds, or after the first request that took its cumulative prompt tokens past 600,000, so a capped run can end well above that figure.
 
@@ -656,6 +658,8 @@ Item 2 changes one verdict: run as coded, H6 would have passed on the price look
 - Returns grading rule. The registration named two graders blind to the route but no rule for a disagreement. The both-correct rule was fixed in the grading code before any grade was seen; it was not filed on OSF. Counting an answer correct when either grader says so gives 1.18 (1.00 to 1.39) on Claude Haiku 5.5 and 1.13 (0.95 to 1.36) on GPT-6 Luna.
 
 - Policy pages read a day late. Refund policies were read on 7 December, after the runs; a store that changed its policy in between could be misgraded.
+
+- Replacement policies tool not usable. Every store listed ask_business, but Shopify serves it only to agents whose profile declares its ask capability on protocol version 2026-08-25 or the draft version, and the study's profile declared version 2026-04-08 without it. A check on 7 December with the same profile returned a tool not found error for ask_business on two stores, one of them in the study, and one logged answer reports that the tool failed on every attempt. Returns answers on the protocol route therefore most likely came from search_shop_policies_and_faqs, while the definition of ask_business, about 1,900 of the 13,277 characters of tool definitions, travelled with every request. The registration said tool schemas would be pinned and published and that every run would log its tool calls; the definitions were read live from each store, and the logs record tokens for each model request but not which tool was called.
 
 - Machine restart. The cloud machine restarted at about 19:49 UTC on 6 December. The run resumed from saved progress, and about six stores in flight had their tasks rebuilt; the rebuilt tasks were not compared with the originals. The restart left null bytes in front of one complete run record, which is read after they are stripped.
 
@@ -705,9 +709,9 @@ Item 2 changes one verdict: run as coded, H6 would have passed on the price look
 
 Disclosure. This is personal work, not tied to Google. The author is Product and Ecosystem Leader, AI Ecosystems at Google, and Google makes products the study measures or compares: Gemini models, Chrome, and the Universal Commerce Protocol, which Google developed with Shopify. The study uses no internal or confidential Google data and no Google funding. Model and cloud costs are paid by the author's company, Korext, and every vendor and route is treated the same way.
 
-Data. Token counts, page and store URLs, agent answers, task definitions, grades, the estimator's estimates for the scored shop home pages, and code are released with the published report, not page text, which belongs to the sites and stores, and no personal data: email addresses in agent answers and grader notes are replaced with [email]. They are at [github.com/tbrunoh/browse-or-protocol](https://github.com/tbrunoh/browse-or-protocol), archived on Zenodo at [doi.org/10.5281/zenodo.24917821](https://doi.org/10.5281/zenodo.24917821), beside the registration and its dated update at [osf.io/3hnbe](https://osf.io/3hnbe).
+Data. Token counts, page and store URLs, agent answers, task definitions, grades, the estimator's estimates for the scored shop home pages, and code are released with the published report, not page text, which belongs to the sites and stores, and no personal data: email addresses in agent answers and grader notes are replaced with [email]. They are at [github.com/tbrunoh/browse-or-protocol](https://github.com/tbrunoh/browse-or-protocol), archived on Zenodo at [doi.org/10.5281/zenodo.24917821](https://doi.org/10.5281/zenodo.24917821), beside the registration and its dated updates at [osf.io/3hnbe](https://osf.io/3hnbe).
 
-Dates. Times in this report are UTC; it was published on the evening of 6 December 2026, Pacific time.
+Dates. Times in this report are UTC; it was published on the evening of 6 December 2026, Pacific time, and corrected on 7 December 2026.
 
 Next. On a site with no protocol, should an agent read the accessibility tree or look at a screenshot? Study 4, [When Should an Agent Look? Perception Routing for the Web Without APIs](https://osf.io/wfqte), is registered on the Open Science Framework.
 
@@ -715,13 +719,17 @@ Cite as. Tom Bruno (2026). When Should a Shopping Agent Browse, and When Should 
 
 Sources
 
-- [What a Web Page Costs an AI Agent to Read, and Whether a Protocol Pays Back](https://osf.io/3hnbe), OSF preregistration, 6 December 2026, with its dated update of the same day
+- [What a Web Page Costs an AI Agent to Read, and Whether a Protocol Pays Back](https://osf.io/3hnbe), OSF preregistration, 6 December 2026, with dated updates of 6 and 7 December 2026
 
 - [The Reading Bill](https://tbrunoh.github.io/reading-bill/), Tom Bruno, 2026
 
 - [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing), Anthropic, for the Claude Haiku 5.5 price tier above 100,000 tokens
 
 - [GPT-6 Luna model page](https://developers.openai.com/api/docs/models/gpt-6-luna), OpenAI, for its price tier above 272,000 tokens
+
+- [Storefront MCP policies and FAQs tool is being deprecated in favor of UCP MCP ask tool](https://shopify.dev/changelog/posts/storefront-mcp-policies-and-faqs-tool-is-being-deprecated-in-favor-of-ucp-mcp-ask-tool), Shopify developer changelog, 11 November 2026
+
+- [Ask](https://shopify.dev/docs/agents/ask), Shopify developer documentation, for the agent profile ask_business requires
 
 - [HTTP Archive](https://httparchive.org/), crawl of 1 November 2026, queried in BigQuery
 
