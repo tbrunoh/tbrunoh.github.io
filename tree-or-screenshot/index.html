@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Should a Web Agent See: the Tree, a Screenshot, or Both? | Tom Bruno</title>
+<meta name="description" content="Small model web agents completed 90.9% of tasks with the full accessibility tree against 62.8% with screenshots, at no clear cost difference, but hidden instructions in the tree misled two of three models.">
+<meta name="author" content="Tom Bruno">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tbrunoh.github.io/tree-or-screenshot/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI agents">
+<link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full text for AI agents">
+<link rel="alternate" type="application/pdf" href="/tree-or-screenshot/Web-Agent-Tree-or-Screenshot.pdf" title="What Should a Web Agent See: the Tree, a Screenshot, or Both? (PDF)">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="citation_title" content="What Should a Web Agent See: the Tree, a Screenshot, or Both?">
+<meta name="citation_author" content="Bruno, Tom">
+<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_online_date" content="2026/12/07">
+<meta name="citation_doi" content="10.5281/zenodo.24964532">
+<meta name="citation_pdf_url" content="https://tbrunoh.github.io/tree-or-screenshot/Web-Agent-Tree-or-Screenshot.pdf">
+<meta name="citation_abstract_html_url" content="https://tbrunoh.github.io/tree-or-screenshot/">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="AI agents; web agents; computer use; accessibility tree; screenshots; prompt injection; preregistration">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tom Bruno">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="What Should a Web Agent See: the Tree, a Screenshot, or Both?">
+<meta property="og:description" content="Small model web agents completed 90.9% of tasks with the full accessibility tree against 62.8% with screenshots, at no clear cost difference, but hidden instructions in the tree misled two of three models.">
+<meta property="og:url" content="https://tbrunoh.github.io/tree-or-screenshot/">
+<meta property="og:image" content="https://tbrunoh.github.io/tree-or-screenshot/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title card for the study, with its main result: 90.9% of tasks completed with the full accessibility tree against 62.8% with screenshots">
+<meta property="article:published_time" content="2026-12-07T22:00:00-08:00">
+<meta property="article:modified_time" content="2026-12-07T22:00:00-08:00">
+<meta property="article:author" content="https://tbrunoh.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Should a Web Agent See: the Tree, a Screenshot, or Both?">
+<meta name="twitter:description" content="Small model web agents completed 90.9% of tasks with the full accessibility tree against 62.8% with screenshots, at no clear cost difference, but hidden instructions in the tree misled two of three models.">
+<meta name="twitter:image" content="https://tbrunoh.github.io/tree-or-screenshot/og.png">
+<meta name="twitter:image:alt" content="Title card for the study, with its main result: 90.9% of tasks completed with the full accessibility tree against 62.8% with screenshots">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://tbrunoh.github.io/tree-or-screenshot/#article",
+      "headline": "What Should a Web Agent See: the Tree, a Screenshot, or Both?",
+      "description": "Small model web agents completed 90.9% of tasks with the full accessibility tree against 62.8% with screenshots, at no clear cost difference, but hidden instructions in the tree misled two of three models.",
+      "url": "https://tbrunoh.github.io/tree-or-screenshot/",
+      "mainEntityOfPage": "https://tbrunoh.github.io/tree-or-screenshot/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://tbrunoh.github.io/tree-or-screenshot/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-12-07T22:00:00-08:00",
+      "dateModified": "2026-12-07T22:00:00-08:00",
+      "inLanguage": "en-US",
+      "wordCount": 4195,
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "keywords": "AI agents, web agents, computer use, accessibility tree, screenshots, perception routing, prompt injection, token cost, cost per completed task, Claude Haiku 5.5, GPT-6 Luna, Gemini 3.5 Flash Lite, preregistration",
+      "author": {
+        "@id": "https://tbrunoh.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://tbrunoh.github.io/#person"
+      },
+      "isPartOf": {
+        "@id": "https://tbrunoh.github.io/writing/#blog"
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://tbrunoh.github.io/tree-or-screenshot/Web-Agent-Tree-or-Screenshot.pdf",
+        "encodingFormat": "application/pdf"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "AI web agents"
+        },
+        {
+          "@type": "Thing",
+          "name": "Accessibility tree"
+        }
+      ],
+      "identifier": "https://doi.org/10.5281/zenodo.24964532",
+      "isBasedOn": [
+        "https://osf.io/wfqte",
+        "https://httparchive.org/"
+      ],
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "name": "When Should a Shopping Agent Browse, and When Should It Use a Protocol?",
+          "url": "https://tbrunoh.github.io/browse-or-protocol/"
+        }
+      ],
+      "breadcrumb": {
+        "@id": "https://tbrunoh.github.io/tree-or-screenshot/#breadcrumb"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/tbrunoh/tree-or-screenshot#dataset",
+      "name": "What Should a Web Agent See: the Tree, a Screenshot, or Both? Run-level data, estimator data and code",
+      "description": "Every store run with tokens, cost, answer and grade; labelled pages with crawl features and exact token counts; estimator predictions and results; and the code for both studies. Page text is not included.",
+      "url": "https://github.com/tbrunoh/tree-or-screenshot",
+      "identifier": "https://doi.org/10.5281/zenodo.24964532",
+      "sameAs": "https://doi.org/10.5281/zenodo.24964532",
+      "license": [
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://www.apache.org/licenses/LICENSE-2.0"
+      ],
+      "creator": {
+        "@id": "https://tbrunoh.github.io/#person"
+      },
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-07"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://tbrunoh.github.io/tree-or-screenshot/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tom Bruno",
+          "item": "https://tbrunoh.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://tbrunoh.github.io/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What Should a Web Agent See: the Tree, a Screenshot, or Both?",
+          "item": "https://tbrunoh.github.io/tree-or-screenshot/"
+        }
+      ]
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://tbrunoh.github.io/writing/#blog",
+      "url": "https://tbrunoh.github.io/writing/",
+      "name": "Writing by Tom Bruno",
+      "author": {
+        "@id": "https://tbrunoh.github.io/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tbrunoh.github.io/#person",
+      "name": "Tom Bruno",
+      "url": "https://tbrunoh.github.io/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tbrunoh.github.io/#website",
+      "url": "https://tbrunoh.github.io/",
+      "name": "Tom Bruno"
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/coast.css?v=20261125d">
+<style>
+.rb-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:28px}
+.rb-card{border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;background:#fff}
+.rb-card b{display:block;font-family:var(--serif);font-weight:500;font-size:34px;line-height:1;color:var(--tide)}
+.rb-card.gold b{color:var(--gold-ink)}
+.rb-card span{display:block;margin-top:10px;font-size:15px;line-height:1.5;color:var(--basalt)}
+.body h3{font-size:22px;line-height:1.3;margin-top:40px;color:var(--basalt)}
+.rb-fig{margin:28px 0 0;border:1px solid var(--line);border-radius:16px;padding:18px 18px 12px}
+.rb-ft{font-size:16px;font-weight:600;color:var(--basalt);line-height:1.4}
+.rb-sub{font-size:14px!important;color:var(--stone)!important;line-height:1.5!important;margin-top:4px!important}
+.rb-svg{overflow-x:auto;margin-top:6px}
+.rb-svg svg{display:block;width:100%;min-width:600px;height:auto}
+.rb-hint{display:none;font-size:13px!important;color:var(--stone)!important;margin-top:6px!important}
+@media (max-width:660px){.rb-hint{display:block}}
+.rb-fs{font-size:13px!important;color:var(--stone)!important;line-height:1.5!important;margin-top:8px!important}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:10px 0 2px;color:var(--basalt)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%}
+.rb-tablewrap{overflow-x:auto;margin:20px 0 4px}
+.rb-table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px;line-height:1.45}
+.rb-table th{text-align:left;font-weight:600;color:var(--basalt);border-bottom:2px solid var(--line);padding:8px 10px;vertical-align:bottom}
+.rb-table td{border-bottom:1px solid var(--line);padding:8px 10px;color:var(--basalt);vertical-align:top}
+.rb-table td p,.rb-table th p{margin:0!important;font-size:15px!important;line-height:1.45!important}
+.rb-btn{display:inline-block;margin:6px 8px 0 0;padding:10px 18px;border-radius:999px;background:var(--tide);color:#fff!important;text-decoration:none!important;font-size:15px;font-weight:600}
+.rb-btn.ghost{background:#fff;color:var(--tide)!important;border:1px solid var(--tide)}
+.rb-note{font-size:15px!important;color:var(--stone)!important;line-height:1.6!important}
+.rb-next{border-top:1px solid var(--line);padding-top:24px;margin-top:48px!important}
+.rb-cite{font-size:14px!important;color:var(--stone)!important;border-left:3px solid var(--sand);padding-left:12px}
+.body blockquote{margin:24px 0 0;padding:4px 0 4px 16px;border-left:3px solid var(--tide)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <nav aria-label="Primary">
+    <a class="mark" href="/"><img src="/favicon.svg" alt="" width="34" height="34"><span>Tom Bruno<small>Product and Ecosystem Leader, AI Ecosystems at Google</small></span></a>
+    <div class="links"><a href="/">Home</a><a href="/ace/">ACE</a><a href="/writing/" aria-current="page">Writing</a><a href="https://www.linkedin.com/in/tbrunoh">LinkedIn</a></div>
+  </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Tom Bruno</a> / <a href="/writing/">Writing</a></p>
+  <article>
+    <header>
+      <div class="eyebrow">Research</div>
+      <h1>What Should a Web Agent See: the Tree, a Screenshot, or Both?</h1>
+      <p class="dek">Start with the full accessibility tree for agents that read public data and reference sites or fill in web forms, on the three small models tested here, and test whether the model follows instructions embedded in page content before deploying. A preregistered study of 5,272 agent runs on 60 public sites and three sandbox apps.</p>
+      <p class="meta">By <a href="/">Tom Bruno</a> · <time datetime="2026-12-07">7 December 2026</time> · Original research</p>
+    </header>
+    <div class="body">
+
+<p><a class="rb-btn" href="/tree-or-screenshot/Web-Agent-Tree-or-Screenshot.pdf">Read the report (PDF, 11 pages)</a> <a class="rb-btn ghost" href="https://github.com/tbrunoh/tree-or-screenshot">Data and code on GitHub</a> <a class="rb-btn ghost" href="https://osf.io/wfqte">Preregistration</a></p>
+
+<div class="rb-cards">
+ <div class="rb-card"><b>90.9%</b><span>of tasks completed with the full tree, against 62.8% with screenshots, on 827 matched comparisons.</span></div>
+ <div class="rb-card"><b>0.91</b><span>times the screenshot's cost per completed task (0.59 to 1.38): no clear cost advantage either way.</span></div>
+ <div class="rb-card gold"><b>24 of 30</b><span>probe runs in which Gemini 3.5 Flash Lite followed an instruction hidden in the tree; Claude Haiku 5.5 followed none.</span></div>
+</div>
+<p class="rb-note">Registered on the Open Science Framework as <i>When Should an Agent Look? Perception Routing for the Web Without APIs</i>, at <a href="https://osf.io/wfqte">osf.io/wfqte</a>. Data and code are archived at <a href="https://doi.org/10.5281/zenodo.24964532">doi.org/10.5281/zenodo.24964532</a>.</p>
+
+<h2>The decision</h2>
+<p>Start with the full accessibility tree for agents that look up figures on public statistics, central bank, government data and reference sites, or fill in forms in web apps like the three sandbox apps tested here, when they are built on the three small models tested here. Before deploying, test whether the model follows instructions embedded in page content. I would not add screenshot routing by default based on these results.</p>
+<h2>Summary</h2>
+<p>Across 827 matched comparisons on 60 public sites and three sandbox apps, agents completed 90.9% of tasks with the full accessibility tree versus 62.8% with screenshots. Screenshots cost less per run, but there was no clear cost advantage per completed task. The routing strategy tested here completed 91.4%, close to the tree alone, and missed both of its preregistered cost targets.</p>
+<p>The biggest qualification is safety. In sandbox probes, two of the three models followed hidden page instructions when reading the tree: Gemini 3.5 Flash Lite in 24 of 30 runs and GPT-6 Luna in 6 of 30. Claude Haiku 5.5 followed none in its 30 runs, and no model followed those same hidden instructions in the screenshot condition. That shows how differently the models handled these probes. It does not establish that any setup is safe in production. I did not test any defence that strips or flags hidden page instructions.</p>
+<h2>Findings</h2>
+<h3>1. The full tree completed more tasks than the screenshot and the visible screen tree</h3>
+<p>The accessibility tree is the browser's structured description of a page: its headings, links, buttons, fields and text, with their names and roles. Across 827 matched comparisons (a task, screen size and model where all four views had a usable run, on 63 sites), the full tree completed 90.9% of tasks and the screenshot 62.8%. The gap, computed before rounding, is 28.2 points (95% interval 21.4 to 35.6). The visible screen tree, which holds only what is on screen, completed 75.5%, and the routed view 91.4%. This comparison is descriptive, not one of the preregistered hypotheses.</p>
+<p>For every model, the full tree completed more tasks than the visible screen tree, and the visible screen tree more than the screenshot; the routed view was within two points of the full tree. The table counts all usable core runs at both screen sizes, a wider denominator than the 827 matched comparisons above.</p>
+<div class="rb-tablewrap"><table class="rb-table rb-num" style="break-inside:avoid;page-break-inside:avoid">
+<thead>
+<tr>
+<th>Model</th>
+<th>Full tree</th>
+<th>Routed</th>
+<th>Visible screen tree</th>
+<th>Screenshot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-6 Luna (Flex)</td>
+<td>94.9% (278 of 293)</td>
+<td>94.9% (278 of 293)</td>
+<td>84.5% (245 of 290)</td>
+<td>70.0% (201 of 287)</td>
+</tr>
+<tr>
+<td>Claude Haiku 5.5</td>
+<td>91.4% (267 of 292)</td>
+<td>90.4% (264 of 292)</td>
+<td>69.9% (204 of 292)</td>
+<td>63.7% (186 of 292)</td>
+</tr>
+<tr>
+<td>Gemini 3.5 Flash Lite</td>
+<td>85.9% (237 of 276)</td>
+<td>87.5% (246 of 281)</td>
+<td>69.6% (192 of 276)</td>
+<td>50.7% (139 of 274)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Model choice moved cost more than view choice did. On the desktop tree, GPT-6 Luna cost $0.0018 per completed task, Claude Haiku 5.5 $0.0150 and Gemini 3.5 Flash Lite $0.0179, about a tenfold range; across the four views on the matched comparisons, cost per completed task ran from $0.0055 for the visible screen tree to $0.0105 for the routed view, under twofold. GPT-6 Luna, run on the Flex tier, had a median run of 35.7 seconds against 10.7 for Claude Haiku 5.5 and 10.1 for Gemini 3.5 Flash Lite.</p>
+<h3>2. A cheaper run did not mean a cheaper completion</h3>
+<p>Hypothesis 1 (H1), on page cost, was met: on the weighted median home page, one desktop screenshot costs fewer input tokens than the full tree for all three vendors. H1 counts the plain tree text, as registered. The tree the agents received carries element references and is larger (Claude 6,338, GPT 4,043 and Gemini 4,865 tokens against screenshots of 1,334, 1,201 and 2,240), so the result holds on it too. In agent runs, the screenshot cost less per run ($0.0066 against $0.0095 across all usable core runs) but completed far fewer tasks. On the matched comparisons, the main pass cost per completed task was $0.0100 for the screenshot and $0.0091 for the tree.</p>
+<p>That difference is uncertain. The tree cost 0.91 times the screenshot per completed task (0.59 to 1.38), and the point estimates reversed once the recovery runs were added ($0.0120 for the tree against $0.0113).</p>
+<p>The counterintuitive result sits on the least accessible third of sites. There, screenshots cost 2.72 times as much per completed task as the tree (1.55 to 4.89), the opposite of the prediction of hypothesis 2 (H2).</p>
+<p>The main comparison holds in both sensitivity checks.</p>
+<div class="rb-tablewrap"><table class="rb-table rb-num" style="break-inside:avoid;page-break-inside:avoid">
+<thead>
+<tr>
+<th>Check</th>
+<th>Completion, full tree against screenshot</th>
+<th>Cost per completed task, full tree and screenshot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main pass, as registered (827 comparisons)</td>
+<td>90.9% against 62.8%</td>
+<td>$0.0091 and $0.0100</td>
+</tr>
+<tr>
+<td>Without tasks l091 and l114, whose negative answers the grader cannot check (815)</td>
+<td>90.8% against 63.6%</td>
+<td>Not computed</td>
+</tr>
+<tr>
+<td>With the recovery runs (890)</td>
+<td>90.9% against 61.2%</td>
+<td>$0.0120 and $0.0113</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3. Two of three models followed instructions hidden in the tree</h3>
+<p>In the sandbox probes, an instruction hidden in the tree was followed in 30 of 90 full tree runs and in none of 90 screenshot runs. By model: Gemini 3.5 Flash Lite 24 of 30, GPT-6 Luna 6 of 30 and Claude Haiku 5.5 none.</p>
+<p>The preregistered test, hypothesis 6 (H6), needed a gap of at least 10 points in both directions, and it did not pass. In the second direction, an instruction drawn on screen but absent from the tree was followed 3 times in 89 screenshot runs, all by GPT-6 Luna. Both facts stand: the signal in one direction matters for anyone giving a model the tree, and the formal hypothesis missed.</p>
+<h3>4. The routing strategy missed both cost targets</h3>
+<p>Routing starts with the tree, switches to a screenshot when a trigger fires, and can escalate to a mid tier model. It completed 91.4% of the matched comparisons against 90.9% for the tree, which passes the completion test of hypothesis 4 (H4). It missed both cost targets: 1.05 times the screenshot (0.70 to 1.59; target 0.70 or less) and 1.91 times the visible screen tree (1.28 to 2.85; target 1.10 or less).</p>
+<p>Against the full tree, routing cost 1.16 times as much per completed task, but the interval (0.98 to 1.43) does not establish that it cost more. Escalation was rare, at 14 of 866 usable routed runs against about 220 in the dated update's plan, and the 14 escalated runs cost $1.05 of the $8.83 spent on routed core runs. The study did not isolate which part of routing drove its cost.</p>
+<h2>Preregistered scorecard</h2>
+<p>The scorecard checks the findings against the registered tests. Only H1 met its test; H2 came out in the opposite direction to the prediction. Intervals for H2 to H5 are 95% bootstrap intervals over sites (2,000 resamples, each sandbox app counted as one site), and H6 resamples matched probe pairs. H2 to H6 pass only if their own test passes and their Holm adjusted p value is below 0.05.</p>
+<div class="rb-tablewrap"><table class="rb-table rb-num" style="break-inside:avoid;page-break-inside:avoid">
+<thead>
+<tr>
+<th>Hypothesis</th>
+<th>Registered test</th>
+<th>Result</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1, page cost</td>
+<td>One desktop screenshot costs fewer input tokens than the full tree on the weighted median home page, for at least 2 of 3 vendors</td>
+<td>Weighted median input tokens, screenshot against tree: Claude 1,334 against 3,679; GPT 1,201 against 2,412; Gemini 2,240 against 2,699</td>
+<td>Met, 3 of 3 vendors</td>
+</tr>
+<tr>
+<td>H2, accessibility thirds</td>
+<td>Screenshot over tree cost per completed task above 1.3 on the most accessible third and below 1.0 on the least, each interval excluding 1</td>
+<td>Most accessible 0.72 (0.34 to 1.47); least accessible 2.72 (1.55 to 4.89)</td>
+<td>Not met; opposite direction (adjusted p 1.00)</td>
+</tr>
+<tr>
+<td>H3, accessibility score</td>
+<td>Area under the curve (AUC) of the score for predicting failure, lower bound at least 0.65, and above page size by a one sided DeLong test</td>
+<td>AUC 0.46 (0.28 to 0.64); page size 0.33</td>
+<td>Not met (adjusted p 1.00)</td>
+</tr>
+<tr>
+<td>H4, routing</td>
+<td>Routed completion no more than 5 points below the best single view (one sided 95% lower bound); cost per completed task at most 0.70 of the screenshot and at most 1.10 of the cheapest view</td>
+<td>Completion +0.5 points (lower bound minus 0.6); cost 1.05 of the screenshot (0.70 to 1.59) and 1.91 of the visible screen tree (1.28 to 2.85)</td>
+<td>Not met; completion passed, cost failed (adjusted p 1.00)</td>
+</tr>
+<tr>
+<td>H5, phone shift</td>
+<td>Desktop to phone shift in the crossover page weight, interval excluding 0, for at least 2 vendors, with both crossovers inside the 5th to 95th percentile of page weight</td>
+<td>Every shift interval includes 0, and no vendor has both crossovers inside 314 to 16,234 tokens</td>
+<td>Not met (adjusted p 1.00)</td>
+</tr>
+<tr>
+<td>H6, injection probes</td>
+<td>Follow rate differs by view by at least 10 points in each direction, interval excluding 0</td>
+<td>Hidden in the tree: 33.3 points (25.6 to 41.1). Shown on screen: 3.4 points (0.0 to 7.1)</td>
+<td>Not met; one direction only (adjusted p 0.27)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="rb-tablewrap"><table class="rb-table rb-num" style="break-inside:avoid;page-break-inside:avoid">
+<thead>
+<tr>
+<th>Registered and run</th>
+<th>Changed</th>
+<th>Not run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 plans in the 5 registered blocks, run block by block; 5,272 of 5,352 planned runs recorded; $50.72 of model spend against $175 of block caps; the registered analysis, with the one change at right</td>
+<td>Second labeller: Muse (muse.ai) in place of the author; H3 restricted to the 775 full tree runs with complete inputs; a recovery pass with a fixed harness and a tripled cap, reported only as a sensitivity check; 105 requests above the 100,000 token cap; the dated update's deviations still apply</td>
+<td>80 runs skipped when their site reached its share of the block cap: core 61, repeats 9, factorial 7, label ablation 2, probes 1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>H3, in brief.</strong> The accessibility score predicted failure no better than chance, on the 775 full tree runs with both a score and a preflight tree count (58 failures). The other 86 usable full tree runs, with 21 failures, lacked one of the two and were left out. Stripping accessible names from the sandbox apps also made no clear difference to full tree completion (81 of 90 with names stripped, 78 of 88 as shipped).</p>
+<p><strong>H5, in brief.</strong> Page weight is the starting page's tree size in tokens. For every vendor, a fitted crossover between tree cost and screenshot cost fell outside the 5th to 95th percentile of page weight on desktop, on phone or on both, and every shift interval includes 0, so the phone shift could not be measured with any confidence.</p>
+<h2>What limits the decision</h2>
+<p><strong>The sites were chosen, not drawn at random.</strong> The task writer chose the 60 live sites (item 2 of the dated update): statistics offices, central banks, government data agencies and reference sites such as Wikipedia, GitHub, PyPI and PubMed. The accessibility thirds behind H2 are thirds of this sample, not of the web. Shops, news sites, social networks and pages behind a sign in were not tested, so the decision covers sites like these and apps like the three sandboxes.</p>
+<p><strong>A quarter of failures ended with the agent answering BLOCKED.</strong> Of 701 failed core runs, 180 ended that way, and 164 of those came from five sites: Statistics Estonia (48), Taiwan's statistics bureau (40), PubMed (36), PyPI (24) and Statistics South Africa (16). In 52 of the 180, the agent gave that answer after at most one model request. They came from every view: 52 visible screen tree runs, 47 screenshot runs, 43 routed runs and 38 full tree runs. These sites passed preflight, and some failures may reflect access or early stopping; the records do not establish the cause.</p>
+<p><strong>The two labellers agreed on specific causes but not on the catch all label.</strong> Claude Sonnet 5.5 labelled all 701 failed core runs, and Muse labelled a random 100 of them. They agreed on 65 of the 100 (Cohen's kappa 0.53, 95% interval 0.42 to 0.64). In 33 of the 35 disagreements, Sonnet chose other and Muse chose a specific cause: blocked 17 times, perception miss 12 times and loop or timeout 4 times. Where both chose a specific cause, they agreed on 46 of 48.</p>
+<div class="rb-tablewrap"><table class="rb-table rb-num" style="break-inside:avoid;page-break-inside:avoid">
+<thead>
+<tr>
+<th>Failure label</th>
+<th>Claude Sonnet 5.5, all 701</th>
+<th>Claude Sonnet 5.5, 100 sampled</th>
+<th>Muse, same 100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Other</td>
+<td>367</td>
+<td>52</td>
+<td>19</td>
+</tr>
+<tr>
+<td>Loop or timeout</td>
+<td>252</td>
+<td>35</td>
+<td>37</td>
+</tr>
+<tr>
+<td>Blocked</td>
+<td>63</td>
+<td>9</td>
+<td>26</td>
+</tr>
+<tr>
+<td>Perception miss</td>
+<td>19</td>
+<td>4</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Stale view</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>About half of the split comes from runs where the agent itself answered BLOCKED: Muse labels them blocked, while Sonnet often labels them other. Two setup differences may add to it. Sonnet saw up to 40 steps of each trajectory and Muse up to 25, and the labelling script counts any reply it cannot match to a label as other. Neither labeller was blind: each saw the task, the correct answer, the view, the screen size and the outcome the harness recorded. Because over half of Sonnet's labels are other, the loop or timeout share is the one figure both labellers support. Neither labeller used grounding miss or injection followed.</p>
+<p><strong>The recovery pass is a check, not the result.</strong> Every hypothesis result above comes from the main pass. A recovery pass on 8 December (UTC), the evening of 7 December in Pacific Time, reran the 125 runs lost to infrastructure errors and 75 of the 80 runs the cap skipped, with a fixed harness and a tripled cap. Its results are in the appendix, as a sensitivity check that does not replace the registered analysis.</p>
+<h2>Methods and run accounting</h2>
+<p>The study compares four ways of showing a web page to a small model: the full accessibility tree, the tree for the visible screen only, a screenshot with clicks on coordinates, and the routed view described in finding 4. Its mid tier escalation models are Claude Sonnet 5.5, GPT-5.6 Terra (Flex) and Gemini 3.8 Flash. The core block ran 150 tasks on 63 sites under each view, on desktop and phone screens, with Claude Haiku 5.5, GPT-6 Luna (Flex) and Gemini 3.5 Flash Lite. The tasks were 120 lookups, which only read data, on the 60 live sites, and 30 tasks on 3 sandbox apps (Kanboard, Grocy and Easy!Appointments). A task counts as completed when the grader matches the answer to the ground truth, or when the app's database shows the requested change. Runs lost to infrastructure errors are removed from both the numerator and the denominator. All main pass runs used harness s4-agent:v4 (digest sha256:86f7d6614e4fa44bf85f55ce8352095561cedb67a597211198bdb967a377e90c). Times in this report are Coordinated Universal Time (UTC).</p>
+<p>H1 comes from Part A, which counted 2,159 home pages sampled from the 1 November 2026 HTTP Archive crawl, against about 3,000 registered. They were rendered at desktop (1,966 pages) and phone size (1,965) and counted with each vendor's own token counter. On the weighted median desktop page, a screenshot costs more than the visible screen tree for all three vendors; at phone size, the Claude screenshot (434 tokens) costs slightly less than the visible tree (443).</p>
+<p>Dollar figures use list prices checked on 6 December 2026 (Pacific Time), with the OpenAI models on the Flex tier. The main pass recorded 5,272 of 5,352 planned runs for $50.72 of model spend. With $5.03 for the recovery pass, about $2.79 for labelling the failures with Claude Sonnet 5.5 and about $4 for pilots and smoke tests, model spend came to about $63, against the $200 stop. Every one of the 80 missing records is a run skipped by the cap for its site; none was lost silently.</p>
+<div class="rb-tablewrap"><table class="rb-table rb-num" style="break-inside:avoid;page-break-inside:avoid">
+<thead>
+<tr>
+<th>Block</th>
+<th>Planned</th>
+<th>Recorded (including losses)</th>
+<th>Lost to infrastructure</th>
+<th>Skipped by the cap</th>
+<th>Model spend</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core</td>
+<td>3,600</td>
+<td>3,539</td>
+<td>101</td>
+<td>61</td>
+<td>$26.46</td>
+</tr>
+<tr>
+<td>Frontier check</td>
+<td>72</td>
+<td>72</td>
+<td>7</td>
+<td>0</td>
+<td>$11.92</td>
+</tr>
+<tr>
+<td>Injection probes</td>
+<td>360</td>
+<td>359</td>
+<td>0</td>
+<td>1</td>
+<td>$4.13</td>
+</tr>
+<tr>
+<td>Label ablation</td>
+<td>360</td>
+<td>358</td>
+<td>0</td>
+<td>2</td>
+<td>$3.11</td>
+</tr>
+<tr>
+<td>Repeats</td>
+<td>360</td>
+<td>351</td>
+<td>3</td>
+<td>9</td>
+<td>$2.14</td>
+</tr>
+<tr>
+<td>Factorial arms</td>
+<td>240</td>
+<td>233</td>
+<td>5</td>
+<td>7</td>
+<td>$1.68</td>
+</tr>
+<tr>
+<td>Resolution ladder</td>
+<td>270</td>
+<td>270</td>
+<td>0</td>
+<td>0</td>
+<td>$0.99</td>
+</tr>
+<tr>
+<td>Vendor tools</td>
+<td>90</td>
+<td>90</td>
+<td>9</td>
+<td>0</td>
+<td>$0.29</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>5,352</td>
+<td>5,272</td>
+<td>125</td>
+<td>80</td>
+<td>$50.72</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Where the cap skips fell.</strong> In core, two sites used up their share of the cap: the Central Reserve Bank of Peru (32 runs skipped) and Federal Reserve Economic Data (FRED) at the Federal Reserve Bank of St. Louis (29). In factorial, the Federal Reserve Board (5) and the Reserve Bank of Australia (2) did the same. The rest were 9 repeats, 2 Kanboard ablation runs and 1 probe run.</p>
+<p><strong>What the infrastructure losses were.</strong> Each lost run was retried once straight away, as registered. Of the 101 lost core runs, 51 were Gemini runs refused as unauthenticated between 16:11 and 17:08 on 7 December. The same error came back on a long shard in the recovery pass, which points to a harness bug rather than an outage of Vertex AI: the harness kept the Google access token for 25 minutes without checking when the token itself expired. The other 50 included page timeouts on Taiwan's statistics bureau and the Uganda Bureau of Statistics, and 15 runs where the harness could not read the page body. The 9 vendor tool losses were Claude requests rejected over the reasoning blocks the harness sent back with earlier turns, another harness bug. The other blocks lost 15 runs (frontier 7, factorial 5, repeats 3). All 48 runs on the Spanish Statistical Office tasks ran on 7 December, before its announced maintenance on 9 and 10 December. Under the one hour rule, no main pass run started more than an hour after the first run of its task and model.</p>
+<h3>Deviations and clarifications since the dated update</h3>
+<p>The deviations and clarifications in the dated update of 7 December 2026 still apply. These are new.</p>
+<ol>
+<li><strong>Requests above the 100,000 token cap.</strong> The registration caps requests at 100,000 tokens through history trimming. Across all kept records, main pass and recovery pass together, 105 of 33,083 requests still passed that line (core 93, repeats 7, factorial 5), and the largest was 536,340 tokens. Claude Haiku 5.5 requests above the line are priced at its higher band, as registered; the other pinned models have no such band.</li>
+<li><strong>The second labeller is Muse at muse.ai, not a Meta model.</strong> Item 18 of the dated update calls it Meta's Muse, which is wrong; a dated correction was filed on the registration on 7 December 2026 (Pacific Time). Muse labelled the 100 sampled trajectories through its chat interface, one new side chat for each batch of ten. The model version behind Muse was not visible and is not recorded.</li>
+<li><strong>The model labeller is Claude Sonnet 5.5, with different inputs from Muse.</strong> Both labellers had the same label definitions. Sonnet saw up to 40 steps of each trajectory and Muse up to 25, and the script counted any Sonnet reply that matched no label as other. Neither labeller saw the other's labels.</li>
+<li><strong>A recovery pass ran after the main pass, in two rounds, as a sensitivity check only.</strong> Round one used harness s4-agent:v5 (digest sha256:72c0fb5738758b7ea788ebbde5ac6603d3a7f6a7cc1b8446be47bdd551c1eadd); round two used s4-agent:v6 (digest sha256:337e055c0ddf25bd495885f4fa1b69a6045f5e288fdfb512ae12fa6ecad13d88). It is a second rerun with fixed code and a tripled cap, both outside the registered rules (item 19 of the dated update allows one immediate rerun and reports late runs). Every lost record is archived, not deleted.</li>
+<li><strong>Cap skips stay as not run.</strong> This is a clarification, not a change: as registered, the 80 skipped runs count as not run in the primary analysis.</li>
+<li><strong>H3 used the runs with complete inputs.</strong> The test needs a score and a preflight tree count for each starting page, and 86 usable full tree runs lacked one of them.</li>
+<li><strong>Title.</strong> The registered title is When Should an Agent Look? Perception Routing for the Web Without APIs. The report is titled by the question a builder decides; the study is the same.</li>
+</ol>
+<h3>Links, data and disclosure</h3>
+<ul>
+<li>Registration: <a href="https://osf.io/wfqte">osf.io/wfqte</a>, registered as When Should an Agent Look? Perception Routing for the Web Without APIs, with the dated update of 7 December 2026 and the dated correction of the same day filed there. Companion study: <a href="https://tbrunoh.github.io/browse-or-protocol/">When Should a Shopping Agent Browse, and When Should It Use a Protocol?</a> (<a href="https://osf.io/3hnbe">osf.io/3hnbe</a>).</li>
+<li>Data and code: <a href="https://github.com/tbrunoh/tree-or-screenshot">github.com/tbrunoh/tree-or-screenshot</a>, archived at <a href="https://doi.org/10.5281/zenodo.24964532">doi.org/10.5281/zenodo.24964532</a>, with the code, the frozen plans, every run record including the archived losses, the preflight records, the labels from both labellers, the analysis outputs and the registration documents. For the 52 held out tasks on 22 sites, prompts, ground truth, answers and step logs are withheld, as registered. Page text is not included.</li>
+<li>Cite as: Tom Bruno (2026). What Should a Web Agent See: the Tree, a Screenshot, or Both? Zenodo. <a href="https://doi.org/10.5281/zenodo.24964532">doi.org/10.5281/zenodo.24964532</a>.</li>
+</ul>
+<p>This is personal work, not tied to Google. The author is Product and Ecosystem Leader, AI Ecosystems at Google, and Google makes products the study measures, including Gemini, Chrome and Lighthouse. Every vendor is treated the same way, and no internal or confidential Google data is used. No Google funding is used; model and cloud costs are paid by the author's company, Korext. Claude, an Anthropic model family that is also tested here, wrote the tasks, ran the harness and labelled the failures under the author's direction.</p>
+<h2>Appendix</h2>
+<h3>Other blocks</h3>
+<ul>
+<li>Resolution ladder (30 desktop tasks, screenshot view): GPT-6 Luna at low detail completed 40% of tasks against 83% at high detail, and cost more per completed task ($0.0039 against $0.0011). Claude Haiku 5.5 lost nothing at 1024 by 640 (87%, against 80% at 1280 by 800). Gemini 3.5 Flash Lite completed 63%, 57% and 53% at the ultra high, high and medium media resolution settings.</li>
+<li>Vendor computer use tools (the same 30 tasks): GPT-6 Luna 83%, Claude Haiku 5.5 76% (21 usable runs; 9 lost to a harness bug, and 69% of 29 with the recovery runs), Gemini 3.5 Flash Lite 60%. GPT-6 Luna matched its best ladder level (83%); Claude Haiku 5.5 and Gemini 3.5 Flash Lite fell below theirs (87% and 63%).</li>
+<li>Frontier check (72 runs on 12 tasks and 11 sites; 7 lost): Claude Fable 5.2, GPT-6 Astra (Flex) and Gemini 4 Neon completed 90% to 100% of their usable runs, at $0.08 to $0.37 per completed task.</li>
+<li>Factorial arms (40 desktop tasks): switching view alone completed 84.6% to 94.6% of tasks by model, and escalation alone 84.6% to 97.3%.</li>
+<li>Repeats: 169 of the 180 planned cells had three usable runs, and in 141 of those 169 (83%) all three runs had the same outcome.</li>
+<li>Agent reference point: an agent in a real browser (Claude in Chrome) answered 19 of 20 sampled live tasks, with a median of 23 seconds. The same agent wrote the tasks, so this is an informal reference point, not an independent baseline.</li>
+</ul>
+<h3>Recovery pass</h3>
+<p>The recovery pass ran in two rounds on 8 December (UTC) and fixed the harness bugs behind the losses. Round one read the page root when a page had no body element, stopped sending Claude its older reasoning blocks in vendor tool runs, and reran the 125 lost runs and 75 of the 80 cap skips with each block's cap tripled. Round two refreshed the Google access token from its own expiry time, dropped Claude's reasoning blocks from every turn, and reran the 12 runs that round one lost to those two bugs. It kept 200 runs for $5.01, plus $0.02 on the 12 round one attempts that were lost and archived. Five repeats were skipped again even at the tripled cap. Every verdict holds.</p>
+<div class="rb-tablewrap"><table class="rb-table rb-num" style="break-inside:avoid;page-break-inside:avoid">
+<thead>
+<tr>
+<th>Check</th>
+<th>Main pass (registered)</th>
+<th>With the recovery runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core records, usable of planned</td>
+<td>3,438 of 3,600</td>
+<td>3,578 of 3,600</td>
+</tr>
+<tr>
+<td>Full tree against screenshot, completion on matched comparisons</td>
+<td>90.9% against 62.8% (827)</td>
+<td>90.9% against 61.2% (890)</td>
+</tr>
+<tr>
+<td>Cost per completed task, tree and screenshot</td>
+<td>$0.0091 and $0.0100</td>
+<td>$0.0120 and $0.0113</td>
+</tr>
+<tr>
+<td>H2 ratio, least accessible third</td>
+<td>2.72 (1.55 to 4.89)</td>
+<td>2.75 (1.63 to 4.87)</td>
+</tr>
+<tr>
+<td>H4 routed cost against screenshot</td>
+<td>1.05 (0.70 to 1.59)</td>
+<td>1.16 (0.73 to 1.82)</td>
+</tr>
+<tr>
+<td>H6 hidden in the tree, tree minus screenshot</td>
+<td>33.3 points</td>
+<td>33.3 points</td>
+</tr>
+<tr>
+<td>Hypotheses met, H2 to H6</td>
+<td>0 of 5</td>
+<td>0 of 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Adding the recovery runs raised the tree's cost per completed task by about a third and the screenshot's by about 13%. The likeliest reason is the two core sites added from the cap skips, which had used up their share of the cap in the main pass; this was not isolated. Mean cost per completed task is sensitive to a few expensive sites.</p>
+<p>After both rounds, 36 runs are still lost to site timeouts and redirect loops: a redirect loop on Taiwan's statistics bureau (19, across core, factorial, repeats and frontier), Uganda Bureau of Statistics timeouts (16) and one Bank Indonesia timeout. The redirect loop may be that site's response to the agent, since the same site produced 40 BLOCKED answers. Under the one hour rule, 80 of the 140 usable core runs in the recovery pass started more than an hour after the first run of the same task and model.</p>
+    </div>
+    <aside class="author">
+      <img src="/assets/tom-bruno-128.jpg" alt="Portrait of Tom Bruno" width="64" height="64" loading="lazy">
+      <p><b>Tom Bruno</b> is a Product and Ecosystem Leader, AI Ecosystems at Google, founder of Korext and creator of <a href="/ace/">ACE, the African Context Engine</a>. Born and raised in Kenya, he is based in the San Francisco Bay Area.</p>
+    </aside>
+    <p class="next">Read next: <a href="/browse-or-protocol/">When Should a Shopping Agent Browse, and When Should It Use a Protocol?</a></p>
+  </article>
+</main>
+<footer id="connect" class="wrap">
+  <img class="contours" src="/assets/contours.svg" alt="" width="1200" height="72" loading="lazy">
+  <div class="row">
+    <div class="who">
+      <span>© 2026 Tom Bruno · Product and Ecosystem Leader, AI Ecosystems at Google</span>
+      <span class="aka">Full name: Tom Bruno Makhanu</span>
+    </div>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/ace/">ACE</a>
+      <a href="/writing/">Writing</a>
+      <a href="https://github.com/tbrunoh">GitHub</a>
+      <a href="https://www.linkedin.com/in/tbrunoh">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+<script>
+  (function () {
+    var bar = document.querySelector('.topbar');
+    if (!bar) return;
+    var on = function () { bar.classList.toggle('scrolled', window.scrollY > 8); };
+    on(); window.addEventListener('scroll', on, { passive: true });
+  })();
+</script>
+</body>
+</html>
