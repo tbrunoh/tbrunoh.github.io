@@ -102,15 +102,15 @@ Link: https://tbrunoh.github.io/browse-or-protocol/
 
 Research · 29 November 2026
 
-### 24/7 Agents and the African Web: In five African markets, one commercial website in 14 ends the sale in a chat app
+### In five African markets, one commercial website in 14 ends the sale in a chat app. In the United States, 2 of 1,885 do.
 
-In the United States, 2 of 1,885 do. Fewer sites in Nigeria, Kenya, South Africa, Ghana and Egypt refuse AI agents than American ones; for agents that shop for people, the sale is where they would stop: the chat that takes the order and the payment without a card.
+Fewer sites in Nigeria, Kenya, South Africa, Ghana and Egypt refuse AI agents than American ones; for agents that shop for people, the sale is where they would stop: the chat that takes the order and the payment without a card.
 
 Link: https://tbrunoh.github.io/agentic-fork/
 
 Research · 28 November 2026
 
-### The Reading Bill: On the median African web page, 98% of the HTML an AI agent reads is markup
+### On the median African web page, 98% of the HTML an AI agent reads is markup, not text
 
 To find a price or a phone number, Claude Fable 5.2 used 15 times the tokens reading raw HTML as reading the accessibility tree, with no measurable difference in accuracy. The platform and the format shape the bill more than language does.
 
@@ -118,7 +118,7 @@ Link: https://tbrunoh.github.io/reading-bill/
 
 Research · 26 November 2026
 
-### The ACE tokenizer audit: Eight of 59 African language varieties cost at most 1.5 times English on their best released tokenizer
+### Eight of 59 African language varieties cost at most 1.5 times English on their best released tokenizer
 
 For Amharic, Gemma 4 needs a third of o200k's tokens, and on a basic phone ACE's French facts take more than twice the SMS of English. Choose the model per language, not by release date.
 
@@ -892,9 +892,9 @@ Source page: https://tbrunoh.github.io/agentic-fork/
 
 Research
 
-# 24/7 Agents and the African Web: In five African markets, one commercial website in 14 ends the sale in a chat app
+# In five African markets, one commercial website in 14 ends the sale in a chat app. In the United States, 2 of 1,885 do.
 
-In the United States, 2 of 1,885 do. A preregistered study of the top 5,000 websites in 21 countries, and where AI agents that shop for people would stop.
+A preregistered study of the top 5,000 websites in 21 countries, and where AI agents that shop for people would stop.
 
 By [Tom Bruno](https://tbrunoh.github.io/) · 29 November 2026 · Original research
 
@@ -979,7 +979,7 @@ This is personal research by Tom Bruno using public data and public models only:
 
 The crawler. If your logs show the user agent AgentsAfricaStudy/1.0 (+https://osf.io/p6xet), it came from this study. It requested /robots.txt and /llms.txt once per origin from the United States in late November 2026, with one retry for refused, unreachable or server error responses, and it is not running now. Questions about the crawler: [Contact](mailto:maintainers@korext.com)
 
-Cite as: Tom Bruno (2026). 24/7 Agents and the African Web: In five African markets, one commercial website in 14 ends the sale in a chat app. Zenodo. [doi.org/10.5281/zenodo.24659288](https://doi.org/10.5281/zenodo.24659288). The Zenodo record holds the report, the data and the code. Preregistration: [osf.io/p6xet](https://osf.io/p6xet).
+Cite as: Tom Bruno (2026). In five African markets, one commercial website in 14 ends the sale in a chat app. In the United States, 2 of 1,885 do. Zenodo. [doi.org/10.5281/zenodo.24659288](https://doi.org/10.5281/zenodo.24659288). The Zenodo record holds the report, the data and the code. Preregistration: [osf.io/p6xet](https://osf.io/p6xet).
 
 ## Sources
 
@@ -995,7 +995,7 @@ Source page: https://tbrunoh.github.io/reading-bill/
 
 Research
 
-# The Reading Bill: On the median African web page, 98% of the HTML an AI agent reads is markup
+# On the median African web page, 98% of the HTML an AI agent reads is markup, not text
 
 What an AI agent pays, in tokens, to read the websites people in Africa use, and what changes the bill.
 
@@ -1064,7 +1064,7 @@ This is personal research by Tom Bruno using public data and public models only,
 
 The crawler. If your logs show a mobile Chrome user agent ending in ReadingBillResearch/1.0 (+https://tbrunoh.github.io/reading-bill/), it came from this study. It opened each sampled page from Google Cloud in Johannesburg, and 522 of them again from the United States, on 29 November 2026 (UTC). It obeyed robots.txt rules for its own name and for all crawlers, and it is not running now. Questions about the crawler: [Contact](mailto:maintainers@korext.com)
 
-Cite as: Tom Bruno (2026). The Reading Bill: On the median African web page, 98% of the HTML an AI agent reads is markup. Zenodo. [doi.org/10.5281/zenodo.24643514](https://doi.org/10.5281/zenodo.24643514). The Zenodo record holds the report, the data and the code.
+Cite as: Tom Bruno (2026). On the median African web page, 98% of the HTML an AI agent reads is markup, not text. Zenodo. [doi.org/10.5281/zenodo.24643514](https://doi.org/10.5281/zenodo.24643514). The Zenodo record holds the report, the data and the code.
 
 ## Sources
 
@@ -1089,7 +1089,7 @@ Source page: https://tbrunoh.github.io/tokenizer-audit/
 
 Research
 
-# The ACE tokenizer audit: Eight of 59 African language varieties cost at most 1.5 times English on their best released tokenizer
+# Eight of 59 African language varieties cost at most 1.5 times English on their best released tokenizer
 
 What 59 African language varieties cost against English on nine released tokenizers, and which tokenizer serves each language best.
 
