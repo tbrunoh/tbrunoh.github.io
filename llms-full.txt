@@ -892,9 +892,9 @@ Source page: https://tbrunoh.github.io/agentic-fork/
 
 Research
 
-# In five African markets, one commercial website in 14 ends the sale in a chat app. In the United States, 2 of 1,885 do.
+# 24/7 Agents and the African Web: In five African markets, one commercial website in 14 ends the sale in a chat app
 
-24/7 Agents and the African Web: a preregistered study of the top 5,000 websites in 21 countries, and where AI agents that shop for people would stop.
+In the United States, 2 of 1,885 do. A preregistered study of the top 5,000 websites in 21 countries, and where AI agents that shop for people would stop.
 
 By [Tom Bruno](https://tbrunoh.github.io/) · 29 November 2026 · Original research
 
@@ -995,9 +995,9 @@ Source page: https://tbrunoh.github.io/reading-bill/
 
 Research
 
-# On the median African web page, 98% of the HTML an AI agent reads is markup, not text
+# The Reading Bill: On the median African web page, 98% of the HTML an AI agent reads is markup
 
-The Reading Bill: what an AI agent pays, in tokens, to read the websites people in Africa use, and what changes the bill.
+What an AI agent pays, in tokens, to read the websites people in Africa use, and what changes the bill.
 
 By [Tom Bruno](https://tbrunoh.github.io/) · 28 November 2026 (Pacific time) · Original research
 
@@ -1089,9 +1089,9 @@ Source page: https://tbrunoh.github.io/tokenizer-audit/
 
 Research
 
-# Eight of 59 African language varieties cost at most 1.5 times English on their best released tokenizer
+# The ACE tokenizer audit: Eight of 59 African language varieties cost at most 1.5 times English on their best released tokenizer
 
-The ACE tokenizer audit: what 59 African language varieties cost against English on nine released tokenizers, and which tokenizer serves each language best.
+What 59 African language varieties cost against English on nine released tokenizers, and which tokenizer serves each language best.
 
 By [Tom Bruno](https://tbrunoh.github.io/) · 26 November 2026 · Original research
 
