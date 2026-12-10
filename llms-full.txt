@@ -979,7 +979,7 @@ This is personal research by Tom Bruno using public data and public models only:
 
 The crawler. If your logs show the user agent AgentsAfricaStudy/1.0 (+https://osf.io/p6xet), it came from this study. It requested /robots.txt and /llms.txt once per origin from the United States in late November 2026, with one retry for refused, unreachable or server error responses, and it is not running now. Questions about the crawler: [Contact](mailto:maintainers@korext.com)
 
-Cite as: Tom Bruno (2026). 24/7 Agents and the African Web: In five African markets, one commercial website in 14 ends the sale in a chat app. https://tbrunoh.github.io/agentic-fork/. Data and code: [doi:10.5281/zenodo.24659288](https://doi.org/10.5281/zenodo.24659288). Preregistration: [osf.io/p6xet](https://osf.io/p6xet).
+Cite as: Tom Bruno (2026). 24/7 Agents and the African Web: In five African markets, one commercial website in 14 ends the sale in a chat app. Zenodo. [doi.org/10.5281/zenodo.24659288](https://doi.org/10.5281/zenodo.24659288). The Zenodo record holds the report, the data and the code. Preregistration: [osf.io/p6xet](https://osf.io/p6xet).
 
 ## Sources
 
@@ -1064,7 +1064,7 @@ This is personal research by Tom Bruno using public data and public models only,
 
 The crawler. If your logs show a mobile Chrome user agent ending in ReadingBillResearch/1.0 (+https://tbrunoh.github.io/reading-bill/), it came from this study. It opened each sampled page from Google Cloud in Johannesburg, and 522 of them again from the United States, on 29 November 2026 (UTC). It obeyed robots.txt rules for its own name and for all crawlers, and it is not running now. Questions about the crawler: [Contact](mailto:maintainers@korext.com)
 
-Cite as: Tom Bruno (2026). The Reading Bill: On the median African web page, 98% of the HTML an AI agent reads is markup. https://tbrunoh.github.io/reading-bill/. Data and code: [doi:10.5281/zenodo.24643514](https://doi.org/10.5281/zenodo.24643514)
+Cite as: Tom Bruno (2026). The Reading Bill: On the median African web page, 98% of the HTML an AI agent reads is markup. Zenodo. [doi.org/10.5281/zenodo.24643514](https://doi.org/10.5281/zenodo.24643514). The Zenodo record holds the report, the data and the code.
 
 ## Sources
 
@@ -1154,7 +1154,7 @@ Every figure counts tokens; none measures answer quality. FLORES-200 covers one 
 
 This is personal research by Tom Bruno, part of [ACE, the African Context Engine](https://tbrunoh.github.io/ace/), using public data and released tokenizers only. It was released on 26 November 2026 in ACE version 2.2.0b3. Thanks to Dr. Shikoh Gitau and the Ndimi team at Qhala for the discussions that prompted this work.
 
-Cite as: Bruno, T. (2026). ACE, the African Context Engine (version 2.2.0b3) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.24565738](https://doi.org/10.5281/zenodo.24565738). Tokenizer audit in benchmark/tokenizer-audit. The PDF here was revised on 29 November with a new title and opening; its figures are the same as in version 2.2.0b3, and the revision of 26 November is archived in every ACE release from 2.3.0b1 ([doi:10.5281/zenodo.24579654](https://doi.org/10.5281/zenodo.24579654)).
+Cite as: Bruno, T. (2026). ACE, the African Context Engine (version 2.2.0b3) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.24565738](https://doi.org/10.5281/zenodo.24565738). Tokenizer audit in benchmark/tokenizer-audit. The PDF here was revised on 29 November with a new title and opening; its figures are the same as in version 2.2.0b3, and the revision of 26 November is archived in every ACE release from 2.3.0b1 ([doi:10.5281/zenodo.24579654](https://doi.org/10.5281/zenodo.24579654)). The PDF on this page is archived with ACE version 2.5.0b2 ([doi:10.5281/zenodo.25027876](https://doi.org/10.5281/zenodo.25027876)).
 
 ## Sources
 
