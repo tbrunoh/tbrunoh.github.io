@@ -1154,7 +1154,7 @@ Every figure counts tokens; none measures answer quality. FLORES-200 covers one 
 
 This is personal research by Tom Bruno, part of [ACE, the African Context Engine](https://tbrunoh.github.io/ace/), using public data and released tokenizers only. It was released on 26 November 2026 in ACE version 2.2.0b3. Thanks to Dr. Shikoh Gitau and the Ndimi team at Qhala for the discussions that prompted this work.
 
-Cite as: Bruno, T. (2026). ACE, the African Context Engine (version 2.2.0b3) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.24565738](https://doi.org/10.5281/zenodo.24565738). Tokenizer audit in benchmark/tokenizer-audit. The PDF here was revised on 29 November with a new title and opening; its figures are the same as in version 2.2.0b3, and the revision of 26 November is archived in every ACE release from 2.3.0b1 ([doi:10.5281/zenodo.24579654](https://doi.org/10.5281/zenodo.24579654)). The PDF on this page is archived with ACE version 2.5.0b2 ([doi:10.5281/zenodo.25027876](https://doi.org/10.5281/zenodo.25027876)).
+Cite as: Bruno, T. (2026). ACE, the African Context Engine (version 2.2.0b3) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.24565738](https://doi.org/10.5281/zenodo.24565738). Tokenizer audit in benchmark/tokenizer-audit. The PDF here was revised on 29 November with a new title and opening; its figures are the same as in version 2.2.0b3, and the revision of 26 November is archived in every ACE release from 2.3.0b1 ([doi:10.5281/zenodo.24579654](https://doi.org/10.5281/zenodo.24579654)). The PDF on this page is archived with ACE version 2.5.0b2 ([doi:10.5281/zenodo.25028893](https://doi.org/10.5281/zenodo.25028893)).
 
 ## Sources
 
