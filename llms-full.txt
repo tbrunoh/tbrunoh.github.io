@@ -1078,6 +1078,7 @@ Cite as: Tom Bruno (2026). On the median African web page, 98% of the HTML an AI
 - [Camara, Inherited Weights: the tokenization premium for the Global South](https://arxiv.org/abs/2611.13441)
 
 - [Somide, The African Language Tax](https://arxiv.org/abs/2606.24460)
+- [Gitau and colleagues, Every Language Counts: Towards an Open Tokenization Standard for Equitable and Efficient AI](https://doi.org/10.5281/zenodo.25027983)
 - [Stagehand, HTML, markdown and the accessibility tree](https://www.stagehand.dev/blog/html-vs-markdown-vs-accessibility-tree-llm)
 
 - [From User Interface to Agent Interface](https://arxiv.org/abs/2512.13438)
@@ -1152,7 +1153,7 @@ Every figure counts tokens; none measures answer quality. FLORES-200 covers one 
 
 ## About this audit
 
-This is personal research by Tom Bruno, part of [ACE, the African Context Engine](https://tbrunoh.github.io/ace/), using public data and released tokenizers only. It was released on 26 November 2026 in ACE version 2.2.0b3. Thanks to Dr. Shikoh Gitau and the Ndimi team at Qhala for the discussions that prompted this work.
+This is personal research by Tom Bruno, part of [ACE, the African Context Engine](https://tbrunoh.github.io/ace/), using public data and released tokenizers only. It was released on 26 November 2026 in ACE version 2.2.0b3. Thanks to Dr. Shikoh Gitau and the Ndimi team at Qhala for the discussions that prompted this work. Their white paper, [Every Language Counts](https://doi.org/10.5281/zenodo.25027983), was published on 10 December 2026 and proposes a first target of at most 1.5 times the English token count for 279 priority languages. Its Table 4, measured by Qhala on the same 997 FLORES-200 dev sentences, gives the same Amharic ratios, 5.88 on o200k and 1.97 on Gemma 4.
 
 Cite as: Bruno, T. (2026). ACE, the African Context Engine (version 2.2.0b3) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.24565738](https://doi.org/10.5281/zenodo.24565738). Tokenizer audit in benchmark/tokenizer-audit. The PDF here was revised on 29 November with a new title and opening; its figures are the same as in version 2.2.0b3, and the revision of 26 November is archived in every ACE release from 2.3.0b1 ([doi:10.5281/zenodo.24579654](https://doi.org/10.5281/zenodo.24579654)). The PDF on this page is archived with ACE version 2.5.0b2 ([doi:10.5281/zenodo.25028893](https://doi.org/10.5281/zenodo.25028893)).
 
@@ -1163,6 +1164,7 @@ Cite as: Bruno, T. (2026). ACE, the African Context Engine (version 2.2.0b3) [Co
 - [Petrov and colleagues, Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/abs/2305.15425)
 - [Ahia and colleagues, Do All Languages Cost the Same?](https://arxiv.org/abs/2305.13707)
 - [Somide, The African Language Tax](https://arxiv.org/abs/2606.24460)
+- [Gitau and colleagues, Every Language Counts: Towards an Open Tokenization Standard for Equitable and Efficient AI](https://doi.org/10.5281/zenodo.25027983)
 - [FLORES-200](https://github.com/facebookresearch/flores/tree/main/flores200)
 
 ---
