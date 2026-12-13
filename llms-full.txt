@@ -1,6 +1,6 @@
 # Tom Bruno: full text
 
-> The full text of tbrunoh.github.io for AI agents and readers who prefer plain text: the home page, the ACE project page, What Should a Web Agent See, When Should a Shopping Agent Browse, 24/7 Agents and the African Web, The Reading Bill, the ACE tokenizer audit and both essays, with every source link. A shorter summary is at https://tbrunoh.github.io/llms.txt. Updated 7 December 2026.
+> The full text of tbrunoh.github.io for AI agents and readers who prefer plain text: the home page, the ACE project page, What Should a Web Agent See, When Should a Shopping Agent Browse, 24/7 Agents and the African Web, The Reading Bill, the ACE tokenizer audit and both essays, with every source link. A shorter summary is at https://tbrunoh.github.io/llms.txt. Updated 12 December 2026.
 
 ---
 
@@ -1179,13 +1179,13 @@ Essay
 
 Almost a billion Africans live within reach of mobile internet and still do not use it. AI that only works in an app will miss them.
 
-By [Tom Bruno](https://tbrunoh.github.io/) · 24 November 2026 · Updated 25 November 2026 · 4 minute read
+By [Tom Bruno](https://tbrunoh.github.io/) · 24 November 2026 · Updated 12 December 2026 · 4 minute read
 
 Most conversations about AI in Africa begin with a smartphone app. The people who would gain most from good advice today, a farmer watching caterpillars eat her maize or a mother reading a mobile money message that feels wrong, often hold a phone that cannot run an app at all.
 
 ## The network reaches people the apps do not
 
-Mobile broadband now covers 92% of Africa's population, yet only 28% of people use mobile internet on their own devices, according to the GSMA's [Digital Africa Index 2026](https://www.gsma.com/newsroom/?p=26353). That 64% usage gap is almost a billion people who live within reach of the network and outside the apps.
+Mobile broadband now covers 92% of Africa's population, yet only 28% of people use mobile internet on their own devices, according to the GSMA's [Digital Africa Index 2026](https://www.gsma.com/newsroom/?p=26353). By my arithmetic on United Nations population estimates, that 64% usage gap is almost a billion people who live within reach of the network and outside the apps.
 
 The device is a large part of the reason. At the end of 2025, an entry level internet enabled handset cost the poorest fifth of people in Sub-Saharan Africa 76% of their average monthly income, [GSMA reports](https://www.gsma.com/newsroom/press-release/gsma-warns-of-emerging-global-ai-divide-as-three-billion-people-remain-offline-and-smartphone-component-costs-soar/). Memory prices then more than doubled between late 2025 and early 2026, and entry level phones are getting more expensive. A plan that waits for everyone to own a smartphone will wait a long time.
 
@@ -1203,22 +1203,24 @@ Services like these are proving the demand:
 
 Building for USSD, SMS and voice changes the design from the first screen.
 
-- **Every word costs.** A USSD screen holds at most 182 characters, and an SMS reply should fit in a few segments. The answer has to be the instruction itself.
+- **Every word costs.** A USSD screen holds about 182 characters in Latin script and about 80 in languages written in other scripts, such as Arabic and Amharic, and an SMS reply should fit in a few segments. The answer has to be the instruction itself.
 - **The source travels with the answer.** There is no link to tap and no page of fine print. Where the advice came from has to fit in one line the person can read.
 - **Safety comes first.** When someone texts that she is bleeding, the right emergency number for her country has to arrive before anything else. A confident model that gives another country's number does real harm.
-- **Language is the interface.** Africa is home to more than 30% of the world's languages, while today's leading AI models are trained mostly on English and other high resource languages, [GSMA notes](https://www.gsma.com/newsroom/press-release/mobile-technologies-contributed-240-billion-to-africas-economy-in-2025-as-the-continent-enters-a-new-phase-of-digital-transformation/). Open data is starting to close that gap: [WAXAL](https://research.google/blog/waxal-a-large-scale-open-resource-for-african-language-speech-technology/), an open speech dataset from Google Research and African partners, covers 27 Sub-Saharan African languages spoken by over 100 million people, released under CC BY 4.0 or CC BY-SA 4.0 depending on the partner that collected each language.
+- **Language is the interface.** Africa is home to more than 30% of the world's languages, while today's leading AI models are trained mostly on English and other high resource languages, [GSMA notes](https://www.gsma.com/newsroom/press-release/mobile-technologies-contributed-240-billion-to-africas-economy-in-2025-as-the-continent-enters-a-new-phase-of-digital-transformation/). Open data is starting to close that gap: [WAXAL](https://research.google/blog/waxal-a-large-scale-open-resource-for-african-language-speech-technology/), an open speech dataset from Google Research and African partners, covers 27 Sub-Saharan African languages spoken by over 100 million people. Its [dataset card](https://huggingface.co/datasets/google/WaxalNLP) releases each language under CC BY 4.0 or CC BY-SA 4.0, depending on the partner that collected it.
 
 ## The missing layer is local knowledge
 
 What global models lack is the knowledge underneath a good answer: which hotline handles gender based violence in Ghana, what moisture level keeps maize free of aflatoxin, how a real mobile money message differs from a scam. They do not know these facts reliably. Each service above has built that knowledge, its channels and its safety layer on its own, and the knowledge stays locked inside each one.
 
-That is why I built [ACE, the African Context Engine](https://tbrunoh.github.io/ace/), as open source. ACE serves checked, citable knowledge on any phone (USSD, SMS/RCS, voice, WhatsApp and MCP), in 32 languages across 34 countries, from Swahili, Hausa and isiZulu to Arabic and Amharic. The caller's dialling code picks the country. Emergencies get that country's verified numbers before anything else runs, and every answer names its source. ACE works with no AI model at all, and when one is added, it checks that the model stayed with the facts.
+That is why I built [ACE, the African Context Engine](https://tbrunoh.github.io/ace/), as open source. ACE is a preview. The code is public and anyone can try it on a simulated phone at [ace.korext.com](https://ace.korext.com), but it does not yet run on a live short code with a carrier. It is built to serve checked, citable knowledge over USSD, SMS, voice and WhatsApp, with knowledge packs for 34 countries and 32 languages, each language offered in the countries where it is spoken, from Swahili, Hausa and isiZulu to Arabic and Amharic. The translations in every language after English still await review by fluent speakers. On a voice call, ACE speaks only the languages that have a computer voice. AI assistants and other services connect through its API and the Model Context Protocol. The caller's dialling code picks the country. A safety rail checks every message for signs of an emergency before anything else runs and replies with that country's verified emergency numbers where they exist. It works by matching listed phrases, so it misses emergencies worded in ways nobody has listed, and independent audits recorded in [ACE's changelog](https://github.com/tbrunoh/african-context-engine/blob/main/CHANGELOG.md) found such misses. Every checked answer is tied to a published source, which the person can ask for. ACE works with no AI model at all. When one is added, ACE checks that the model stayed with the facts, and where ACE has no source the model may add general knowledge, labelled as not checked by ACE.
 
 ## The test for AI in Africa
 
 The test I use is simple. Could a farmer in Kakamega or a trader in Kano use it today, on the phone in her hand, in her language, without mobile data? If not, the product is not yet built for Africa. If so, the next question is whether every answer can be traced to a source she would trust.
 
 If you know a place, a language or a channel, [ACE is open for contributors](https://tbrunoh.github.io/ace/).
+
+Corrected on 12 December 2026. This essay now says that ACE is a preview that does not yet run on a live short code, describes its channels, languages and emergency handling as they stand today, including what the safety rail misses, gives the USSD screen length for Latin and for other scripts, marks the figure of almost a billion people as my own arithmetic, cites the WAXAL dataset card for its licences, and adds three sources.
 
 [Image: Portrait of Tom Bruno]
 
@@ -1230,10 +1232,13 @@ If you know a place, a language or a channel, [ACE is open for contributors](htt
 2. [GSMA, emerging global AI divide, press release, 15 September 2026](https://www.gsma.com/newsroom/press-release/gsma-warns-of-emerging-global-ai-divide-as-three-billion-people-remain-offline-and-smartphone-component-costs-soar/)
 3. [GSMA, State of the Industry Report on Mobile Money 2026, press release, 24 March 2026](https://www.gsma.com/newsroom/press-release/mobile-money-accounted-for-2-trillion-in-transactions-in-2025-doubling-since-2021-as-active-accounts-continue-to-grow/)
 4. [eHealth Africa and Jacaranda Health, PROMPTS launch in Kano, 17 March 2026](https://ehealthafrica.org/press-release/jacaranda-health-ehealth-africa-target-25000-mothers-ai-powered-maternal-health-support-nigeria/)
-5. [The New Times, MTN's Miss Baza, 30 October 2026](https://www.newtimes.co.rw/article/40095/news/featured/no-smartphone-no-internet-mtns-miss-baza-brings-ai-powered-services-to-your-phone)
-6. [Digital Green, FarmerChat V2, 9 July 2026](https://www.digitalgreen.org/insights/v2-launch-performance)
-7. [GSMA, The Mobile Economy Africa 2026, press release, 16 June 2026](https://www.gsma.com/newsroom/press-release/mobile-technologies-contributed-240-billion-to-africas-economy-in-2025-as-the-continent-enters-a-new-phase-of-digital-transformation/)
-8. [Google Research, WAXAL, 6 March 2026](https://research.google/blog/waxal-a-large-scale-open-resource-for-african-language-speech-technology/)
+5. [Jacaranda Health, PROMPTS in Kiambu County, 11 March 2026](https://jacarandahealth.org/kiambu-county-expands-prompts-to-private-facilities-reaching-80-of-mothers/)
+6. [The New Times, MTN's Miss Baza, 30 October 2026](https://www.newtimes.co.rw/article/40095/news/featured/no-smartphone-no-internet-mtns-miss-baza-brings-ai-powered-services-to-your-phone)
+7. [Digital Green, FarmerChat V2, 9 July 2026](https://www.digitalgreen.org/insights/v2-launch-performance)
+8. [GSMA, The Mobile Economy Africa 2026, press release, 16 June 2026](https://www.gsma.com/newsroom/press-release/mobile-technologies-contributed-240-billion-to-africas-economy-in-2025-as-the-continent-enters-a-new-phase-of-digital-transformation/)
+9. [Google Research, WAXAL, 6 March 2026](https://research.google/blog/waxal-a-large-scale-open-resource-for-african-language-speech-technology/)
+10. [Google, WaxalNLP dataset card, Hugging Face, revised 1 September 2026](https://huggingface.co/datasets/google/WaxalNLP)
+11. [ACE changelog, releases 2.5.0b1 and 2.5.0b2, 29 November 2026](https://github.com/tbrunoh/african-context-engine/blob/main/CHANGELOG.md)
 
 Read next: [Africa's farm data is open. The last mile to farmers is the work left to do](https://tbrunoh.github.io/writing/africa-farm-data-last-mile/)
 
