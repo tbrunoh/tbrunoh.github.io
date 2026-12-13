@@ -44,7 +44,7 @@
       "description": "ACE is an open source preview that gives checked, cited answers for Africa over USSD, SMS/RCS, voice and WhatsApp, in 32 languages across 34 countries.",
       "inLanguage": "en-US",
       "datePublished": "2026-11-24T13:00:00-08:00",
-      "dateModified": "2026-12-12T21:35:00-08:00",
+      "dateModified": "2026-12-12T22:00:00-08:00",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://tbrunoh.github.io/ace/og.png",
@@ -235,10 +235,10 @@
       <div class="eyebrow rise">Open source · Release 2.5 preview · Try it at ace.korext.com</div>
       <h1 class="rise d1 compact">ACE, the African Context Engine</h1>
       <p class="lede">Checked, local, citable knowledge for Africa, built for any phone: USSD, SMS/RCS, voice and WhatsApp. ACE is a preview that you can try on a simulated phone, and it does not yet run on a live short code with a carrier. It answers in 32 languages across 34 African countries, from English, Swahili and French to Hausa, isiZulu, Amharic and Tigrinya.</p>
-      <p class="lede">Every checked answer is tied to the published source or dated dataset it came from. A safety rail checks every message for an emergency before anything else runs and replies with the caller's own national numbers. It works with no AI model at all.</p>
+      <p class="lede">Every checked answer is tied to the published source or dated dataset it came from. A safety rail checks every message before anything else runs and answers the emergencies it recognises with the caller's own national numbers. It works with no AI model at all.</p>
       <p class="lede">Six decision services on public data, from rain this week to the nearest health facility, work in every country wherever the data exists, and name the gap wherever it does not.</p>
       <div class="cta">
-        <a class="btn primary" href="https://ace.korext.com/try">Try ACE live</a>
+        <a class="btn primary" href="https://ace.korext.com/try">Try ACE on a simulated phone</a>
         <a class="btn" href="https://github.com/tbrunoh/african-context-engine">View on GitHub</a>
         <a class="btn" href="https://github.com/tbrunoh/african-context-engine/blob/main/docs/services.md">See the V2 services</a>
         <a class="btn" href="#contribute">Contribute</a>
@@ -254,10 +254,10 @@
   <figure class="panel coverage rise d3">
     <img src="/assets/ace-coverage.svg" width="499" height="520" alt="Map of Africa with the 34 countries ACE serves highlighted in teal.">
     <figcaption>
-      <span class="eyebrow">Where ACE answers today</span>
+      <span class="eyebrow">Countries ACE covers</span>
       <p class="serif cov-title">34 countries, from Tunisia to South Africa and from Senegal to Somalia</p>
-      <p>The caller's dialling code picks the country, so every answer carries that country's own emergency numbers, topics and language.</p>
-      <ul class="legend"><li><i></i>Served by ACE</li><li><i class="sand"></i>Not yet covered</li></ul>
+      <p>The caller's dialling code picks the country, so the emergency numbers, topics and language are that country's own.</p>
+      <ul class="legend"><li><i></i>Covered by ACE</li><li><i class="sand"></i>Not yet covered</li></ul>
     </figcaption>
   </figure>
 
@@ -291,7 +291,7 @@
       <div class="card">
         <span class="tag t-tide">Cited answers</span>
         <h3>Advice people can trust</h3>
-        <p>Crop pests and diseases, maize storage, danger signs in pregnancy and antenatal checks, drawn from WHO, FAO, CIMMYT, CABI, IITA, ICIPE and KALRO guidance. Every answer names its source, and draft or expired facts are withheld by default.</p>
+        <p>Crop pests and diseases, maize storage, danger signs in pregnancy and antenatal checks, drawn from WHO, FAO, CIMMYT, CABI, IITA, ICIPE and KALRO guidance. Every checked answer names its source, and draft or expired facts are withheld by default.</p>
       </div>
       <div class="card">
         <span class="tag t-canopy">MCP server</span>
@@ -314,7 +314,7 @@
       <img src="/ace/architecture.svg" alt="ACE architecture: USSD, SMS and voice reach any phone by default; WhatsApp, RCS and apps built on the API serve smartphones, with RCS falling back to SMS; the API and MCP serve other services and AI assistants. All share one pseudonymous identity whose dialling code picks the country; the engine runs the safety rail, Scam Shield, the decision services, checked context retrieval and cited answers over sourced context packs, with an optional model kept to the facts" width="1000" height="594" loading="lazy">
     </figure>
     <div class="points">
-      <div><h3 class="minor">Grounded or silent</h3><p>Nothing reaches a person unless it comes from a checked fact, a dated snapshot or is a fixed system message.</p></div>
+      <div><h3 class="minor">Grounded or silent</h3><p>Without a model, nothing reaches a person unless it comes from a checked fact, a dated snapshot or a fixed system message. With a model, ACE says when it has no source and marks what the model adds as not checked by ACE.</p></div>
       <div><h3 class="minor">Honest about gaps</h3><p>When no checked fact matches, or a country has no data for a service, ACE says so and names who to ask.</p></div>
       <div><h3 class="minor">No lock-in</h3><p>Python standard library plus PyYAML. Any OpenAI compatible model server works, including models you host yourself.</p></div>
     </div>
@@ -322,8 +322,8 @@
 
   <section id="coverage" aria-labelledby="coverage-h">
     <div class="eyebrow">Coverage</div>
-    <h2 id="coverage-h">34 countries, one engine, and every caller gets their own country's emergency guidance</h2>
-    <p class="intro">The caller's dialling code picks the country, so the emergency numbers, topics and default language always fit that person. Release 2.5.0b2 holds 98 facts across 41 packs, each checked against a published public source in November 2026, plus dated snapshots of public data for every country.</p>
+    <h2 id="coverage-h">34 countries, one engine, and emergency guidance matched to the caller's dialling code</h2>
+    <p class="intro">The caller's dialling code picks the country, so the emergency numbers, topics and default language are those of the country where the number is registered. Release 2.5.0b2 holds 98 facts across 41 packs, each checked against a published public source in November 2026, plus dated snapshots of public data for every country.</p>
     <ul class="countries">
       <li>Kenya <span>+254</span></li>
       <li>Tanzania <span>+255</span></li>
@@ -366,7 +366,7 @@
   <section id="v2" aria-labelledby="v2-h">
     <div class="eyebrow">V2 · Release 2.5.0b2, 29 November 2026</div>
     <h2 id="v2-h">Six decision services now answer from public data across 34 countries, and name the gap where data is missing</h2>
-    <p class="intro">ACE turns public weather forecasts, official warnings, facility lists, market prices and WHO guidance into short, cited answers on any phone. Each service covers every country wherever open data exists and names the gap where it does not. Release 2.1 added 21 countries, five languages, and replies sized for the alphabet each language travels in, and release 2.3 added 24 more languages. The safety rail still runs first, and every answer carries its source and date.</p>
+    <p class="intro">ACE turns public weather forecasts, official warnings, facility lists, market prices and WHO guidance into short, cited answers on any phone. Each service covers every country wherever open data exists and names the gap where it does not. Release 2.1 added 21 countries, five languages, and replies sized for the alphabet each language travels in, and release 2.3 added 24 more languages. The safety rail still runs first, and every service answer carries its source and date.</p>
     <figure>
       <img src="/ace/v2.svg" alt="ACE V2 in one picture: public data and open models go in; ACE fetches them into dated snapshots, runs the safety rail first and applies a published decision rule; people get a short, cited answer on any phone" width="1000" height="656" loading="lazy">
     </figure>
