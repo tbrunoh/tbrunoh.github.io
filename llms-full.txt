@@ -52,13 +52,13 @@ Personal projects
 
 ## Three personal projects, each fixing a way AI fails people
 
-ACE checks what AI tells people in Africa, Korext makes AI written code accountable, and Inclusive Skin AI starts from the skin tones most models get wrong.
+ACE is built to check what AI tells people in Africa, Korext makes AI written code accountable, and Inclusive Skin AI starts from the skin tones most models get wrong.
 
 Open source
 
 ### ACE, the African Context Engine
 
-Open source AI built for any phone in Africa (USSD, SMS/RCS, voice and WhatsApp), in 32 languages across 34 countries, from Swahili, Hausa and isiZulu to Arabic and Amharic. ACE is a preview that you can try on a simulated phone, and it does not yet run on a live short code with a carrier. USSD, SMS and voice need no data, and RCS falls back to SMS. The caller's number picks the country, a safety rail checks every message for an emergency first and replies with that country's verified numbers, and every checked answer is tied to a published source. Six decision services on public data, from rain this week to the nearest health facility, work in every country wherever the data exists.
+Open source AI built for any phone in Africa (USSD, SMS/RCS, voice and WhatsApp), in 32 languages across 34 countries, from Swahili, Hausa and isiZulu to Arabic and Amharic. ACE is a preview that you can try on a simulated phone, and it does not yet run on a live short code with a carrier. USSD, SMS and voice need no data, and RCS falls back to SMS. The caller's number picks the country, a safety rail checks every message first and answers the emergencies it recognises with that country's verified numbers, and every checked answer is tied to a published source. The rail matches listed phrases, so it misses emergencies worded in ways nobody has listed. Six decision services on public data, from rain this week to the nearest health facility, work in every country wherever the data exists.
 
 Link: https://tbrunoh.github.io/ace/
 
@@ -198,11 +198,11 @@ Open source · Release 2.5 preview · Try it at ace.korext.com
 
 Checked, local, citable knowledge for Africa, built for any phone: USSD, SMS/RCS, voice and WhatsApp. ACE is a preview that you can try on a simulated phone, and it does not yet run on a live short code with a carrier. It answers in 32 languages across 34 African countries, from English, Swahili and French to Hausa, isiZulu, Amharic and Tigrinya.
 
-Every checked answer is tied to the published source or dated dataset it came from. A safety rail checks every message for an emergency before anything else runs and replies with the caller's own national numbers. It works with no AI model at all.
+Every checked answer is tied to the published source or dated dataset it came from. A safety rail checks every message before anything else runs and answers the emergencies it recognises with the caller's own national numbers. It works with no AI model at all.
 
 Six decision services on public data, from rain this week to the nearest health facility, work in every country wherever the data exists, and name the gap wherever it does not.
 
-[Try ACE live](https://ace.korext.com/try) [View on GitHub](https://github.com/tbrunoh/african-context-engine) [See the V2 services](https://github.com/tbrunoh/african-context-engine/blob/main/docs/services.md) [Contribute](https://tbrunoh.github.io/ace/#contribute)
+[Try ACE on a simulated phone](https://ace.korext.com/try) [View on GitHub](https://github.com/tbrunoh/african-context-engine) [See the V2 services](https://github.com/tbrunoh/african-context-engine/blob/main/docs/services.md) [Contribute](https://tbrunoh.github.io/ace/#contribute)
 
 **34** African countries covered by one engine
 
@@ -214,13 +214,13 @@ Six decision services on public data, from rain this week to the nearest health 
 
 [Image: Map of Africa with the 34 countries ACE serves highlighted in teal.]
 
-Where ACE answers today
+Countries ACE covers
 
 34 countries, from Tunisia to South Africa and from Senegal to Somalia
 
-The caller's dialling code picks the country, so every answer carries that country's own emergency numbers, topics and language.
+The caller's dialling code picks the country, so the emergency numbers, topics and language are that country's own.
 
-- Served by ACE
+- Covered by ACE
 - Not yet covered
 
 Why it exists
@@ -259,7 +259,7 @@ Cited answers
 
 ### Advice people can trust
 
-Crop pests and diseases, maize storage, danger signs in pregnancy and antenatal checks, drawn from WHO, FAO, CIMMYT, CABI, IITA, ICIPE and KALRO guidance. Every answer names its source, and draft or expired facts are withheld by default.
+Crop pests and diseases, maize storage, danger signs in pregnancy and antenatal checks, drawn from WHO, FAO, CIMMYT, CABI, IITA, ICIPE and KALRO guidance. Every checked answer names its source, and draft or expired facts are withheld by default.
 
 MCP server
 
@@ -283,7 +283,7 @@ Thin adapters turn each channel into one message type. The engine keeps one pseu
 
 ### Grounded or silent
 
-Nothing reaches a person unless it comes from a checked fact, a dated snapshot or is a fixed system message.
+Without a model, nothing reaches a person unless it comes from a checked fact, a dated snapshot or a fixed system message. With a model, ACE says when it has no source and marks what the model adds as not checked by ACE.
 
 ### Honest about gaps
 
@@ -295,9 +295,9 @@ Python standard library plus PyYAML. Any OpenAI compatible model server works, i
 
 Coverage
 
-## 34 countries, one engine, and every caller gets their own country's emergency guidance
+## 34 countries, one engine, and emergency guidance matched to the caller's dialling code
 
-The caller's dialling code picks the country, so the emergency numbers, topics and default language always fit that person. Release 2.5.0b2 holds 98 facts across 41 packs, each checked against a published public source in November 2026, plus dated snapshots of public data for every country.
+The caller's dialling code picks the country, so the emergency numbers, topics and default language are those of the country where the number is registered. Release 2.5.0b2 holds 98 facts across 41 packs, each checked against a published public source in November 2026, plus dated snapshots of public data for every country.
 
 - Kenya +254
 - Tanzania +255
@@ -340,7 +340,7 @@ V2 · Release 2.5.0b2, 29 November 2026
 
 ## Six decision services now answer from public data across 34 countries, and name the gap where data is missing
 
-ACE turns public weather forecasts, official warnings, facility lists, market prices and WHO guidance into short, cited answers on any phone. Each service covers every country wherever open data exists and names the gap where it does not. Release 2.1 added 21 countries, five languages, and replies sized for the alphabet each language travels in, and release 2.3 added 24 more languages. The safety rail still runs first, and every answer carries its source and date.
+ACE turns public weather forecasts, official warnings, facility lists, market prices and WHO guidance into short, cited answers on any phone. Each service covers every country wherever open data exists and names the gap where it does not. Release 2.1 added 21 countries, five languages, and replies sized for the alphabet each language travels in, and release 2.3 added 24 more languages. The safety rail still runs first, and every service answer carries its source and date.
 
 [Image: ACE V2 in one picture: public data and open models go in; ACE fetches them into dated snapshots, runs the safety rail first and applies a published decision rule; people get a short, cited answer on any phone]
 
@@ -1254,7 +1254,7 @@ Essay
 
 Forecasts, rainfall records and soil maps for Africa are free and good. Turning them into a decision a farmer can act on is what remains.
 
-By [Tom Bruno](https://tbrunoh.github.io/) · 24 November 2026 · Updated 25 November 2026 · 4 minute read
+By [Tom Bruno](https://tbrunoh.github.io/) · 24 November 2026 · Updated 12 December 2026 · 4 minute read
 
 In 2025, [38 million farmers in India received a forecast](https://climate.uchicago.edu/news/artificial-intelligence-is-helping-indian-farmers-adapt-to-climate-change-forecast-accurately-predicting-an-unusual-monsoon-season-reached-38-million/) on their phones of when the monsoon would arrive, up to four weeks ahead. India's Ministry of Agriculture and Farmers' Welfare sent it, using AI weather models that a University of Chicago team had tested for one of the biggest decisions farmers make: when to plant. The forecast even caught a rare stall: the monsoon advanced for about a week, then stopped for close to three weeks. The Nobel laureate economist Michael Kremer estimates that such forecasts likely return more than $100 to farmers for every dollar a government invests.
 
@@ -1265,7 +1265,7 @@ African farmers deserve the same. Most of the raw material already exists, and m
 | Public resource | What it offers a farmer | Access |
 | --- | --- | --- |
 | ECMWF AIFS, an AI weather model | Global forecasts, operational since February 2025, with an ensemble since July 2025 | Free open data |
-| CHIRPS rainfall record | Daily rainfall from 1981 to the present at about 5 km, the baseline for knowing when the rains usually start | Public domain |
+| CHIRPS rainfall record | Daily rainfall from 1981 to the present at about 5 km, the baseline for knowing when the rains usually start. Version 3 is the current record, and the Climate Hazards Center will end production of version 2 after December 2026 | Public domain |
 | iSDAsoil | Soil properties across Africa at 30 m, the scale of a smallholder's field, trained on more than 100,000 soil samples | Open access |
 | Google Flood Hub | Riverine flood forecasts up to 7 days ahead, in more than 150 countries | Free and public |
 | WAXAL speech data | Open speech data in 27 Sub-Saharan African languages, for voice answers in Hausa, Yoruba or Luganda | CC BY 4.0 or CC BY-SA 4.0, by partner |
@@ -1284,17 +1284,19 @@ The demand is real. Digital Green's FarmerChat [reaches nearly 3 million farmers
 
 ## What a good last mile looks like
 
-A farmer in Kitui gets a text in Swahili on a Thursday: rain is likely on Friday and Saturday, dry from Sunday; plant after the first soaking rain. One line underneath says which forecast it came from and when. If she replies with a question about armyworm, the answer cites FAO and ICIPE guidance. If she texts about an emergency, she gets her own country's emergency numbers before anything else.
+Picture a farmer in Kitui who gets a text in Swahili on a Thursday: rain is likely on Friday and Saturday, dry from Sunday; plant after the first soaking rain. One line underneath says which forecast it came from and when. If she replies with a question about armyworm, the answer cites FAO and ICIPE guidance. If she texts about an emergency in words the service recognises, she gets her own country's emergency numbers before anything else.
 
-That message works on any phone, and every line in it can be checked.
+A message like that would work on any phone, and every line in it could be checked.
 
 ## Build the last mile once, and share it
 
 Today, most advisory services in Africa rebuild the same pipes: fetching forecasts, cleaning soil data, writing decision rules, handling SMS and USSD, and checking safety. That spends scarce money on plumbing and leaves each service with its own blind spots. The open, dated and cited layer should be built once and shared.
 
-That is what V2 of [ACE, the open source African Context Engine](https://tbrunoh.github.io/ace/), sets out to do: turn public weather, flood, soil and health data into short decisions on any phone, each with its source and date. The first six services shipped on 24 November 2026 as an open source preview, covering all 34 of ACE's countries wherever open data exists: rain this week, official warnings, the nearest health facility, market prices, a pregnancy companion and a crop problem check. The planting window, flood warnings and soil advice come next.
+That is what V2 of [ACE, the open source African Context Engine](https://tbrunoh.github.io/ace/), sets out to do: turn public weather, flood, soil and health data into short decisions on any phone, each with its source and date. ACE is a preview that you can try on a simulated phone, and it does not yet run on a live short code with a carrier. The first six services shipped on 24 November 2026 as an open source preview, for 13 countries and then, within hours, for all 34 of ACE's countries: rain this week, official warnings, the nearest health facility, market prices, a pregnancy companion and a crop problem check. Coverage follows the open data. Rain this week, the pregnancy companion and the crop problem check work in all 34 countries, and the nearest health facility in 29. Official warnings worked in 29 at the last data refresh on 12 December 2026: 30 countries publish a warning feed, and South Africa's was down. Current market prices cover 23. The planting window, flood warnings and soil advice come next.
 
 If you run a met service, an extension programme, a telecom or an advisory service, the open data is ready for you to use. [ACE is open](https://tbrunoh.github.io/ace/), and I would welcome partners in any of its 34 countries who want to test the last mile with farmers.
+
+Corrected on 12 December 2026. This essay now says that ACE is a preview that does not yet run on a live short code, says the six services reached 13 countries before all 34, gives the country coverage of each service, marks the Kitui message as an illustration and limits its emergency reply to emergencies the service recognises, points to version 3 of CHIRPS, and cites the WAXAL dataset card for its licences.
 
 [Image: Portrait of Tom Bruno]
 
@@ -1306,15 +1308,17 @@ If you run a met service, an extension programme, a telecom or an advisory servi
 2. [UC Berkeley News, AI weather prediction for farmers in India, 16 September 2025](https://news.berkeley.edu/2025/09/16/ai-revolutionizes-weather-prediction-to-help-farmers-in-india/)
 3. [ECMWF, AIFS machine learning data](https://ecmwf.int/en/forecasts/dataset/aifs-machine-learning-data)
 4. [ECMWF, AIFS ensemble becomes operational, 1 July 2025](https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ensemble-ai-forecasts-become-operational)
-5. [Climate Hazards Center, CHIRPS](https://chc.ucsb.edu/data/chirps)
-6. [Google Earth Engine catalog, CHIRPS terms of use](https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY)
-7. [Miller et al., iSDAsoil, PLoS Biology 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584968/)
-8. [Decision-oriented benchmarking to transform AI weather forecast access: Application to the Indian monsoon, arXiv, 3 February 2026](https://arxiv.org/abs/2602.03767)
-9. [Google Research, Flood Forecasting](https://sites.research.google/floodforecasting)
-10. [Google Research, WAXAL](https://research.google/blog/waxal-a-large-scale-open-resource-for-african-language-speech-technology/)
-11. [Google Africa, Introducing WAXAL](https://blog.google/intl/en-africa/company-news/outreach-and-initiatives/introducing-waxal-a-new-open-dataset-for-african-speech-technology/)
-12. [GSMA, Digital Africa Index 2026, 18 November 2026](https://www.gsma.com/newsroom/?p=26353)
-13. [Daily Nation, digital tools bridge Kenya's extension gap](https://nation.africa/kenya/climate/digital-tools-bridge-kenya-s-extension-gap-as-farmers-face-climate-shocks-5599768)
-14. [Digital Green, FarmerChat V2](https://www.digitalgreen.org/insights/v2-launch-performance)
+5. [Climate Hazards Center, CHIRPS version 3](https://chc.ucsb.edu/data/chirps3)
+6. [Climate Hazards Center, CHIRPS version 2, notice that production ends after December 2026](https://chc.ucsb.edu/data/chirps)
+7. [Google Earth Engine catalog, CHIRPS version 3 terms of use](https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_SAT)
+8. [Miller et al., iSDAsoil, PLoS Biology 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8584968/)
+9. [Decision-oriented benchmarking to transform AI weather forecast access: Application to the Indian monsoon, arXiv, 3 February 2026](https://arxiv.org/abs/2602.03767)
+10. [Google Research, Flood Forecasting](https://sites.research.google/floodforecasting)
+11. [Google Research, WAXAL](https://research.google/blog/waxal-a-large-scale-open-resource-for-african-language-speech-technology/)
+12. [Google Africa, Introducing WAXAL](https://blog.google/intl/en-africa/company-news/outreach-and-initiatives/introducing-waxal-a-new-open-dataset-for-african-speech-technology/)
+13. [Google, WaxalNLP dataset card, Hugging Face, revised 1 September 2026](https://huggingface.co/datasets/google/WaxalNLP)
+14. [GSMA, Digital Africa Index 2026, 18 November 2026](https://www.gsma.com/newsroom/?p=26353)
+15. [Daily Nation, digital tools bridge Kenya's extension gap](https://nation.africa/kenya/climate/digital-tools-bridge-kenya-s-extension-gap-as-farmers-face-climate-shocks-5599768)
+16. [Digital Green, FarmerChat V2](https://www.digitalgreen.org/insights/v2-launch-performance)
 
 Read next: [AI for Africa has to work on the phone people already own](https://tbrunoh.github.io/writing/ai-for-africa-basic-phones/)

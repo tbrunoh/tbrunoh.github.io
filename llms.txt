@@ -31,7 +31,7 @@ Full name: Tom Bruno Makhanu.
 ## Writing
 
 - [AI for Africa has to work on the phone people already own](https://tbrunoh.github.io/writing/ai-for-africa-basic-phones/), 24 November 2026, corrected 12 December 2026: almost a billion Africans live within reach of mobile internet and do not use it, so AI for Africa has to run on USSD, SMS and voice, with sources and safety built in.
-- [Africa's farm data is open. The last mile to farmers is the work left to do](https://tbrunoh.github.io/writing/africa-farm-data-last-mile/), 24 November 2026: AI weather forecasts, rainfall records, soil maps and flood forecasts for Africa are free; turning them into decisions on a basic phone is the work left to do.
+- [Africa's farm data is open. The last mile to farmers is the work left to do](https://tbrunoh.github.io/writing/africa-farm-data-last-mile/), 24 November 2026, corrected 12 December 2026: AI weather forecasts, rainfall records, soil maps and flood forecasts for Africa are free; turning them into decisions on a basic phone is the work left to do.
 
 ## Education
 
