@@ -102,9 +102,9 @@ Link: https://tbrunoh.github.io/browse-or-protocol/
 
 Research · 29 November 2026
 
-### In five African markets, one commercial website in 14 ends the sale in a chat app. In the United States, 2 of 1,885 do.
+### Where shopping agents may encounter chat: a website study across five African markets
 
-Fewer sites in Nigeria, Kenya, South Africa, Ghana and Egypt refuse AI agents than American ones; for agents that shop for people, the sale is where they would stop: the chat that takes the order and the payment without a card.
+On the top 5,000 websites of Nigeria, Kenya, South Africa, Ghana and Egypt, 777 of 11,042 commercial or service website records showed a chat signal and no web checkout detected by home page rules. The study did not test whether customers could order in chat or whether an agent could complete either path.
 
 Link: https://tbrunoh.github.io/agentic-fork/
 
@@ -892,86 +892,92 @@ Source page: https://tbrunoh.github.io/agentic-fork/
 
 Research
 
-# In five African markets, one commercial website in 14 ends the sale in a chat app. In the United States, 2 of 1,885 do.
+# Where shopping agents may encounter chat: a website study across five African markets
 
-A preregistered study of the top 5,000 websites in 21 countries, and where AI agents that shop for people would stop.
+A preregistered study of home page and policy signals on the top 5,000 websites of 21 countries. It ran no agent and attempted no purchase.
 
-By [Tom Bruno](https://tbrunoh.github.io/) · 29 November 2026 · Original research
+By [Tom Bruno](https://tbrunoh.github.io/) · 29 November 2026 · Corrected 13 December 2026 · Original research
 
-The AI agents that shop for people are built for web checkout and card payment: Google's Tasks in Gemini, Meta's Muse, OpenAI's dots, Anthropic's Claude Duet and SpaceXSI's Grok Bot all launched in 2026. Across the 5,000 most visited websites of Nigeria, Kenya, South Africa, Ghana and Egypt, 777 of 11,042 commercial sites send buyers to WhatsApp or Telegram with no web checkout. Fewer sites than in the United States refuse AI agents or run bot defences; the sale is where agents would stop. In Kenya, 13% of local commercial sites take the order in a chat, and nearly a quarter of sites serving a Critical User Journey with a payment rail other than chat do not accept cards, the only method the agent wallets in this study document.
+If you are building a shopping agent for Nigeria, Kenya, South Africa, Ghana or Egypt, test what happens when a site points users to messaging, and do not assume it replaces checkout. In this study, 777 of 11,042 sampled commercial or service website records showed a WhatsApp or Telegram signal and had no web checkout detected by the home page rules. Those records represent 713 distinct origins. The study did not test whether customers could order in chat, whether checkout existed elsewhere on the site, or whether an agent could complete either path.
 
-The bigger question is which way African commerce leans as agents arrive: toward an open web that agents can act on, or toward the chat apps and mobile money where many sales already happen. This study measured where five African markets stand at that fork, against India, Brazil and the United States, on 75,532 home pages in 21 countries, with hypotheses registered before the data were read.
+The hypotheses, rules and prompts were registered on the Open Science Framework before the data were read, and the five African markets are compared with India, Brazil and the United States.
 
 [Read the full report (PDF, 19 pages)](https://tbrunoh.github.io/agentic-fork/24-7-Agents-African-Web.pdf) [Data and code on GitHub](https://github.com/tbrunoh/agentic-fork) [Preregistration](https://osf.io/p6xet)
 
-- 3 times: as many US sites are walled to AI agents, by robots.txt rules or enterprise bot defences: 22.3%, against 6.2% to 8.6% in the five markets.
-- Half: of the AI training walls in Nigeria and Kenya sit inside Cloudflare's managed block. In the United States: 13%.
-- 77%: of sites with a payment rail other than chat in Kenya accept cards, the only method documented by the agent wallets in this study; 75% in Ghana, 100% in the United States.
+- 7.0%: of commercial or service website records in the five markets showed a chat signal and no detected web checkout: 777 of 11,042.
+- Half: of detected AI training crawler refusals in Nigeria and Kenya sat entirely inside Cloudflare marked rules. In the United States: 86 of 658.
+- 8.8%: of US laddered records had a robots.txt rule that disallowed at least one tracked AI user-agent identifier, against 4.3% to 6.4% in the five markets. Neither figure shows how often an agent was blocked.
 
-## No 24/7 agent for shoppers names an African launch market. In Nairobi, the merchant's agent is free to start; the shopper's is paid or out of reach.
+## What we measured
 
-This study is about the AI agents that keep working when their owner is away: they place calls, book, buy and pay on a person's behalf. Five launched for people in 2026, and none names an African country as a launch market. Tasks in Gemini is free in six countries; in Kenya it needs a Google AI Pro or Ultra plan, it is not offered in Nigeria, and its calls and payments work only in the United States. Muse is live in seven countries and the Claude Duet preview in five, none of them in Africa. OpenAI's dots and SpaceXSI's Grok Bot come with paid plans. Meanwhile Meta offers its Business Agent, free to start, to businesses worldwide on WhatsApp.
+Home page and policy signals on the top 5,000 websites of 21 countries: 75,532 country and origin records, holding 39,998 distinct origins, from the November 2026 HTTP Archive crawl, with a robots.txt and llms.txt sweep. A record is one origin in one country. Of 53,587 origins swept for policy files, 7,715 could not be read after the retry. The robots.txt rates in this report count detected refusals; unread policies remain in the denominator and are not evidence of permission. No agent was run and no purchase was attempted.
 
-| Agent and maker | Launched | What it does | Where people can use it |
-|---|---|---|---|
-| Tasks in Gemini, Google | Testers, May 2026; free, 17 November | Calls businesses, books appointments and completes purchases with Google Pay | Free in the US, Canada, Japan, South Korea, Australia and India; with a Google AI Pro or Ultra plan in most other countries, including Kenya, but not Nigeria, the EEA, Switzerland or the UK; calls and payments in the US only |
-| Grok Bot, SpaceXSI, formerly xAI | Beta, 11 August 2026; 1.0, 11 November | A team of always-on Bots that share a cloud computer of their own, sign in to apps and run work | Paid Premium, Super and Ultra plans, and plans for teams |
-| Muse, Meta | 8 September 2026 | Errands, shopping, bookings and email, in its own app or in WhatsApp | US, Canada, Japan, Singapore, Mexico, Australia and the UK |
-| dots, OpenAI | 29 September 2026 | Agents with their own cloud computer and browser, working across more than 4,000 apps | ChatGPT Pro, Business and Enterprise plans, with a limited test on Plus; Pro not offered in the EEA, Switzerland or the UK |
-| Claude Duet, Anthropic | Research preview, 21 October 2026 | Watches connected apps and works in the background; asks before it sends, spends, signs or deletes | Waitlist for Pro, Max and Ultra subscribers in the US, Brazil, India, Indonesia and Japan |
-| Meta Business Agent, Meta, for businesses | Worldwide, 3 June 2026 | Answers customers, recommends products and closes sales for the business inside WhatsApp, Messenger and Instagram | Businesses worldwide, free to start; billed per token on the WhatsApp Business Platform from 1 August |
+Every record sits on one rung of a four step ladder set by detected signals. Tier 0 is the walled composite: a robots.txt rule disallows at least one tracked AI user-agent identifier, or an enterprise bot defence is detected. Tier 3, registered as Agent-Actionable, is commerce or service structured data with a detected transaction signal. Tier 2, registered as the WhatsApp Cliff, is a commercial record with a chat signal and no detected web checkout. Tier 1 is everything else. Tier 3 is thin everywhere: 1.4% to 3.0% of laddered records in the five markets and 2.1% in the United States, or 0.9% to 1.6% and 1.2% under a stricter, exploratory rule that drops HTTP Archive's Ecommerce category on its own.
 
-Sources, checked 29 November 2026: Google's Tasks in Gemini post (17 November 2026) and Gemini Help; Meta's Muse announcements for the US, Canada, Japan, Singapore, Mexico, Australia and the UK; SpaceXSI's Grok Bot posts (11 August and 11 November 2026) and The X Subscription announcement (12 October 2026); OpenAI's dots launch (29 September 2026) and Help Center; Anthropic's Claude Duet preview (21 October 2026) and its 25 November expansion; Meta's Business Agent announcement (3 June 2026) and WhatsApp Business Platform pricing. This study runs none of these agents; it measures what they would meet on the web.
+[Figure: Share of records on each rung, by country. Laddered records in each country's top 5,000 in the Chrome UX Report, November 2026 HTTP Archive crawl. News, betting and adult sites are left off the ladder.]
 
-## Most of the web, everywhere, is a brochure an agent can read but not use
+## Finding 1. One in 14 commercial website records in the five markets showed a chat signal and no detected web checkout
 
-Every site sits on one rung of a four step ladder. Tier 0 is walled: robots.txt refuses an AI agent, or enterprise bot defences are present. Tier 3 is Agent-Actionable: commerce or service structured data and a way to transact. Tier 2 is the WhatsApp Cliff: a commercial site with no web checkout and a chat exit. Tier 1 is everything else. Tier 3 is thin everywhere: 1.4% to 3.0% in the five markets and 2.1% in the United States.
+The registered measure, the Dark Social Leakage Rate, counts commercial or service records that are outside Tier 0 and Tier 3, have no detected web checkout, and show a WhatsApp or Telegram signal. Across the five markets, 777 of 11,042 records fall in this group (7.0%). In the United States, 2 of 1,885 do. India (7.3%) and Brazil (10.2%) show the same pattern, and the registered hypothesis, H3, is supported in all five markets. The measure counts signals, not sales.
 
-[Figure: Share of sites on each rung, by country. Laddered origins in each country's top 5,000 in the Chrome UX Report, November 2026 HTTP Archive crawl. News, betting and adult sites are left off the ladder.]
+The 777 records are 713 distinct origins. The rule can fire on a detected WhatsApp Business technology alone. It does not establish what a link is for, and it does not rule out a checkout elsewhere on the site. 422 of the 777 are labelled service businesses and 87 direct merchant stores; 762 carry the rule assigned label, chat signal with no other payment rail detected, 13 also carry the registered transaction signal, in every case a detected mobile money provider, and 2 a cash on delivery phrase. The two US records are ck12.org and zerogpt.com, and zerogpt.com is also counted in all five markets. On 12 December 2026 the ck12.org home page offered free textbooks and carried one WhatsApp link with no pricing, cart or checkout link, and the zerogpt.com home page carried WhatsApp links, a Telegram bot link and a link to a web pricing page. Those observations do not recreate the November crawl and do not establish a US sales rate.
 
-## A third as many sites wall out AI agents in Africa, and foreign sites wall them out far more often than local ones
+[Figure: Share of commercial or service records with a chat signal and no detected web checkout, with 95% intervals. The registered Dark Social Leakage Rate. Bootstrap intervals over 2,000 resamples.]
 
-22.3% of US sites are walled, against 6.2% to 8.6% in the five markets. Among sites the classifier could place as local or foreign, 17.5% to 20.2% of foreign sites are walled, close to the US level, against 1.7% to 3.7% of local ones. Walls that name an AI agent, rather than refusing every crawler, are 2.9% to 3.5% of sites in the five markets and 7.5% in the United States. An exploratory second read of ownership, which counts unknown sites with public signs of a local base as local, gives the same contrast: local sites are walled 1.9% to 5.3% of the time. A Nairobi pharmacy has not closed its door to agents. It has not yet built one they can use.
+## Finding 2. In the five markets, 37% to 50% of records with a detected AI training crawler refusal had it entirely inside Cloudflare marked rules
 
-[Figure: Share of laddered sites that are walled. Tier 0: robots.txt refuses at least one agent or AI search user agent of OpenAI, Anthropic, Meta or Google, or Akamai Bot Manager, DataDome, PerimeterX or Kasada is detected, a capability signal.]
+A training crawler refusal is a robots.txt rule that refuses a crawler which gathers data to train models, such as GPTBot or ClaudeBot. Cloudflare's managed robots.txt writes its directives between fixed markers, so the study can see where a refusal appears. In the United States, 86 of 658 records with a training crawler refusal have it entirely inside those markers (13.1%). The markers show where the directives appeared. They do not show who chose the settings, how the rules would change if Cloudflare changed its defaults, or whether a shopper's agent would be blocked: these rules name training crawlers, and this study tested no agent fetch.
 
-## One in 14 African commercial sites sends buyers to a chat with no web checkout
+[Figure: Share of training crawler refusals entirely inside Cloudflare marked rules, with 95% intervals. The registered Platform Managed Wall Share.]
 
-The Dark Social Leakage Rate counts commercial or service sites that are not walled or Agent-Actionable, have no web checkout, and offer a WhatsApp or Telegram exit. Across the five markets combined, 777 of 11,042 commercial or service sites fall in this group. In the United States, 2 of 1,885 do. Among local commercial sites the rate is 8.3% to 16.1%. India (7.3%) and Brazil (10.2%) show the same pattern. The registered hypothesis, H3, is supported in all five markets.
+## Finding 3. A smaller share of records had a robots.txt rule disallowing a tracked AI user-agent identifier than in the United States, and far fewer showed a bot defence
 
-[Figure: Dark Social Leakage Rate, with 95% intervals. Commercial or service sites with a chat exit and no web checkout. Bootstrap intervals over 2,000 resamples of sites.]
+These are two separate measures. 8.8% of US laddered records had a robots.txt rule that disallowed at least one tracked AI user-agent identifier, against 4.3% to 6.4% in the five markets. An enterprise bot defence is detected on 13.7%, against 1.9% to 2.7%. The registered Tier 0 composite joins the two: 22.3% against 6.2% to 8.6%, and of the 527 US records in it, 208 have a robots.txt refusal and 319 only a detected bot defence. Neither measure shows how often an agent was blocked, or whether a record with neither signal would admit one. On records with a readable robots.txt only, the refusal shares are 10.0% against 4.6% to 6.8%. Among records the classifier could place as local or foreign, the composite covers 17.5% to 20.2% of foreign records against 1.7% to 3.7% of local ones.
 
-## Agents pay by card. In Kenya and Ghana, a quarter of paying sites do not take one.
+[Figure: Robots.txt disallows at least one tracked AI user-agent identifier, share of laddered records]
 
-Every consumer agent wallet in this study whose payment method is documented pays with a card or card token. Among sites serving a Critical User Journey with a payment rail other than chat, 77% in Kenya and 75% in Ghana accept cards, against 100% in the United States. South Africa (99.6%) is the highest of the five. In Nigeria, payment arranged in chat (6.9% of laddered sites) is as common as card (6.6%).
+[Figure: Enterprise bot defence detected, share of laddered records. Akamai Bot Manager, DataDome, PerimeterX or Kasada: a capability signal, not evidence that agents are blocked.]
 
-[Figure: Agent Payable Share, with 95% intervals. Sites serving a Critical User Journey with a payment rail other than payment in chat. Rails are read from home pages, where card badges show more readily than mobile money.]
+## Finding 4. Structured data with a detected transaction signal was rare everywhere: 1.4% to 3.0% of laddered records in the five markets, 2.1% in the United States
 
-## In Nigeria and Kenya, Cloudflare's block holds half of all AI training walls
+Among local sites serving at least one Critical User Journey, the Tier 3 share is 12.3% in Egypt, 7.6% in Ghana, 7.4% in Kenya, 4.8% in South Africa and 3.6% in Nigeria, against 2.0% in the United States (H2, not supported). The weighted Tier 3 share across the 12 journeys is 2.9 points higher in the five markets than in the United States, so there is no gap to split (H5, not supported). Under the stricter, exploratory rule the Tier 3 shares of these local records are 1.1% to 5.8% against 1.0%. Finding 6: the predicted ownership difference was not established. Records for restaurant reservations, tickets, travel and groceries are not measurably more foreign than news, finance, telecoms or government sites (H1, not supported).
 
-When a training wall sits between Cloudflare's managed markers, the words come from Cloudflare's dashboard, chosen by the site owner or whoever runs the site. That is the case for 37% to 50% of training walls in the five markets and 13% in the United States. When Cloudflare changes the wording or crawler list of that block, the training policy of every site relying on it changes too: close to 9% of the most visited sites in Nigeria and Kenya.
+[Figure: Share of local records serving a Critical User Journey with structured data and a detected transaction signal. One minus the registered H2 share, with 95% intervals.]
 
-[Figure: Platform Managed Wall Share, with 95% intervals. Training walls written entirely inside a Cloudflare managed block, as a share of all training walls.]
+## Finding 5. A card rail was detected on 88 of 114 eligible records in Kenya and 84 of 112 in Ghana, against 247 of 247 in the United States
 
-## Three registered hypotheses expected Africa to lag. None held.
+At least three of the agents in the table below document how they pay, and each names a card method: Tasks in Gemini pays with Google Pay; OpenAI's [ChatGPT Wallet](https://openai.com/index/introducing-chatgpt-wallet/), offered in dots, works with eligible cards issued in the United States; and Muse checks out with Link, which issues a one time use card. The eligible records are those serving a Critical User Journey with a detected payment rail other than the rule assigned chat label. Among them a card rail is detected on 77% in Kenya and 75% in Ghana, against 100% in the United States. South Africa (99.6%) is the highest of the five. The registered name is the Agent Payable Share. It measures card support detected on home pages, not whether an agent can pay. Every listed provider common in the United States supports cards, so 247 of 247 follows in part from the provider list.
 
-Among local sites serving at least one Critical User Journey, the Agent-Actionable share is 12.3% in Egypt, 7.6% in Ghana, 7.4% in Kenya, 4.8% in South Africa and 3.6% in Nigeria, against 2.0% in the United States (H2, not supported). Weighted reach across the tasks agents serve is 2.9 points higher in the five markets than in the United States, so there is no reach gap to split (H5, not supported). Sites for restaurant reservations, tickets, travel and groceries are not measurably more foreign than news, finance, telecoms or government sites (H1, not supported). What separates the markets is the step after the page: the chat and the wallet.
+[Figure: Detected card support among eligible records. Records serving a Critical User Journey with a detected payment rail other than the chat label. A card rail is assigned when a listed payment provider that supports cards is detected on the home page; card logos alone do not count.]
 
-[Figure: Agent-Actionable share of local sites serving a Critical User Journey. One minus the registered H2 share, with 95% intervals.]
+## What a builder should test next
 
-## The Agentic Fork Map
-
-Each Critical User Journey in each country is placed by its reach, the share of sites serving it that are Agent-Actionable, and by the share with a chat exit. The Fork Index adds up each country's task mix by quadrant. The US mix falls 60% in Agentic Exclusion and 40% in the Open Agent Economy, with almost no chat. Egypt (81%) and Brazil (74%) are mostly Contested, with both readiness and chat exits at or above the median. Nigeria leans furthest toward the Social Leapfrog. Quadrants are relative to the medians across all cells.
-
-[Figure: The Fork Index: each country's task mix by quadrant. Weights are each Critical User Journey's share of all site and journey pairs in the country, a proxy for what the most visited sites serve. Thin cells have fewer than 10 sites.]
-
-## What should change
-
-Few sites in these markets refuse AI agents. The chat and the wallet are where agents would stop. Agent makers should treat the chat handoff as a first class step. Payment providers and mobile money operators should give agents a delegated, revocable credential, which would reach the 23% to 40% of paying sites in Kenya, Ghana, Uganda, Côte d'Ivoire and Senegal that do not take cards. Messaging platforms should let agents take part in business chat with the person's consent. Infrastructure platforms should make plain the defaults behind many sites' AI training walls, and separate training crawlers from agents acting for a person. African businesses can climb to Agent-Actionable at low cost by adding product and offer structured data and one web payment path beside the chat.
+Each of these follows from something the study detected, and none was tested here. Test what your agent does when a home page shows a chat link and no checkout is detected. Test whether a checkout exists deeper in the site before you treat chat as the only path. Test which payment methods your agent can use on the 23% to 40% of eligible records in Kenya, Ghana, Uganda, Côte d'Ivoire and Senegal with no detected card rail. Test real fetches under your agent's own user agent, because a robots.txt refusal or a detected bot defence is not an outcome. Check whether rules written for training crawlers name your agent.
 
 ## The scorecard
 
-Five of eight registered tests hold: the WhatsApp Cliff (H3), platform managed walls (H4) and the Wallet Gap (H6a, H6b and H6c). Three expected an African lag that did not appear (H1, H2 and H5). Every verdict is unchanged in the three registered sensitivity analyses. Two independent models, Claude Opus 5.5 and DeepSeek V4.1 Flash, coded a stratified sample of 300 sites (299 by both); the classifier agrees with their joint reference on the tier of 94.2% of sites. The report lists every departure from the registration, including the second coder, which replaced GPT-6.2 Astra.
+Five of eight registered tests were supported: chat signals with no detected web checkout (H3), Cloudflare marked rules (H4) and detected card support (H6a, H6b and H6c). Three predicted differences were not supported (H1, H2 and H5). Every verdict is unchanged in the three registered sensitivity analyses. Two models, Claude Opus 5.5 and DeepSeek V4.1 Flash, coded a stratified sample of 300 sites (299 by both). They agreed on the tier of 234 of 299 (weighted disagreement 21.1%); on those 234 the classifier's weighted agreement is 94.2%, with six Tier 2 sites in the reference. The coders checked labels, not site behaviour. The report lists every departure from the registration, including the second coder, which replaced GPT-6.2 Astra.
+
+## Background: where five shopper agents were available as of 29 November 2026
+
+This study is about the AI agents that keep working when their owner is away: they place calls, book, buy and pay on a person's behalf. Five launched for people in 2026, and as checked on 29 November 2026 none named an African country as a launch market. Tasks in Gemini was free in six countries; in Kenya it needed a Google AI Pro or Ultra plan, it was not offered in Nigeria, and its calls and payments worked only in the United States. Muse was live in seven countries and the Claude Duet preview in five, none of them in Africa. OpenAI's dots and SpaceXSI's Grok Bot came with paid plans. Meta offered its Business Agent, free to start, to businesses worldwide on WhatsApp.
+
+| Agent and maker | Launched | What it does | Where people can use it |
+|---|---|---|---|
+| [Tasks in Gemini](https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/), Google | Testers, May 2026; free, 17 November | Calls businesses, books appointments and completes purchases with Google Pay | Free in the US, Canada, Japan, South Korea, Australia and India; with a Google AI Pro or Ultra plan in most other countries, including Kenya, but not Nigeria, the EEA, Switzerland or the UK; calls and payments in the US only |
+| [Grok Bot](https://x.ai/news/introducing-grok-bot), SpaceXSI, formerly xAI | Beta, 11 August 2026; 1.0, 11 November | A team of always-on Bots that share a cloud computer of their own, sign in to apps and run work | Paid plans |
+| [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), Meta | 8 September 2026 | Errands, shopping, bookings and email, in its own app or in WhatsApp | US, Canada, Japan, Singapore, Mexico, Australia and the UK |
+| [dots](https://openai.com/index/introducing-dots/), OpenAI | 29 September 2026 | Agents with their own cloud computer and browser, working across more than 4,000 apps | ChatGPT Pro, Business and Enterprise plans, with a limited test on Plus; Pro not offered in the EEA, Switzerland or the UK |
+| [Claude Duet](https://claude.com/resources/articles/claude-duet), Anthropic | Research preview, 21 October 2026 | Watches connected apps and works in the background; asks before it sends, spends, signs or deletes | Waitlist for Pro, Max and Ultra subscribers in the US, Brazil, India, Indonesia and Japan |
+| [Meta Business Agent](https://about.fb.com/news/2026/06/meta-business-agent/), Meta, for businesses | Worldwide, 3 June 2026 | Answers customers, recommends products and closes sales for the business inside WhatsApp, Messenger and Instagram | Businesses worldwide; Meta announced paid tiers for the coming months |
+
+Sources, checked 29 November 2026: Google's Tasks in Gemini post (17 November 2026) and Gemini Help; Meta's Muse announcements for the US, Canada, Japan, Singapore, Mexico, Australia and the UK; SpaceXSI's Grok Bot posts (11 August and 11 November 2026) and The X Subscription announcement (12 October 2026); OpenAI's dots launch (29 September 2026) and Help Center; Anthropic's Claude Duet preview (21 October 2026) and its 25 November expansion; Meta's Business Agent announcement (3 June 2026) and WhatsApp Business Platform pricing. This study runs none of these agents; it counts signals on pages such agents might visit. Availability has changed since then: on 2 December Google made Tasks in Gemini free in 190 countries and territories and OpenAI extended dots to ChatGPT Plus, and on 10 December 2026 Anthropic took Claude Duet out of research preview and offered it in more than 150 countries. This page records 29 November only.
+
+## Back matter: the Agentic Fork Map, exploratory
+
+Each Critical User Journey in each country is placed by the share of records serving it that are in Tier 3 and by the share with a chat signal. The Fork Index adds up each country's task mix by quadrant. The US mix falls 60% in Agentic Exclusion and 40% in the Open Agent Economy, with almost no chat. Egypt (81%) and Brazil (74%) are mostly in the quadrant registered as Contested, with both shares at or above the median. Nigeria has the largest share of its mix (20%) in the quadrant registered as Social Leapfrog. Quadrant names are registered labels for positions against this sample's medians, not states of an economy.
+
+[Figure: The Fork Index: each country's task mix by quadrant. Weights are each Critical User Journey's share of all site and journey pairs in the country, a proxy for what the most visited sites serve. Thin cells have fewer than 10 sites.]
 
 ## About this study
 
@@ -979,7 +985,9 @@ This is personal research by Tom Bruno using public data and public models only:
 
 The crawler. If your logs show the user agent AgentsAfricaStudy/1.0 (+https://osf.io/p6xet), it came from this study. It requested /robots.txt and /llms.txt once per origin from the United States in late November 2026, with one retry for refused, unreachable or server error responses, and it is not running now. Questions about the crawler: [Contact](mailto:maintainers@korext.com)
 
-Cite as: Tom Bruno (2026). In five African markets, one commercial website in 14 ends the sale in a chat app. In the United States, 2 of 1,885 do. Zenodo. [doi.org/10.5281/zenodo.24659288](https://doi.org/10.5281/zenodo.24659288). The Zenodo record holds the report, the data and the code. Preregistration: [osf.io/p6xet](https://osf.io/p6xet).
+Cite as: Tom Bruno (2026). Where shopping agents may encounter chat: a website study across five African markets. Version 1.3.0. Zenodo. [doi.org/10.5281/zenodo.24659288](https://doi.org/10.5281/zenodo.24659288), the DOI for all versions, which resolves to the latest. This version: [github.com/tbrunoh/agentic-fork/releases/tag/v1.3.0](https://github.com/tbrunoh/agentic-fork/releases/tag/v1.3.0). The Zenodo record holds the report, the data and the code. Preregistration: [osf.io/p6xet](https://osf.io/p6xet).
+
+Corrected on 13 December 2026, version 1.3.0. A correction after outside review. Unchanged: every registered result and verdict. Reworded: the title, summary, headlines, chart titles and recommendations, which no longer turn detected signals into claims about sales or about what agents can do. New descriptive analyses, not registered: distinct origins, the make-up of the chat group, robots.txt refusals apart from bot defences as shares of laddered records, a stricter Tier 3 rule, the card counts and two dated observations of the US records. Removed: the chart of sites whose only rail is the chat label, the recommendations page, and shares of all analysed records for robots.txt refusals. Version 1.2.1 stays available at [doi.org/10.5281/zenodo.25028865](https://doi.org/10.5281/zenodo.25028865) and at its own [release](https://github.com/tbrunoh/agentic-fork/releases/tag/v1.2.1).
 
 ## Sources
 
