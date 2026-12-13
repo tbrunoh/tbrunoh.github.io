@@ -58,7 +58,7 @@ Open source
 
 ### ACE, the African Context Engine
 
-Open source AI for any phone in Africa (USSD, SMS/RCS, voice, WhatsApp and MCP), in 32 languages across 34 countries, from Swahili, Hausa and isiZulu to Arabic and Amharic. USSD, SMS and voice need no data, and RCS falls back to SMS. The caller's number picks the country, emergencies get that country's verified numbers first, and every answer names its source. Six decision services on public data, from rain this week to the nearest health facility, work in every country wherever the data exists.
+Open source AI built for any phone in Africa (USSD, SMS/RCS, voice and WhatsApp), in 32 languages across 34 countries, from Swahili, Hausa and isiZulu to Arabic and Amharic. ACE is a preview that you can try on a simulated phone, and it does not yet run on a live short code with a carrier. USSD, SMS and voice need no data, and RCS falls back to SMS. The caller's number picks the country, a safety rail checks every message for an emergency first and replies with that country's verified numbers, and every checked answer is tied to a published source. Six decision services on public data, from rain this week to the nearest health facility, work in every country wherever the data exists.
 
 Link: https://tbrunoh.github.io/ace/
 
@@ -192,13 +192,13 @@ Source page: https://tbrunoh.github.io/ace/
 
 [Tom Bruno](https://tbrunoh.github.io/) / ACE
 
-Open source · Release 2.5 preview · Live at ace.korext.com
+Open source · Release 2.5 preview · Try it at ace.korext.com
 
 # ACE, the African Context Engine
 
-Checked, local, citable knowledge for Africa, on any phone (USSD, SMS/RCS, voice, WhatsApp and MCP). ACE answers in 32 languages across 34 African countries, from English, Swahili and French to Hausa, isiZulu, Amharic and Tigrinya.
+Checked, local, citable knowledge for Africa, built for any phone: USSD, SMS/RCS, voice and WhatsApp. ACE is a preview that you can try on a simulated phone, and it does not yet run on a live short code with a carrier. It answers in 32 languages across 34 African countries, from English, Swahili and French to Hausa, isiZulu, Amharic and Tigrinya.
 
-Every answer names the published source or dated dataset it came from. Emergencies get the caller's own national numbers before anything else runs. It works with no AI model at all.
+Every checked answer is tied to the published source or dated dataset it came from. A safety rail checks every message for an emergency before anything else runs and replies with the caller's own national numbers. It works with no AI model at all.
 
 Six decision services on public data, from rain this week to the nearest health facility, work in every country wherever the data exists, and name the gap wherever it does not.
 
@@ -247,7 +247,7 @@ Safety first
 
 ### The right emergency number
 
-A message about a medical emergency, poisoning, violence, child abuse or self harm, in any of the 32 languages, gets the caller's own national numbers and a human handoff before anything else runs. ACE never gives a number from another country, and where no public source publishes one, it does not invent it.
+A message the safety rail recognises as a medical emergency, poisoning, violence, child abuse or self harm, in any of the 32 languages, gets the caller's own national numbers and a human handoff before anything else runs. The rail matches listed phrases, so it misses emergencies worded in ways nobody has listed. ACE never gives a number from another country, and where no public source publishes one, it does not invent it.
 
 Scam Shield
 
@@ -396,7 +396,7 @@ FAQ
 
 ### What is ACE?
 
-ACE, the African Context Engine, is open source software that gives checked, local, citable knowledge for Africa on any phone (USSD, SMS/RCS, voice, WhatsApp and MCP), in 32 languages across 34 countries. AI assistants reach it through MCP, and other services through its API.
+ACE, the African Context Engine, is open source software, in preview, that gives checked, local, citable knowledge for Africa over USSD, SMS/RCS, voice and WhatsApp, in 32 languages across 34 countries. You can try it on a simulated phone at ace.korext.com, and it does not yet run on a live short code with a carrier. AI assistants reach it through MCP, and other services through its API.
 
 ### Can I dial ACE today?
 
