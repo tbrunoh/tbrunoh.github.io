@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Africa's farm data is open. The last mile is not | Tom Bruno</title>
+<title>Africa's farm data is open. The last mile to farmers is the work left to do | Tom Bruno</title>
 <meta name="description" content="AI weather forecasts, soil maps and rainfall records for Africa are free. Why they still miss smallholder farmers, and how to close the last mile.">
 <meta name="author" content="Tom Bruno">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -26,7 +26,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Africa&#x27;s farm data is open. The last mile to farmers is the work left to do">
 <meta property="article:published_time" content="2026-11-24T14:00:00-08:00">
-<meta property="article:modified_time" content="2026-11-25T16:00:00-08:00">
+<meta property="article:modified_time" content="2026-12-12T22:00:00-08:00">
 <meta property="article:author" content="https://tbrunoh.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Africa&#x27;s farm data is open. The last mile to farmers is the work left to do">
@@ -51,9 +51,9 @@
         "height": 630
       },
       "datePublished": "2026-11-24T14:00:00-08:00",
-      "dateModified": "2026-11-25T16:00:00-08:00",
+      "dateModified": "2026-12-12T22:00:00-08:00",
       "inLanguage": "en-US",
-      "wordCount": 782,
+      "wordCount": 976,
       "keywords": "AI weather forecasts for African farmers, open agricultural data Africa, digital agriculture advisory, climate information for smallholders, CHIRPS, iSDAsoil, ECMWF AIFS, ACE",
       "author": {
         "@id": "https://tbrunoh.github.io/#person"
@@ -72,13 +72,15 @@
         "https://news.berkeley.edu/2025/09/16/ai-revolutionizes-weather-prediction-to-help-farmers-in-india/",
         "https://ecmwf.int/en/forecasts/dataset/aifs-machine-learning-data",
         "https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ensemble-ai-forecasts-become-operational",
+        "https://chc.ucsb.edu/data/chirps3",
         "https://chc.ucsb.edu/data/chirps",
-        "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY",
+        "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_SAT",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC8584968/",
         "https://arxiv.org/abs/2602.03767",
         "https://sites.research.google/floodforecasting",
         "https://research.google/blog/waxal-a-large-scale-open-resource-for-african-language-speech-technology/",
         "https://blog.google/intl/en-africa/company-news/outreach-and-initiatives/introducing-waxal-a-new-open-dataset-for-african-speech-technology/",
+        "https://huggingface.co/datasets/google/WaxalNLP",
         "https://www.gsma.com/newsroom/?p=26353",
         "https://nation.africa/kenya/climate/digital-tools-bridge-kenya-s-extension-gap-as-farmers-face-climate-shocks-5599768",
         "https://www.digitalgreen.org/insights/v2-launch-performance"
@@ -164,7 +166,7 @@
       <div class="eyebrow">Essay</div>
       <h1>Africa's farm data is open. The last mile to farmers is the work left to do</h1>
       <p class="dek">Forecasts, rainfall records and soil maps for Africa are free and good. Turning them into a decision a farmer can act on is what remains.</p>
-      <p class="meta">By <a href="/">Tom Bruno</a> · <time datetime="2026-11-24">24 November 2026</time> · Updated <time datetime="2026-11-25">25 November 2026</time> · 4 minute read</p>
+      <p class="meta">By <a href="/">Tom Bruno</a> · <time datetime="2026-11-24">24 November 2026</time> · Updated <time datetime="2026-12-12">12 December 2026</time> · 4 minute read</p>
     </header>
     <div class="body">
 
@@ -176,10 +178,10 @@
 <thead><tr><th>Public resource</th><th>What it offers a farmer</th><th>Access</th></tr></thead>
 <tbody>
 <tr><td><a href="https://ecmwf.int/en/forecasts/dataset/aifs-machine-learning-data">ECMWF AIFS</a>, an AI weather model</td><td>Global forecasts, operational since February 2025, with an <a href="https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ensemble-ai-forecasts-become-operational">ensemble since July 2025</a></td><td>Free open data</td></tr>
-<tr><td><a href="https://chc.ucsb.edu/data/chirps">CHIRPS</a> rainfall record</td><td>Daily rainfall from 1981 to the present at about 5 km, the baseline for knowing when the rains usually start</td><td><a href="https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY">Public domain</a></td></tr>
+<tr><td><a href="https://chc.ucsb.edu/data/chirps3">CHIRPS</a> rainfall record</td><td>Daily rainfall from 1981 to the present at about 5 km, the baseline for knowing when the rains usually start. Version 3 is the current record, and the Climate Hazards Center <a href="https://chc.ucsb.edu/data/chirps">will end production of version 2 after December 2026</a></td><td><a href="https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_SAT">Public domain</a></td></tr>
 <tr><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8584968/">iSDAsoil</a></td><td>Soil properties across Africa at 30 m, the scale of a smallholder's field, trained on more than 100,000 soil samples</td><td>Open access</td></tr>
 <tr><td><a href="https://sites.research.google/floodforecasting">Google Flood Hub</a></td><td>Riverine flood forecasts up to 7 days ahead, in more than 150 countries</td><td>Free and public</td></tr>
-<tr><td><a href="https://research.google/blog/waxal-a-large-scale-open-resource-for-african-language-speech-technology/">WAXAL</a> speech data</td><td>Open speech data in 27 Sub-Saharan African languages, for voice answers in <a href="https://blog.google/intl/en-africa/company-news/outreach-and-initiatives/introducing-waxal-a-new-open-dataset-for-african-speech-technology/">Hausa, Yoruba or Luganda</a></td><td>CC BY 4.0 or CC BY-SA 4.0, by partner</td></tr>
+<tr><td><a href="https://research.google/blog/waxal-a-large-scale-open-resource-for-african-language-speech-technology/">WAXAL</a> speech data</td><td>Open speech data in 27 Sub-Saharan African languages, for voice answers in <a href="https://blog.google/intl/en-africa/company-news/outreach-and-initiatives/introducing-waxal-a-new-open-dataset-for-african-speech-technology/">Hausa, Yoruba or Luganda</a></td><td><a href="https://huggingface.co/datasets/google/WaxalNLP">CC BY 4.0 or CC BY-SA 4.0, by partner</a></td></tr>
 </tbody></table></div>
 <p>Each of these is free to use today. An advisory service no longer has to buy or build its own forecasts, rainfall history or soil maps before it can help a single farmer.</p>
 
@@ -193,13 +195,15 @@
 <p>The demand is real. Digital Green's FarmerChat <a href="https://www.digitalgreen.org/insights/v2-launch-performance">reaches nearly 3 million farmers</a>, and Digital Green reports that around seventy percent of them act on the advice they receive.</p>
 
 <h2>What a good last mile looks like</h2>
-<p>A farmer in Kitui gets a text in Swahili on a Thursday: rain is likely on Friday and Saturday, dry from Sunday; plant after the first soaking rain. One line underneath says which forecast it came from and when. If she replies with a question about armyworm, the answer cites FAO and ICIPE guidance. If she texts about an emergency, she gets her own country's emergency numbers before anything else.</p>
-<p>That message works on any phone, and every line in it can be checked.</p>
+<p>Picture a farmer in Kitui who gets a text in Swahili on a Thursday: rain is likely on Friday and Saturday, dry from Sunday; plant after the first soaking rain. One line underneath says which forecast it came from and when. If she replies with a question about armyworm, the answer cites FAO and ICIPE guidance. If she texts about an emergency in words the service recognises, she gets her own country's emergency numbers before anything else.</p>
+<p>A message like that would work on any phone, and every line in it could be checked.</p>
 
 <h2>Build the last mile once, and share it</h2>
 <p>Today, most advisory services in Africa rebuild the same pipes: fetching forecasts, cleaning soil data, writing decision rules, handling SMS and USSD, and checking safety. That spends scarce money on plumbing and leaves each service with its own blind spots. The open, dated and cited layer should be built once and shared.</p>
-<p>That is what V2 of <a href="/ace/">ACE, the open source African Context Engine</a>, sets out to do: turn public weather, flood, soil and health data into short decisions on any phone, each with its source and date. The first six services shipped on 24 November 2026 as an open source preview, covering all 34 of ACE's countries wherever open data exists: rain this week, official warnings, the nearest health facility, market prices, a pregnancy companion and a crop problem check. The planting window, flood warnings and soil advice come next.</p>
+<p>That is what V2 of <a href="/ace/">ACE, the open source African Context Engine</a>, sets out to do: turn public weather, flood, soil and health data into short decisions on any phone, each with its source and date. ACE is a preview that you can try on a <a href="https://ace.korext.com">simulated phone</a>, and it does not yet run on a live short code with a carrier. The first six services shipped on 24 November 2026 as an open source preview, for 13 countries and then, within hours, for all 34 of ACE's countries: rain this week, official warnings, the nearest health facility, market prices, a pregnancy companion and a crop problem check. Coverage follows the open data. Rain this week, the pregnancy companion and the crop problem check work in all 34 countries, and the nearest health facility in 29. Official warnings worked in 29 at the last data refresh on 12 December 2026: 30 countries publish a warning feed, and South Africa's was down. Current market prices cover 23. The planting window, flood warnings and soil advice come next.</p>
 <p>If you run a met service, an extension programme, a telecom or an advisory service, the open data is ready for you to use. <a href="/ace/">ACE is open</a>, and I would welcome partners in any of its 34 countries who want to test the last mile with farmers.</p>
+
+<p><small><strong>Corrected on 12 December 2026.</strong> This essay now says that ACE is a preview that does not yet run on a live short code, says the six services reached 13 countries before all 34, gives the country coverage of each service, marks the Kitui message as an illustration and limits its emergency reply to emergencies the service recognises, points to version 3 of CHIRPS, and cites the WAXAL dataset card for its licences.</small></p>
 
     </div>
     <aside class="author">
@@ -213,13 +217,15 @@
 <li><a href="https://news.berkeley.edu/2025/09/16/ai-revolutionizes-weather-prediction-to-help-farmers-in-india/">UC Berkeley News, AI weather prediction for farmers in India, 16 September 2025</a></li>
 <li><a href="https://ecmwf.int/en/forecasts/dataset/aifs-machine-learning-data">ECMWF, AIFS machine learning data</a></li>
 <li><a href="https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ensemble-ai-forecasts-become-operational">ECMWF, AIFS ensemble becomes operational, 1 July 2025</a></li>
-<li><a href="https://chc.ucsb.edu/data/chirps">Climate Hazards Center, CHIRPS</a></li>
-<li><a href="https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY">Google Earth Engine catalog, CHIRPS terms of use</a></li>
+<li><a href="https://chc.ucsb.edu/data/chirps3">Climate Hazards Center, CHIRPS version 3</a></li>
+<li><a href="https://chc.ucsb.edu/data/chirps">Climate Hazards Center, CHIRPS version 2, notice that production ends after December 2026</a></li>
+<li><a href="https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_SAT">Google Earth Engine catalog, CHIRPS version 3 terms of use</a></li>
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8584968/">Miller et al., iSDAsoil, PLoS Biology 2021</a></li>
 <li><a href="https://arxiv.org/abs/2602.03767">Decision-oriented benchmarking to transform AI weather forecast access: Application to the Indian monsoon, arXiv, 3 February 2026</a></li>
 <li><a href="https://sites.research.google/floodforecasting">Google Research, Flood Forecasting</a></li>
 <li><a href="https://research.google/blog/waxal-a-large-scale-open-resource-for-african-language-speech-technology/">Google Research, WAXAL</a></li>
 <li><a href="https://blog.google/intl/en-africa/company-news/outreach-and-initiatives/introducing-waxal-a-new-open-dataset-for-african-speech-technology/">Google Africa, Introducing WAXAL</a></li>
+<li><a href="https://huggingface.co/datasets/google/WaxalNLP">Google, WaxalNLP dataset card, Hugging Face, revised 1 September 2026</a></li>
 <li><a href="https://www.gsma.com/newsroom/?p=26353">GSMA, Digital Africa Index 2026, 18 November 2026</a></li>
 <li><a href="https://nation.africa/kenya/climate/digital-tools-bridge-kenya-s-extension-gap-as-farmers-face-climate-shocks-5599768">Daily Nation, digital tools bridge Kenya's extension gap</a></li>
 <li><a href="https://www.digitalgreen.org/insights/v2-launch-performance">Digital Green, FarmerChat V2</a></li>
