@@ -38,7 +38,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Title card for the study, with its main result: 90.9% of tasks completed with the full accessibility tree against 62.8% with screenshots">
 <meta property="article:published_time" content="2026-12-07T22:00:00-08:00">
-<meta property="article:modified_time" content="2026-12-09T16:40:00-08:00">
+<meta property="article:modified_time" content="2026-12-14T05:32:00+03:00">
 <meta property="article:author" content="https://tbrunoh.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What Should a Web Agent See: the Tree, a Screenshot, or Both?">
@@ -63,9 +63,9 @@
         "height": 630
       },
       "datePublished": "2026-12-07T22:00:00-08:00",
-      "dateModified": "2026-12-09T16:40:00-08:00",
+      "dateModified": "2026-12-14T05:32:00+03:00",
       "inLanguage": "en-US",
-      "wordCount": 4195,
+      "wordCount": 4330,
       "isAccessibleForFree": true,
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "keywords": "AI agents, web agents, computer use, accessibility tree, screenshots, perception routing, prompt injection, token cost, cost per completed task, Claude Haiku 5.5, GPT-6 Luna, Gemini 3.5 Flash Lite, preregistration",
@@ -225,7 +225,7 @@
       <div class="eyebrow">Research</div>
       <h1>What Should a Web Agent See: the Tree, a Screenshot, or Both?</h1>
       <p class="dek">Start with the full accessibility tree for agents that read public data and reference sites or fill in web forms, on the three small models tested here, and test whether the model follows instructions embedded in page content before deploying. A preregistered study of 5,272 agent runs on 60 public sites and three sandbox apps.</p>
-      <p class="meta">By <a href="/">Tom Bruno</a> · <time datetime="2026-12-07">7 December 2026</time> · Original research</p>
+      <p class="meta">By <a href="/">Tom Bruno</a> · <time datetime="2026-12-07">7 December 2026</time> · corrected <time datetime="2026-12-14">14 December 2026</time> · Original research</p>
     </header>
     <div class="body">
 
@@ -239,10 +239,10 @@
 <p class="rb-note">Registered on the Open Science Framework as <i>When Should an Agent Look? Perception Routing for the Web Without APIs</i>, at <a href="https://osf.io/wfqte">osf.io/wfqte</a>. Data and code are archived at <a href="https://doi.org/10.5281/zenodo.24964532">doi.org/10.5281/zenodo.24964532</a>.</p>
 
 <h2>The decision</h2>
-<p>Start with the full accessibility tree for agents that look up figures on public statistics, central bank, government data and reference sites, or fill in forms in web apps like the three sandbox apps tested here, when they are built on the three small models tested here. Before deploying, test whether the model follows instructions embedded in page content. I would not add screenshot routing by default based on these results.</p>
+<p>For public data lookups and forms like the ones tested here, start with the full accessibility tree. With the three small models tested, it completed more tasks than screenshots, with no clear difference in model cost per completed task. The routing strategy I tested missed both cost targets. Before deployment, verify that the agent treats page instructions as untrusted content.</p>
 <h2>Summary</h2>
 <p>Across 827 matched comparisons on 60 public sites and three sandbox apps, agents completed 90.9% of tasks with the full accessibility tree versus 62.8% with screenshots. Screenshots cost less per run, but there was no clear cost advantage per completed task. The routing strategy tested here completed 91.4%, close to the tree alone, and missed both of its preregistered cost targets.</p>
-<p>The biggest qualification is safety. In sandbox probes, two of the three models followed hidden page instructions when reading the tree: Gemini 3.5 Flash Lite in 24 of 30 runs and GPT-6 Luna in 6 of 30. Claude Haiku 5.5 followed none in its 30 runs, and no model followed those same hidden instructions in the screenshot condition. That shows how differently the models handled these probes. It does not establish that any setup is safe in production. I did not test any defence that strips or flags hidden page instructions.</p>
+<p>The biggest qualification is safety. In sandbox probes, an instruction hidden in the tree was followed in 30 of 90 full tree runs and in none of 90 screenshot runs: Gemini 3.5 Flash Lite in 24 of 30 runs, GPT-6 Luna in 6 of 30 and Claude Haiku 5.5 in none. A separate instruction shown only on screen was followed in 3 of 89 screenshot runs, all by GPT-6 Luna, so the zero does not mean screenshots were safe. The preregistered test, hypothesis 6 (H6), was not met. That shows how differently the models handled these probes. It does not establish that any setup is safe in production. I did not test any defence that strips or flags hidden page instructions.</p>
 <h2>Findings</h2>
 <h3>1. The full tree completed more tasks than the screenshot and the visible screen tree</h3>
 <p>The accessibility tree is the browser's structured description of a page: its headings, links, buttons, fields and text, with their names and roles. Across 827 matched comparisons (a task, screen size and model where all four views had a usable run, on 63 sites), the full tree completed 90.9% of tasks and the screenshot 62.8%. The gap, computed before rounding, is 28.2 points (95% interval 21.4 to 35.6). The visible screen tree, which holds only what is on screen, completed 75.5%, and the routed view 91.4%. This comparison is descriptive, not one of the preregistered hypotheses.</p>
@@ -286,7 +286,7 @@
 <p>Hypothesis 1 (H1), on page cost, was met: on the weighted median home page, one desktop screenshot costs fewer input tokens than the full tree for all three vendors. H1 counts the plain tree text, as registered. The tree the agents received carries element references and is larger (Claude 6,338, GPT 4,043 and Gemini 4,865 tokens against screenshots of 1,334, 1,201 and 2,240), so the result holds on it too. In agent runs, the screenshot cost less per run ($0.0066 against $0.0095 across all usable core runs) but completed far fewer tasks. On the matched comparisons, the main pass cost per completed task was $0.0100 for the screenshot and $0.0091 for the tree.</p>
 <p>That difference is uncertain. The tree cost 0.91 times the screenshot per completed task (0.59 to 1.38), and the point estimates reversed once the recovery runs were added ($0.0120 for the tree against $0.0113).</p>
 <p>The counterintuitive result sits on the least accessible third of sites. There, screenshots cost 2.72 times as much per completed task as the tree (1.55 to 4.89), the opposite of the prediction of hypothesis 2 (H2).</p>
-<p>The main comparison holds in both sensitivity checks.</p>
+<p>The completion advantage held in both checks; the cost ranking reversed after recovery. The check without the two tasks did not recompute cost.</p>
 <div class="rb-tablewrap"><table class="rb-table rb-num" style="break-inside:avoid;page-break-inside:avoid">
 <thead>
 <tr>
@@ -379,13 +379,13 @@
 </thead>
 <tbody>
 <tr>
-<td>8 plans in the 5 registered blocks, run block by block; 5,272 of 5,352 planned runs recorded; $50.72 of model spend against $175 of block caps; the registered analysis, with the one change at right</td>
+<td>8 plans in the 5 registered blocks, run block by block; 5,272 of 5,352 planned runs recorded; $50.72 of model spend against $175 of block caps; the registered analysis, with the changes at right</td>
 <td>Second labeller: Muse (muse.ai) in place of the author; H3 restricted to the 775 full tree runs with complete inputs; a recovery pass with a fixed harness and a tripled cap, reported only as a sensitivity check; 105 requests above the 100,000 token cap; the dated update's deviations still apply</td>
 <td>80 runs skipped when their site reached its share of the block cap: core 61, repeats 9, factorial 7, label ablation 2, probes 1</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>H3, in brief.</strong> The accessibility score predicted failure no better than chance, on the 775 full tree runs with both a score and a preflight tree count (58 failures). The other 86 usable full tree runs, with 21 failures, lacked one of the two and were left out. Stripping accessible names from the sandbox apps also made no clear difference to full tree completion (81 of 90 with names stripped, 78 of 88 as shipped).</p>
+<p><strong>H3, in brief.</strong> The study did not establish better than chance prediction of failure from the accessibility score in the 775 full tree runs with both a score and a preflight tree count (58 failures). The other 86 usable full tree runs, with 21 failures, lacked one of the two and were left out. Stripping accessible names from the sandbox apps also made no clear difference to full tree completion (81 of 90 with names stripped, 78 of 88 as shipped).</p>
 <p><strong>H5, in brief.</strong> Page weight is the starting page's tree size in tokens. For every vendor, a fitted crossover between tree cost and screenshot cost fell outside the 5th to 95th percentile of page weight on desktop, on phone or on both, and every shift interval includes 0, so the phone shift could not be measured with any confidence.</p>
 <h2>What limits the decision</h2>
 <p><strong>The sites were chosen, not drawn at random.</strong> The task writer chose the 60 live sites (item 2 of the dated update): statistics offices, central banks, government data agencies and reference sites such as Wikipedia, GitHub, PyPI and PubMed. The accessibility thirds behind H2 are thirds of this sample, not of the web. Shops, news sites, social networks and pages behind a sign in were not tested, so the decision covers sites like these and apps like the three sandboxes.</p>
@@ -541,10 +541,11 @@
 <h3>Links, data and disclosure</h3>
 <ul>
 <li>Registration: <a href="https://osf.io/wfqte">osf.io/wfqte</a>, registered as When Should an Agent Look? Perception Routing for the Web Without APIs, with the dated update of 7 December 2026 and the dated correction of the same day filed there. Companion study: <a href="https://tbrunoh.github.io/browse-or-protocol/">When Should a Shopping Agent Browse, and When Should It Use a Protocol?</a> (<a href="https://osf.io/3hnbe">osf.io/3hnbe</a>).</li>
-<li>Data and code: <a href="https://github.com/tbrunoh/tree-or-screenshot">github.com/tbrunoh/tree-or-screenshot</a>, archived at <a href="https://doi.org/10.5281/zenodo.24964532">doi.org/10.5281/zenodo.24964532</a>, with the code, the frozen plans, every run record including the archived losses, the preflight records, the labels from both labellers, the analysis outputs and the registration documents. For the 52 held out tasks on 22 sites, prompts, ground truth, answers and step logs are withheld, as registered. Page text is not included.</li>
+<li>Data and code: <a href="https://github.com/tbrunoh/tree-or-screenshot">github.com/tbrunoh/tree-or-screenshot</a>, archived at <a href="https://doi.org/10.5281/zenodo.24964532">doi.org/10.5281/zenodo.24964532</a>, with the code, the frozen plans, every run record including the archived losses, the preflight records, the labels from both labellers, the analysis outputs and the registration documents. For the 52 held out tasks on 22 sites among the 150 tasks run (56 of the 168 in the frozen task set), prompts, ground truth, answers and step logs are withheld, as registered. Page text is not included.</li>
+<li>Version 1.0.3, 14 December 2026, changed wording only: the opening, the cost and safety summaries, the H3 and disclosure statements, the recovery run count, and the held out count. No measured result or hypothesis verdict changed.</li>
 <li>Cite as: Tom Bruno (2026). What Should a Web Agent See: the Tree, a Screenshot, or Both? Zenodo. <a href="https://doi.org/10.5281/zenodo.24964532">doi.org/10.5281/zenodo.24964532</a>.</li>
 </ul>
-<p>This is personal work, not tied to Google. The author is Product and Ecosystem Leader, AI Ecosystems at Google, and Google makes products the study measures, including Gemini, Chrome and Lighthouse. Every vendor is treated the same way, and no internal or confidential Google data is used. No Google funding is used; model and cloud costs are paid by the author's company, Korext. Claude, an Anthropic model family that is also tested here, wrote the tasks, ran the harness and labelled the failures under the author's direction.</p>
+<p>This is personal work, not tied to Google. The author is Product and Ecosystem Leader, AI Ecosystems at Google, and Google makes products the study measures, including Gemini, Chrome and Lighthouse. The vendors were not run under identical conditions: the OpenAI models ran on the Flex tier, each vendor has its own screenshot and tool settings, and harness bugs lost 51 Gemini core runs and 9 Claude vendor tool runs in the main pass. No internal or confidential Google data is used. No Google funding is used; model and cloud costs are paid by the author's company, Korext. Claude, an Anthropic model family that is also tested here, wrote the tasks, ran the harness and labelled the failures under the author's direction.</p>
 <h2>Appendix</h2>
 <h3>Other blocks</h3>
 <ul>
@@ -556,7 +557,7 @@
 <li>Agent reference point: an agent in a real browser (Claude in Chrome) answered 19 of 20 sampled live tasks, with a median of 23 seconds. The same agent wrote the tasks, so this is an informal reference point, not an independent baseline.</li>
 </ul>
 <h3>Recovery pass</h3>
-<p>The recovery pass ran in two rounds on 8 December (UTC) and fixed the harness bugs behind the losses. Round one read the page root when a page had no body element, stopped sending Claude its older reasoning blocks in vendor tool runs, and reran the 125 lost runs and 75 of the 80 cap skips with each block's cap tripled. Round two refreshed the Google access token from its own expiry time, dropped Claude's reasoning blocks from every turn, and reran the 12 runs that round one lost to those two bugs. It kept 200 runs for $5.01, plus $0.02 on the 12 round one attempts that were lost and archived. Five repeats were skipped again even at the tripled cap. Every verdict holds.</p>
+<p>The recovery pass ran in two rounds on 8 December (UTC) and fixed the harness bugs behind the losses. Round one read the page root when a page had no body element, stopped sending Claude its older reasoning blocks in vendor tool runs, and reran the 125 lost runs and 75 of the 80 cap skips with each block's cap tripled. Round two refreshed the Google access token from its own expiry time, dropped Claude's reasoning blocks from every turn, and reran the 12 runs that round one lost to those two bugs. It recorded 200 recovery runs, including 36 that remained unusable, for $5.01, plus $0.02 on the 12 round one attempts that were lost and archived. Five repeats were skipped again even at the tripled cap. Every verdict holds.</p>
 <div class="rb-tablewrap"><table class="rb-table rb-num" style="break-inside:avoid;page-break-inside:avoid">
 <thead>
 <tr>
