@@ -1,6 +1,6 @@
 # Tom Bruno: full text
 
-> The full text of tbrunoh.github.io for AI agents and readers who prefer plain text: the home page, the ACE project page, What Should a Web Agent See, When Should a Shopping Agent Browse, 24/7 Agents and the African Web, The Reading Bill, the ACE tokenizer audit and both essays, with every source link. A shorter summary is at https://tbrunoh.github.io/llms.txt. Updated 12 December 2026.
+> The full text of tbrunoh.github.io for AI agents and readers who prefer plain text: the home page, the ACE project page, What Should a Web Agent See, When Should a Shopping Agent Browse, 24/7 Agents and the African Web, The Reading Bill, the ACE tokenizer audit and both essays, with every source link. A shorter summary is at https://tbrunoh.github.io/llms.txt. Updated 14 December 2026.
 
 ---
 
@@ -118,9 +118,9 @@ Link: https://tbrunoh.github.io/reading-bill/
 
 Research · 26 November 2026
 
-### Eight of 59 African language varieties cost at most 1.5 times English on their best released tokenizer
+### Eight of 59 African language varieties used at most 1.5 times the English tokens on one of nine tested tokenizers
 
-For Amharic, Gemma 4 needs a third of o200k's tokens, and on a basic phone ACE's French facts take more than twice the SMS of English. Choose the model per language, not by release date.
+Eight by point estimate, seven on devtest by the audit's whole interval rule. For Amharic, Gemma 4 needs about a third of o200k's tokens, and on a basic phone ACE's French facts take more than twice the SMS segments of English. Compare tokenizers per language, not by release date; the audit counts tokens and does not measure answer quality.
 
 Link: https://tbrunoh.github.io/tokenizer-audit/
 
@@ -1107,27 +1107,29 @@ Source page: https://tbrunoh.github.io/tokenizer-audit/
 
 Research
 
-# Eight of 59 African language varieties cost at most 1.5 times English on their best released tokenizer
+# Eight of 59 African language varieties used at most 1.5 times the English tokens on one of nine tested tokenizers
 
-What 59 African language varieties cost against English on nine released tokenizers, and which tokenizer serves each language best.
+What 59 African language varieties cost against English on nine released tokenizers, and which tokenizer gives each language its lowest ratio.
 
-By [Tom Bruno](https://tbrunoh.github.io/) · 26 November 2026 · Original research
+By [Tom Bruno](https://tbrunoh.github.io/) · 26 November 2026 · corrected 14 December 2026 · Original research
 
-Portuguese, French, four Arabic varieties, Afrikaans and Swahili meet that mark; Somali and Oromo miss it on all nine tokenizers. Which tokenizer a builder picks matters more than how new it is: for Amharic, Gemma 4 needs about a third of o200k's tokens, while Qwen3.5 nearly doubles the cost of both Tifinagh varieties compared with Qwen3. On a basic phone, the alphabet can cost more than the tokenizer: ACE's French and Portuguese health and farming facts take more than twice the SMS of English, and stripping accents to save messages turns maïs (maize) into mais (but). Choose the base model per language, not by region or release date.
+Eight by point estimate on both splits; seven on devtest when the entire 95% interval must be at or below 1.5: Swahili is 1.4857 with an upper bound of 1.5005. Each variety is counted on the tokenizer that gives it the lowest ratio to English.
+
+If I were building for an African language, I would count tokens on the language and text my product uses before choosing a model. On the same Amharic sentences, Gemma 4 used 50,934 tokens against 150,030 for o200k, about a third as many: fewer tokens, not a third of the bill or equal answer quality. Qwen3.5's ratio for Tamazight in Tifinagh is 1.98 times Qwen3's. On a basic phone, ACE's French and Portuguese facts take more than twice the SMS segments of English.
 
 A tokenizer decides how much every word costs a model to read and write. This audit measures what 59 African language varieties cost against English on nine released tokenizers, using FLORES-200 and the health, farming and service text that ACE sends to people on basic phones. Every token ratio is a same text ratio with a 95% interval, and one script reproduces every figure and scores an unreleased tokenizer offline.
 
 [Read the full audit (PDF, 12 pages)](https://tbrunoh.github.io/tokenizer-audit/ACE-tokenizer-audit.pdf) [Code and results on GitHub](https://github.com/tbrunoh/african-context-engine/tree/v2.2.0b3/benchmark/tokenizer-audit)
 
-- A third: Gemma 4's tokenizer needs a third of o200k's tokens for the same Amharic sentences (1.97 against 5.88 times English).
+- A third: Gemma 4's tokenizer needs about a third of o200k's tokens for the same Amharic sentences (50,934 against 150,030 on FLORES-200 dev).
 - 1.98x: Qwen3.5's ratio for Tamazight in Tifinagh against Qwen3's (9.88 against 5.00): a newer tokenizer is not always a fairer one.
 - 2.24x: the SMS segments of English for ACE's French facts, against 1.36 times in o200k tokens: on a basic phone, the alphabet can cost more than the tokenizer.
 
-## Eight African varieties meet 1.5 today, and Swahili sits on the line
+## Eight African varieties meet 1.5 by point estimate, and Swahili sits on the line
 
-Portuguese, four Arabic varieties, French, Afrikaans and Swahili cost at most 1.5 times English on their best released tokenizer. Of the 53 varieties other than French, Portuguese and the four Arabic varieties, only Afrikaans and Swahili meet it, and on devtest Swahili's interval reaches 1.5005. Another 36 varieties sit between 1.5 and 2.0, and Tamasheq in Tifinagh costs 5.18 times English.
+Portuguese, four Arabic varieties, French, Afrikaans and Swahili used at most 1.5 times the English tokens, each on the tokenizer that gives its lowest ratio. Of the 53 varieties other than French, Portuguese and the four Arabic varieties, only Afrikaans and Swahili meet it. By the audit's own rule, the whole 95% interval at or below 1.5, eight pass on dev and seven on devtest, where Swahili is 1.4857 with an upper bound of 1.5005. Another 36 varieties sit between 1.5 and 2.0, and Tamasheq in Tifinagh costs 5.18 times English.
 
-| Variety | Best tokenizer | Times English |
+| Variety | Lowest ratio on | Times English |
 |---|---|---|
 | Swahili | o200k | 1.48 |
 | Afrikaans | o200k | 1.43 |
@@ -1140,21 +1142,21 @@ Portuguese, four Arabic varieties, French, Afrikaans and Swahili cost at most 1.
 
 FLORES-200 dev, 997 sentences. Ratios are each tokenizer's tokens for a variety divided by its own tokens for the same English sentences.
 
-## The script a language is written in predicts which tokenizer wins
+## The tokenizer with the lowest cost differs by the script a language is written in
 
 For all 34 varieties written almost entirely in basic Latin letters, o200k uses the fewest tokens. Of the 20 other varieties outside Arabic script, Gemma 4's tokenizer gives the lowest ratio for 13, including all four written in Ge'ez and Tifinagh: Amharic costs 1.97 times English on Gemma 4 against 5.88 on o200k, and Tigrinya 2.47 against 5.97. What a vocabulary covers is associated with the result more than its size: Qwen3, with 151,669 entries, needs 5.00 times English for Tamazight in Tifinagh, while o200k, with 200,019, needs 10.10.
 
 ## A newer tokenizer is not always a fairer one
 
-Llama 4 needs fewer tokens than Llama 3 for every variety, a median 8.9% fewer and 68.6% fewer for Amharic. Qwen3.5 needs a median 4.4% fewer than Qwen3 but costs more for 17 varieties, and nearly doubles the cost of both varieties written in Tifinagh. DeepSeek-V4 produces the same token ids as DeepSeek-V3 for all 120,540 sentences measured.
+Llama 4 needs fewer tokens than Llama 3 for every variety, a median 8.9% fewer and 68.6% fewer for Amharic. Qwen3.5 needs a median 4.4% fewer than Qwen3 but needs more tokens for 17 varieties: in Tifinagh, its ratio is 1.98 times Qwen3's for Tamazight and 1.88 times for Tamasheq. DeepSeek-V4 produces the same token ids as DeepSeek-V3 for all 120,540 sentences measured.
 
 ## Somali and Oromo miss 1.5 on every tokenizer measured
 
 Their best figures are 1.70 and 1.88, both on o200k, with Gemma 4 second at 1.89 and 2.13.
 
-## Spelling Hausa correctly costs more
+## The corrected Hausa sentences used more tokens
 
-Native speaker corrections double the hooked letters in the Hausa dev sentences, and every tokenizer then needs 2.1% to 4.4% more tokens.
+Native speaker corrections double the hooked letters in the Hausa dev sentences, and every tokenizer then needs 2.1% to 4.4% more tokens. The audit did not establish why.
 
 ## On SMS, the alphabet can cost more than the tokenizer
 
@@ -1162,17 +1164,17 @@ One letter outside the GSM alphabet sends a whole message as UCS-2, so ACE's Ara
 
 ## A lab can score its next tokenizer before release, offline
 
-The audit's check command scores an unreleased tokenizer on the same sentences without anything leaving the machine. A variety passes only when its whole interval sits below the ceiling, and a tokenizer passes only when its English budget holds and every variety passes, so the check can gate a build. It reads devtest by default, so a tokenizer tuned on the dev sentences is scored on other sentences.
+The audit's check command scores an unreleased tokenizer on the same sentences without anything leaving the machine. A variety passes only when its whole interval sits at or below the ceiling, and a tokenizer passes only when its English budget holds and every variety passes, so the check can gate a build on those two rules. Its compare option reports ratio changes against a previous tokenizer and does not fail the check. It reads devtest by default. Devtest uses different sentences from dev, but both splits are public and tokenizer training exposure is unknown.
 
 ## Read with care
 
-Every figure counts tokens; none measures answer quality. FLORES-200 covers one register of text, and both of its splits have been public since 2022. ACE's translations await review by fluent speakers, so they serve as a cost benchmark rather than reference translations.
+Every figure counts tokens; none measures answer quality. FLORES-200 covers one register of text; devtest uses different sentences from dev, but both splits have been public since 2022 and tokenizer training exposure is unknown. ACE's translations await review by fluent speakers, so they serve as a cost benchmark rather than reference translations.
 
 ## About this audit
 
 This is personal research by Tom Bruno, part of [ACE, the African Context Engine](https://tbrunoh.github.io/ace/), using public data and released tokenizers only. It was released on 26 November 2026 in ACE version 2.2.0b3. Thanks to Dr. Shikoh Gitau and the Ndimi team at Qhala for the discussions that prompted this work. Their white paper, [Every Language Counts](https://doi.org/10.5281/zenodo.25027983), was published on 10 December 2026 and proposes a first target of at most 1.5 times the English token count for 279 priority languages. Its Table 4, measured by Qhala on the same 997 FLORES-200 dev sentences, gives the same Amharic ratios, 5.88 on o200k and 1.97 on Gemma 4.
 
-Cite as: Bruno, T. (2026). ACE, the African Context Engine (version 2.2.0b3) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.24565738](https://doi.org/10.5281/zenodo.24565738). Tokenizer audit in benchmark/tokenizer-audit. The PDF here was revised on 29 November with a new title and opening; its figures are the same as in version 2.2.0b3, and the revision of 26 November is archived in every ACE release from 2.3.0b1 ([doi:10.5281/zenodo.24579654](https://doi.org/10.5281/zenodo.24579654)). The PDF on this page is archived with ACE version 2.5.0b2 ([doi:10.5281/zenodo.25028893](https://doi.org/10.5281/zenodo.25028893)).
+Cite the code and results as: Bruno, T. (2026). ACE, the African Context Engine (version 2.2.0b3) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.24565738](https://doi.org/10.5281/zenodo.24565738). Tokenizer audit in benchmark/tokenizer-audit. The PDF here was revised on 29 November with a new title and opening; its figures are the same as in version 2.2.0b3, and the revision of 26 November is archived in every ACE release from 2.3.0b1 ([doi:10.5281/zenodo.24579654](https://doi.org/10.5281/zenodo.24579654)). The revision of 29 November is archived with ACE version 2.5.0b2 ([doi:10.5281/zenodo.25028893](https://doi.org/10.5281/zenodo.25028893)). This page and its PDF were corrected on 14 December 2026. The title now says used at most 1.5 times the English tokens on one of nine tested tokenizers, in place of cost at most 1.5 times English on their best released tokenizer, and the count at 1.5 is given by point estimate and by the audit's interval rule. Ratios and token counts are labelled where they differ, the corrected Hausa result is reported without a cause, and the check is described as it runs. Removed as not measured: that the choice of tokenizer matters more than its age, no retraining, Arabic script gains most, and that checked text reaches everyone at the same speed. The Qwen3.5 comparison for the two Tifinagh varieties is given as a ratio of ratios, 1.98 and 1.88, in place of nearly doubles. The advice is to compare tokenizers per language, since the audit counts tokens and does not measure answer quality, and the opening was rewritten around that advice. Headings that said a tokenizer wins or serves a language best now say which gives the lowest ratio or the fewest tokens. No measured figure changed. The corrected PDF is in the ACE repository; no DOI holds it yet, and it will be archived with the next ACE release.
 
 ## Sources
 
